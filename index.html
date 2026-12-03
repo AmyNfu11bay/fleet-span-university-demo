@@ -75,7 +75,10 @@ main{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .hero{background:linear-gradient(90deg,#000 0%,#0b0b0b 60%,#1d1d1c 100%);color:var(--white);padding:28px 28px 30px;display:flex;flex-direction:column;gap:14px}
 .hero .eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--white)}
 .hero .eyebrow .y{color:var(--yellow)}
-.vidpanel .vid{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border:0}
+.vidpanel .vid{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 96px);margin-inline:auto;background:#000;border:0;object-fit:contain}
+.vidpanel .vidrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid:fullscreen{max-height:none;width:100%;height:100%}
+@media (max-width:700px){.panel.vidpanel{padding:12px 0 14px;border-inline:0}.vidpanel .vidrow{padding-inline:12px}}
 .dashes{display:inline-flex;gap:8px}
 .dashes i{display:block;width:26px;height:4px;background:var(--yellow)}
 .herorow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -632,7 +635,7 @@ function vPlayer(){
   <div class="hero"><div class="eyebrow"><span class="dashes"><i></i><i></i><i></i></span><span>${esc(roleLabel(m))}</span><span>•</span><span>${tierLabel(m)}</span><span>•</span><span class="y">Due ${fmt(e.due)}</span><span>•</span><span>Assigned ${fmt(e.assigned)}</span></div>
     <div class="herorow"><h1>${esc(m.title)}</h1>${pill(s)}</div>
     ${m.why ? `<p class="lead"><b>Why it matters:</b> ${rich(m.why)}</p>` : ''}</div>
-  ${m.video ? `<section class="panel vidpanel"><h2>Watch first</h2><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video><p class="small muted">Watch the video, then do the steps below.</p></section>` : ''}
+  ${m.video ? `<section class="panel vidpanel"><div class="vidrow"><h2>Watch first</h2><button class="btn" type="button" data-act="vidfull">Full screen</button></div><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video><div class="vidrow"><p class="small muted">Watch the video, then do the steps below.</p></div></section>` : ''}
   ${lk === 'starter' ? `<div class="callout warn"><b>Locked</b><span>Role modules unlock when you finish every starter module.</span></div>` : lk ? `<div class="callout warn"><b>Locked</b><span>This is a ${esc(LEVEL_NAME[m.level])} module. It unlocks when you finish every ${esc(prevName)} module.</span></div>` : ''}
   ${e.done ? `<section class="panel earned"><div class="bdg big">${badgeSvg(e, true)}</div><div class="earnedtext"><span class="caps" style="color:var(--good)">Badge earned</span><h2>${esc(m.title)}</h2><p>Completed ${fmt(e.done)}${e.done > e.due ? ' (after the ' + fmt(e.due) + ' due date)' : ''} · best quiz score ${bestScore(e)}%.</p><p class="small muted">${mineView ? 'This badge now shows in My badges on your My Training page.' : 'This badge shows in My badges on the employee\'s My Training page.'}</p></div></section>` : ''}
   <div class="split">
@@ -901,7 +904,7 @@ function vModules(){
     <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)} · Version ${m.version}</span><h1 style="margin-top:6px">${esc(m.title)}</h1><p>${tcount('step')} steps · ${tcount('quiz')} quiz questions · ${tcount('signoff')} hands-on check · Passing score 80% · ${m.days} days to complete</p></div>
       <button class="btn ${m.status === 'Published' ? '' : 'primary'}" type="button" data-act="togglepub" data-id="${m.id}">${m.status === 'Published' ? 'Move back to draft' : 'Publish'}</button></div>
     ${m.why ? `<div class="callout info"><b>Why it matters</b><span>${rich(m.why)}</span></div>` : ''}
-    ${m.video ? `<section class="panel vidpanel"><h2>Video</h2><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video></section>` : ''}
+    ${m.video ? `<section class="panel vidpanel"><div class="vidrow"><h2>Video</h2><button class="btn" type="button" data-act="vidfull">Full screen</button></div><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video></section>` : ''}
     <section class="panel"><h2>Items</h2>
       <div class="tablewrap"><table><thead><tr><th>#</th><th>Type</th><th>Content</th></tr></thead><tbody>
       ${m.items.map((it,i) => `<tr><td class="mono">${i + 1}</td><td><span class="tag">${it.type === 'step' ? 'Step' : it.type === 'quiz' ? 'Quiz' : 'Hands-on'}</span></td><td>${it.type === 'quiz' ? esc(it.q) : rich(it.text)}${it.type === 'quiz' ? `<div class="small muted">Answer: ${esc(it.options[it.answer])}</div>` : ''}</td></tr>`).join('')}
@@ -949,6 +952,7 @@ function flash(msg){ const f = document.getElementById('flash'); f.textContent =
 /* ---------- actions ---------- */
 const ACT = {
   go: d => { S.view = d.v; S.mod = null; window.scrollTo(0,0); },
+  vidfull: () => { const v = document.querySelector('video.vid'); if (!v) return 'keep'; const f = v.requestFullscreen || v.webkitRequestFullscreen; try { if (f) f.call(v).catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (err) { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } v.play && v.play().catch(() => {}); return 'keep'; },
   open: d => { S.view = 'player'; S.enr = d.id; S.quiz = null; window.scrollTo(0,0); },
   detail: d => { const e = E(d.id); if (e.emp === S.viewer) { S.view = 'player'; } else { S.view = 'detail'; } S.enr = d.id; window.scrollTo(0,0); },
   reset: () => { seed(); S.view = homeFor(); S.mod = null; flash('Demo data reset.'); },
@@ -1004,7 +1008,7 @@ const ACT = {
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-act]'); if (!t) return;
   const fn = ACT[t.dataset.act]; if (!fn) return;
-  fn(t.dataset); render();
+  if (fn(t.dataset) !== 'keep') render();
 });
 
 document.addEventListener('change', ev => {
