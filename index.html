@@ -75,6 +75,7 @@ main{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .hero{background:linear-gradient(90deg,#000 0%,#0b0b0b 60%,#1d1d1c 100%);color:var(--white);padding:28px 28px 30px;display:flex;flex-direction:column;gap:14px}
 .hero .eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--white)}
 .hero .eyebrow .y{color:var(--yellow)}
+.vidpanel .vid{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border:0}
 .dashes{display:inline-flex;gap:8px}
 .dashes i{display:block;width:26px;height:4px;background:var(--yellow)}
 .herorow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -313,9 +314,9 @@ const SEED = {
   enr: [
     {id:'e29', emp:'luis', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-03'}], ip:0, smSign:0, handsOn:true, done:'2026-09-03'},
     {id:'e30', emp:'jake', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-04'}], ip:0, smSign:0, handsOn:true, done:'2026-09-04'},
-    {id:'esa2', emp:'kelly', mod:'sa2', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esa3', emp:'kelly', mod:'sa3', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esa4', emp:'kelly', mod:'sa4', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa2', emp:'kelly', mod:'all2', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa3', emp:'kelly', mod:'all3', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa4', emp:'kelly', mod:'all4', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa5', emp:'kelly', mod:'sa5', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa6', emp:'kelly', mod:'sa6', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa7', emp:'kelly', mod:'sa7', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
@@ -323,28 +324,28 @@ const SEED = {
     {id:'esa9', emp:'kelly', mod:'sa9', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa10', emp:'kelly', mod:'sa10', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa11', emp:'kelly', mod:'sa11', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esa12', emp:'kelly', mod:'sa12', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa12', emp:'kelly', mod:'all5', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa13', emp:'kelly', mod:'sa13', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa14', emp:'kelly', mod:'sa14', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esa15', emp:'kelly', mod:'sa15', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esa16', emp:'kelly', mod:'sa16', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa16', emp:'kelly', mod:'all6', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e31', emp:'kelly', mod:'all1', assigned:'2026-10-12', due:'2026-10-19', reviewer:'marcus', so:'', stepsDone:[0,1,2], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'e3c1', emp:'luis', mod:'t12', assigned:'2026-10-20', due:'2026-10-27', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'e3c2', emp:'kelly', mod:'sa17', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'e3c3', emp:'ray', mod:'p16', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'e19', emp:'luis', mod:'t7', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-09-12'}], ip:0, smSign:0, handsOn:true, done:'2026-09-12'},
-    {id:'e20', emp:'luis', mod:'t8', assigned:'2026-09-15', due:'2026-09-22', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5, 6, 7], attempts:[{phase:0,score:100,date:'2026-09-17'}], ip:0, smSign:0, handsOn:true, done:'2026-09-17'},
+    {id:'e3c1', emp:'luis', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3c2', emp:'kelly', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3c3', emp:'ray', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e19', emp:'luis', mod:'all2', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-09-12'}], ip:0, smSign:0, handsOn:true, done:'2026-09-12'},
+    {id:'e20', emp:'luis', mod:'all3', assigned:'2026-09-15', due:'2026-09-22', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5, 6, 7], attempts:[{phase:0,score:100,date:'2026-09-17'}], ip:0, smSign:0, handsOn:true, done:'2026-09-17'},
     {id:'e2', emp:'luis', mod:'t1', assigned:'2026-09-22', due:'2026-09-29', reviewer:'gus', so:'48104', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-09-26'}], ip:0, smSign:0, handsOn:true, done:'2026-09-26'},
     {id:'e1', emp:'luis', mod:'t2', assigned:'2026-09-29', due:'2026-10-13', reviewer:'gus', so:'48131, 48140, 48152, 48166, 48171', stepsDone:[0, 1, 2, 3, 4, 5, 6], attempts:[{phase:0,score:100,date:'2026-10-09'}], ip:0, smSign:0, handsOn:true, done:'2026-10-09'},
     {id:'e17', emp:'luis', mod:'t3', assigned:'2026-10-01', due:'2026-10-15', reviewer:'gus', so:'48180, 48183, 48186, 48190, 48194, 48197, 48201, 48205, 48208, 48212', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:80,date:'2026-10-12'}], ip:0, smSign:0, handsOn:true, done:'2026-10-12'},
-    {id:'e21', emp:'luis', mod:'t9', assigned:'2026-10-06', due:'2026-10-14', reviewer:'gus', so:'48216, 48219, 48223', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-13'}], ip:0, smSign:0, handsOn:true, done:'2026-10-13'},
-    {id:'e22', emp:'luis', mod:'t10', assigned:'2026-10-07', due:'2026-10-14', reviewer:'gus', so:'48226', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:true, done:'2026-10-14'},
-    {id:'e23', emp:'luis', mod:'t11', assigned:'2026-10-08', due:'2026-10-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
+    {id:'e21', emp:'luis', mod:'all5', assigned:'2026-10-06', due:'2026-10-14', reviewer:'gus', so:'48216, 48219, 48223', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-13'}], ip:0, smSign:0, handsOn:true, done:'2026-10-13'},
+    {id:'e22', emp:'luis', mod:'all4', assigned:'2026-10-07', due:'2026-10-14', reviewer:'gus', so:'48226', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:true, done:'2026-10-14'},
+    {id:'e23', emp:'luis', mod:'all6', assigned:'2026-10-08', due:'2026-10-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
     {id:'e24', emp:'luis', mod:'t4', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48230, 48234, 48238, 48241, 48245', stepsDone:[0,1,2,3,4,5,6,7], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:true, done:'2026-10-14'},
     {id:'e32', emp:'luis', mod:'t5', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48250, 48252, 48255, 48257, 48260, 48262, 48265, 48268, 48270, 48273', stepsDone:[0,1,2,3,4], attempts:[{phase:0,score:80,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
     {id:'e33', emp:'luis', mod:'t6', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48277', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
-    {id:'e25', emp:'jake', mod:'t7', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-14'}], ip:0, smSign:0, handsOn:true, done:'2026-09-14'},
-    {id:'e26', emp:'jake', mod:'t8', assigned:'2026-10-06', due:'2026-10-20', reviewer:'gus', so:'', stepsDone:[0,1,2,3], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e25', emp:'jake', mod:'all2', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-14'}], ip:0, smSign:0, handsOn:true, done:'2026-09-14'},
+    {id:'e26', emp:'jake', mod:'all3', assigned:'2026-10-06', due:'2026-10-20', reviewer:'gus', so:'', stepsDone:[0,1,2,3], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e27', emp:'jake', mod:'t3', assigned:'2026-10-15', due:'2026-10-29', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e28', emp:'jake', mod:'t4', assigned:'2026-10-15', due:'2026-10-29', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e3', so:'48213, 48227, 48240, 48251, 48266', emp:'jake', mod:'t2', assigned:'2026-10-01', due:'2026-10-18', reviewer:'gus', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:80,date:'2026-10-13'}], ip:0, smSign:0, handsOn:false, done:null},
@@ -352,9 +353,9 @@ const SEED = {
     {id:'e5', emp:'gus', mod:'t1', assigned:'2026-09-14', due:'2026-09-21', reviewer:'marcus', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-16'}], ip:0, smSign:0, handsOn:true, done:'2026-09-17'},
     {id:'e18', emp:'gus', mod:'t2', assigned:'2026-09-21', due:'2026-10-05', reviewer:'marcus', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:100,date:'2026-09-30'}], ip:0, smSign:0, handsOn:true, done:'2026-10-01'},
     {id:'epall1', emp:'ray', mod:'all1', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'ep2', emp:'ray', mod:'p2', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'ep3', emp:'ray', mod:'p3', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'ep4', emp:'ray', mod:'p4', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep2', emp:'ray', mod:'all2', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep3', emp:'ray', mod:'all3', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep4', emp:'ray', mod:'all4', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'ep5', emp:'ray', mod:'p5', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'ep6', emp:'ray', mod:'p6', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'ep7', emp:'ray', mod:'p7', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
@@ -364,15 +365,15 @@ const SEED = {
     {id:'ep11', emp:'ray', mod:'p11', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'ep12', emp:'ray', mod:'p12', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'ep13', emp:'ray', mod:'p13', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'ep14', emp:'ray', mod:'p14', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'ep15', emp:'ray', mod:'p15', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep14', emp:'ray', mod:'all5', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep15', emp:'ray', mod:'all6', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e8', so:'51022, 51040, 51057, 51063, 51079', emp:'sam', mod:'t2', assigned:'2026-09-28', due:'2026-10-12', reviewer:'priya', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:100,date:'2026-10-07'}], ip:0, smSign:0, handsOn:true, done:'2026-10-08'},
     {id:'e9', emp:'tony', mod:'t2', assigned:'2026-09-29', due:'2026-10-13', reviewer:'priya', stepsDone:[0,1], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e10', so:'50877, 50902, 50914, 50931, 50948', emp:'eli', mod:'t2', assigned:'2026-09-01', due:'2026-09-15', reviewer:'priya', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:40,date:'2026-09-10'},{phase:0,score:60,date:'2026-09-11'},{phase:1,score:60,date:'2026-09-22'},{phase:2,score:60,date:'2026-10-06'}], ip:2, smSign:0, handsOn:false, done:null},
     {id:'esmall1', emp:'marcus', mod:'all1', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esm2', emp:'marcus', mod:'sm2', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esm3', emp:'marcus', mod:'sm3', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esm4', emp:'marcus', mod:'sm4', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm2', emp:'marcus', mod:'all2', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm3', emp:'marcus', mod:'all3', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm4', emp:'marcus', mod:'all4', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esm5', emp:'marcus', mod:'sm5', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esm6', emp:'marcus', mod:'sm6', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esm7', emp:'marcus', mod:'sm7', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
@@ -383,8 +384,8 @@ const SEED = {
     {id:'esm12', emp:'marcus', mod:'sm12', assigned:'2026-10-22', due:'2026-11-21', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esm13', emp:'marcus', mod:'sm13', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'esm14', emp:'marcus', mod:'sm14', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esm15', emp:'marcus', mod:'sm15', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
-    {id:'esm16', emp:'marcus', mod:'sm16', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm15', emp:'marcus', mod:'all5', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm16', emp:'marcus', mod:'all6', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e13', so:'51108', emp:'sam', mod:'t1', assigned:'2026-10-10', due:'2026-10-17', reviewer:'priya', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e14', emp:'andre', mod:'t1', assigned:'2026-09-22', due:'2026-09-29', reviewer:'gus', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-29'}], ip:0, smSign:0, handsOn:true, done:'2026-09-29'},
     {id:'e15', emp:'tony', mod:'t1', assigned:'2026-10-14', due:'2026-10-21', reviewer:'priya', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
@@ -455,7 +456,7 @@ function wrapWords(t, n){ const lines = ['']; t.split(' ').forEach(w => { const 
 function badgeSvg(e, earned){
   const m = M(e.mod), id = 'arc-' + e.id, lines = wrapWords(m.title.toUpperCase(), 17);
   const ring = earned ? '#FFC112' : '#B5B5B0', bg = earned ? '#000' : '#ECECE9', ink = earned ? '#fff' : '#6E6E69', sub = earned ? '#C9C9C4' : '#8A8A85';
-  const who = m.allEmployees ? 'All employees' : m.roles[0], line2 = m.tier.startsWith('Module') ? `${who} · ${m.tier}` : who;
+  const who = m.allEmployees ? 'All employees' : m.roles[0], line2 = who;
   return `<svg viewBox="0 0 220 220" role="img" aria-label="${earned ? 'Certified' : 'Not earned yet'}: ${esc(m.title)}">
     <circle cx="110" cy="110" r="104" fill="${bg}"/><circle cx="110" cy="110" r="96" fill="none" stroke="${ring}" stroke-width="6"/>
     <circle cx="110" cy="110" r="79" fill="none" stroke="${ring}" stroke-width="1.5" stroke-dasharray="3 5"/>
@@ -468,12 +469,14 @@ function badgeSvg(e, earned){
   </svg>`;
 }
 const roleLabel = m => m.allEmployees ? 'All employees' : m.roles.join(', ');
+const tierLabel = m => m.allEmployees ? 'Starter' : (m.level || 'Role');
 const LEVELS = ['Basic', 'Advanced', 'Master'];
 const LEVEL_NAME = {Basic:'Fullbay Basics', Advanced:'Fullbay Advanced', Master:'Fullbay Master'};
 const levelMods = (level, role) => DB.modules.filter(m => m.level === level && m.status === 'Published' && !m.sample && m.roles.includes(role));
 const levelReady = (level, role) => levelMods(level, role).some(m => !m.allEmployees);
 function levelDone(empId, level){ const mods = levelMods(level, P(empId).role); if (!levelReady(level, P(empId).role)) return null; const ens = mods.map(m => DB.enr.find(e => e.emp === empId && e.mod === m.id && e.done)); return ens.every(Boolean) ? ens.map(e => e.done).sort().at(-1) : null; }
-function lockedFor(e){ const i = LEVELS.indexOf(M(e.mod).level); return i > 0 && !e.done && !levelDone(e.emp, LEVELS[i - 1]); }
+const starterOpen = empId => DB.enr.some(x => x.emp === empId && M(x.mod) && M(x.mod).allEmployees && !x.done);
+function lockedFor(e){ const m = M(e.mod); if (e.done) return ''; if (!m.allEmployees && starterOpen(e.emp)) return 'starter'; const i = LEVELS.indexOf(m.level); return i > 0 && !levelDone(e.emp, LEVELS[i - 1]) ? 'level' : ''; }
 const star = (cx, cy, r, fill) => { const pts = Array.from({length: 10}, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(' '); return `<polygon points="${pts}" fill="${fill}"/>`; };
 function achievementSvg(level, count, key){
   const name = LEVEL_NAME[level].split(' '), id = 'ach-' + key;
@@ -568,7 +571,7 @@ function vMyTraining(){
   const open = mine.filter(e => !e.done), done = mine.filter(e => e.done);
   const card = e => { const m = M(e.mod), s = shown(e), b = bestScore(e);
     return `<button class="card" type="button" data-act="open" data-id="${e.id}">
-      <div class="meta"><span class="tag">${esc(roleLabel(m))} · ${m.tier}</span>${pill(s)}</div>
+      <div class="meta"><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)}</span>${pill(s)}</div>
       <h3>${esc(m.title)}</h3>
       <div class="meta small muted"><span>${e.done ? 'Finished ' + fmt(e.done) : 'Due <span class="mono">' + fmt(e.due) + '</span>'}</span><span>${b !== null ? 'Best score <span class="mono">' + b + '%</span>' : stepsDoneN(e) + ' of ' + stepsTotal(e) + ' steps'}</span></div>
     </button>`; };
@@ -583,7 +586,7 @@ function vPlayer(){
   const m = M(e.mod), s = shown(e), st = status(e);
   const steps = m.items.filter(i => i.type === 'step'), qs = m.items.filter(i => i.type === 'quiz'), so = m.items.find(i => i.type === 'signoff');
   const mineView = e.emp === S.viewer;
-  const lk = lockedFor(e), prevName = lk ? LEVEL_NAME[LEVELS[LEVELS.indexOf(m.level) - 1]] : '';
+  const lk = lockedFor(e), prevName = lk === 'level' ? LEVEL_NAME[LEVELS[LEVELS.indexOf(m.level) - 1]] : '';
   const locked = e.done || st === 'final' || st === 'needsIP' || lk;
   const cur = phaseAtt(e, e.ip), limit = e.ip === 0 ? 2 : 1;
   const canQuiz = mineView && !locked && stepsComplete(e) && soReady(e) && !quizPassed(e) && cur.length < limit;
@@ -594,7 +597,7 @@ function vPlayer(){
   const review = qr && qr.missed.length ? `<div class="review"><b class="sohead">Review what you missed</b>${qr.missed.map(x => `<div class="rv"><b>${x.n}. ${esc(x.q)}</b><span>Your answer: <span class="rvx">${esc(x.pick)}</span></span>${qr.reveal ? `<span>Correct answer: <span class="rvok">${esc(x.right)}</span></span>` : ''}</div>`).join('')}<p class="small muted">${qr.reveal ? 'Not sure why? Ask your trainer or Service Manager to walk you through it.' : 'Review the steps, then try again. The correct answers show after you pass or use your last attempt. Questions? Ask your trainer or Service Manager.'}</p></div>` : '';
   const result = qr ? `<div class="callout ${qr.pass ? 'good' : 'bad'}"><b>${qr.pass ? 'Passed' : 'Not passed'}: ${qr.score}%</b><span>${esc(qr.msg)}</span></div>${review}` : '';
   if (lk) {
-    quizBlock = `<p class="muted">Locked until you earn ${esc(prevName)}.</p>`;
+    quizBlock = lk === 'starter' ? `<p class="muted">Locked until you finish your starter modules.</p>` : `<p class="muted">Locked until you earn ${esc(prevName)}.</p>`;
   } else if (st === 'final' || s === 'contact') {
     quizBlock = mineView ? `<div class="callout warn"><b>Please see your Service Manager.</b><span>${esc(sm ? sm.name : 'Your Service Manager')} will talk with you about next steps.</span></div>` : '';
   } else if (st === 'needsIP') {
@@ -626,10 +629,11 @@ function vPlayer(){
   }
 
   return `<div><button class="btn ghost" type="button" data-act="go" data-v="mytraining">← My Training</button></div>
-  <div class="hero"><div class="eyebrow"><span class="dashes"><i></i><i></i><i></i></span><span>${esc(roleLabel(m))}</span><span>•</span><span>${m.tier}</span><span>•</span><span class="y">Due ${fmt(e.due)}</span><span>•</span><span>Assigned ${fmt(e.assigned)}</span></div>
+  <div class="hero"><div class="eyebrow"><span class="dashes"><i></i><i></i><i></i></span><span>${esc(roleLabel(m))}</span><span>•</span><span>${tierLabel(m)}</span><span>•</span><span class="y">Due ${fmt(e.due)}</span><span>•</span><span>Assigned ${fmt(e.assigned)}</span></div>
     <div class="herorow"><h1>${esc(m.title)}</h1>${pill(s)}</div>
     ${m.why ? `<p class="lead"><b>Why it matters:</b> ${rich(m.why)}</p>` : ''}</div>
-  ${lk ? `<div class="callout warn"><b>Locked</b><span>This is a ${esc(LEVEL_NAME[m.level])} module. It unlocks when you finish every ${esc(prevName)} module.</span></div>` : ''}
+  ${m.video ? `<section class="panel vidpanel"><h2>Watch first</h2><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video><p class="small muted">Watch the video, then do the steps below.</p></section>` : ''}
+  ${lk === 'starter' ? `<div class="callout warn"><b>Locked</b><span>Role modules unlock when you finish every starter module.</span></div>` : lk ? `<div class="callout warn"><b>Locked</b><span>This is a ${esc(LEVEL_NAME[m.level])} module. It unlocks when you finish every ${esc(prevName)} module.</span></div>` : ''}
   ${e.done ? `<section class="panel earned"><div class="bdg big">${badgeSvg(e, true)}</div><div class="earnedtext"><span class="caps" style="color:var(--good)">Badge earned</span><h2>${esc(m.title)}</h2><p>Completed ${fmt(e.done)}${e.done > e.due ? ' (after the ' + fmt(e.due) + ' due date)' : ''} · best quiz score ${bestScore(e)}%.</p><p class="small muted">${mineView ? 'This badge now shows in My badges on your My Training page.' : 'This badge shows in My badges on the employee\'s My Training page.'}</p></div></section>` : ''}
   <div class="split">
     <section class="panel">
@@ -693,7 +697,7 @@ function vDashboard(){
   const max = Math.max(1, ...mods.map(m => en.filter(e => e.mod === m.id).length));
   const modRows = mods.map(m => { const me2 = en.filter(e => e.mod === m.id);
     const segs = CAT.map(([k,lab,col]) => { const v = me2.filter(e => catOf(e) === k).length; return v ? `<i style="width:${(v/max*100).toFixed(2)}%;background:${col}" title="${lab}: ${v}"></i>` : ''; }).join('');
-    return `<div class="mrow"><div class="mname"><b>${esc(m.title)}</b><span>${esc(roleLabel(m))}${m.roles[0] === 'Tech' ? ' · ' + m.tier : ''}</span></div><div class="mbar" role="img" aria-label="${esc(m.title)}: ${CAT.map(([k,lab]) => lab + ' ' + me2.filter(e => catOf(e) === k).length).join(', ')}">${segs}</div><div class="mval mono">${me2.filter(e => e.done).length} of ${me2.length} done</div></div>`; }).join('');
+    return `<div class="mrow"><div class="mname"><b>${esc(m.title)}</b><span>${esc(roleLabel(m))}</span></div><div class="mbar" role="img" aria-label="${esc(m.title)}: ${CAT.map(([k,lab]) => lab + ' ' + me2.filter(e => catOf(e) === k).length).join(', ')}">${segs}</div><div class="mval mono">${me2.filter(e => e.done).length} of ${me2.length} done</div></div>`; }).join('');
   const legend = CAT.map(([k,lab,col]) => `<span><i style="background:${col}"></i>${lab}</span>`).join('');
 
   // by location
@@ -771,7 +775,7 @@ function vDetail(){
   if (!e.done && e.ip > 0 && e.smSign < e.ip && st !== 'needsIP' && st !== 'final' && (isSM || admin)) actions.push(`<button class="btn good" type="button" data-act="smsign" data-id="${e.id}">Sign off: works without assistance</button>`);
   const related = DB.audit.filter(a => a.what.includes(p.name) && a.what.includes(m.title) && (!a.internal || canSeeFinal(e)));
   return `<div><button class="btn ghost" type="button" data-act="go" data-v="team">← Team progress</button></div>
-  <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${m.tier}</span><h1 style="margin-top:6px">${esc(p.name)} · ${esc(m.title)}</h1><p>${esc(p.role)} · ${esc(p.loc)} · Service Manager: ${esc(sm ? sm.name : '—')}</p></div>${pill(s)}</div>
+  <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)}</span><h1 style="margin-top:6px">${esc(p.name)} · ${esc(m.title)}</h1><p>${esc(p.role)} · ${esc(p.loc)} · Service Manager: ${esc(sm ? sm.name : '—')}</p></div>${pill(s)}</div>
   ${st === 'final' && canSeeFinal(e) ? `<div class="callout internal"><span><span class="tag internal">Internal only</span></span><b>Failed after the second in-person training.</b><span>Per shop policy, this goes to management for a decision. The employee sees only "See your Service Manager." Admins and ${esc(sm ? sm.name : 'the Service Manager')} are the only people who can see this status.</span></div>` : ''}
   <section class="panel"><div class="facts">
     <div><span class="k">Assigned</span><span class="mono">${fmt(e.assigned)}</span></div>
@@ -797,7 +801,7 @@ function vDetail(){
   </div>`;
 }
 
-const modNum = m => +(m.tier.match(/\d+/) || [999])[0];
+const modNum = m => (m.order ?? 999);
 function enrollPlan(){
   const f = S.ef, sc = scope().filter(id => id !== S.viewer && P(id).active);
   const people = (f.by === 'role' ? sc.filter(id => P(id).role === f.role) : f.picks.filter(id => sc.includes(id))).map(P);
@@ -838,7 +842,7 @@ function vEnroll(){
       ${f.by === 'role' ? `<div class="field"><label for="ef_role">Job role</label><select id="ef_role" data-ef="role">${roles.map(r => `<option ${r === f.role ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>` : ''}
       <div class="field"><label for="ef_what">What to assign</label><select id="ef_what" data-ef="what">
         <optgroup label="Whole level">${levels.map(l => `<option value="level:${l}" ${f.what === 'level:' + l ? 'selected' : ''}>${f.by === 'role' ? `${esc(LEVEL_NAME[l])} · ${esc(f.role)} (${levelMods(l, f.role).length} module${levelMods(l, f.role).length === 1 ? '' : 's'})` : `${esc(LEVEL_NAME[l])} · each person's own role`}</option>`).join('')}</optgroup>
-        <optgroup label="Single module">${pub.map(x => `<option value="${x.id}" ${x.id === f.what ? 'selected' : ''}>${esc(roleLabel(x))} · ${esc(x.tier)} · ${esc(x.title)}</option>`).join('')}</optgroup></select></div>
+        <optgroup label="Single module">${pub.map(x => `<option value="${x.id}" ${x.id === f.what ? 'selected' : ''}>${esc(roleLabel(x))} · ${esc(x.title)}</option>`).join('')}</optgroup></select></div>
       ${plan.isLevel ? `<div class="field"><label for="ef_start">Start date</label><input type="date" id="ef_start" data-ef="start" value="${f.start}"></div>`
         : `<div class="field"><label for="ef_due">Due date</label><input type="date" id="ef_due" data-ef="due" value="${f.due}"></div>`}
       <div class="field"><label for="ef_rev">Hands-on reviewer</label><select id="ef_rev" data-ef="reviewer"><option value="">Employee's Service Manager</option>${reviewers.map(r => `<option value="${r.id}" ${r.id === f.reviewer ? 'selected' : ''}>${esc(r.name)} (${r.access})</option>`).join('')}</select></div>
@@ -849,7 +853,7 @@ function vEnroll(){
   ${plan.isLevel ? `<section class="panel"><div class="ptitle"><h2>${esc(LEVEL_NAME[plan.level])} modules</h2><span class="caps">${plan.chosen.length} of ${plan.pool.length} selected</span></div>
     <p class="small muted">Only modules built for ${f.by === 'role' ? esc(f.role) + 's' : 'each person\'s own job role'}, plus any module marked for all employees, are listed. Everything listed is checked; uncheck any that don't apply. Due dates start out one after another from the start date, using each module's days to complete. Change any date to set it yourself; the modules after it follow on from your date${plan.people[0] ? ` (shown for ${esc(plan.people[0].name)})` : ''}.</p>
     ${plan.pool.length ? `<div class="tablewrap"><table><thead><tr><th></th><th>Module</th><th>For</th><th class="num">Days</th><th>Due date</th></tr></thead><tbody>
-    ${plan.pool.map(m => { const on = !f.skip.includes(m.id); return `<tr><td><input type="checkbox" id="sk_${m.id}" data-skip="${m.id}" ${on ? 'checked' : ''} aria-label="Include ${esc(m.title)}"></td><td><b>${esc(m.tier)}</b> · ${esc(m.title)}</td><td>${esc(roleLabel(m))}</td><td class="num">${m.days}</td><td>${on && firstDue[m.id] ? `<input type="date" id="du_${m.id}" data-due="${m.id}" value="${firstDue[m.id]}" aria-label="Due date for ${esc(m.title)}"${(f.dueSet || {})[m.id] ? ' style="border-color:var(--yellow-deep)"' : ''}>` : '—'}</td></tr>`; }).join('')}
+    ${plan.pool.map(m => { const on = !f.skip.includes(m.id); return `<tr><td><input type="checkbox" id="sk_${m.id}" data-skip="${m.id}" ${on ? 'checked' : ''} aria-label="Include ${esc(m.title)}"></td><td>${esc(m.title)}</td><td>${esc(roleLabel(m))}</td><td class="num">${m.days}</td><td>${on && firstDue[m.id] ? `<input type="date" id="du_${m.id}" data-due="${m.id}" value="${firstDue[m.id]}" aria-label="Due date for ${esc(m.title)}"${(f.dueSet || {})[m.id] ? ' style="border-color:var(--yellow-deep)"' : ''}>` : '—'}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<div class="empty">No modules in this level for the selected people yet.</div>'}
     ${plan.level !== 'Basic' ? `<p class="small muted">${esc(LEVEL_NAME[plan.level])} modules stay hidden from each employee until they earn ${esc(LEVEL_NAME[LEVELS[LEVELS.indexOf(plan.level) - 1]])}.</p>` : ''}</section>` : ''}
   <section class="panel"><div class="row" style="justify-content:space-between"><div><b>${plan.rows.length} enrollment${plan.rows.length === 1 ? '' : 's'}</b> for ${plan.people.length} ${plan.people.length === 1 ? 'person' : 'people'}${plan.skipped ? ` · <span class="muted">${plan.skipped} skipped, already enrolled</span>` : ''}</div>
@@ -894,9 +898,10 @@ function vModules(){
     const m = M(S.mod);
     const tcount = t => m.items.filter(i => i.type === t).length;
     return `<div><button class="btn ghost" type="button" data-act="modclose">← All modules</button></div>
-    <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${m.tier} · Version ${m.version}</span><h1 style="margin-top:6px">${esc(m.title)}</h1><p>${tcount('step')} steps · ${tcount('quiz')} quiz questions · ${tcount('signoff')} hands-on check · Passing score 80% · ${m.days} days to complete</p></div>
+    <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)} · Version ${m.version}</span><h1 style="margin-top:6px">${esc(m.title)}</h1><p>${tcount('step')} steps · ${tcount('quiz')} quiz questions · ${tcount('signoff')} hands-on check · Passing score 80% · ${m.days} days to complete</p></div>
       <button class="btn ${m.status === 'Published' ? '' : 'primary'}" type="button" data-act="togglepub" data-id="${m.id}">${m.status === 'Published' ? 'Move back to draft' : 'Publish'}</button></div>
     ${m.why ? `<div class="callout info"><b>Why it matters</b><span>${rich(m.why)}</span></div>` : ''}
+    ${m.video ? `<section class="panel vidpanel"><h2>Video</h2><video class="vid" controls preload="metadata" playsinline src="${esc(m.video)}"></video></section>` : ''}
     <section class="panel"><h2>Items</h2>
       <div class="tablewrap"><table><thead><tr><th>#</th><th>Type</th><th>Content</th></tr></thead><tbody>
       ${m.items.map((it,i) => `<tr><td class="mono">${i + 1}</td><td><span class="tag">${it.type === 'step' ? 'Step' : it.type === 'quiz' ? 'Quiz' : 'Hands-on'}</span></td><td>${it.type === 'quiz' ? esc(it.q) : rich(it.text)}${it.type === 'quiz' ? `<div class="small muted">Answer: ${esc(it.options[it.answer])}</div>` : ''}</td></tr>`).join('')}
@@ -910,8 +915,8 @@ function vModules(){
     ${m.items.some(i => i.type === 'quiz') ? `<section class="panel"><h2>Quiz preview</h2><p class="small muted">What the employee sees. Each question is a dropdown; 80% to pass.</p><form>${quizFields(m.items.filter(i => i.type === 'quiz'), 'pv' + m.id, false)}</form></section>` : ''}`;
   }
   return `<div class="head"><div><h1>Modules</h1><p>Only admins create and edit modules. Only published modules can be assigned.</p></div></div>
-  <div class="tablewrap"><table><thead><tr><th>Module</th><th>Job roles</th><th>Tier</th><th class="num">Items</th><th class="num">Enrolled</th><th>Status</th></tr></thead><tbody>
-  ${DB.modules.map(m => `<tr class="click" data-act="modopen" data-id="${m.id}"><td><b>${esc(m.title)}</b></td><td>${esc(roleLabel(m))}</td><td>${m.tier}</td><td class="num">${m.items.length}</td><td class="num">${DB.enr.filter(e => e.mod === m.id).length}</td><td>${m.status === 'Published' ? '<span class="pill s-completed">Published</span>' : '<span class="pill s-notstarted">Draft</span>'}</td></tr>`).join('')}
+  <div class="tablewrap"><table><thead><tr><th>Module</th><th>Job roles</th><th>Group</th><th class="num">Items</th><th class="num">Enrolled</th><th>Status</th></tr></thead><tbody>
+  ${[...DB.modules].sort((a, b) => (a.allEmployees ? -1 : 0) - (b.allEmployees ? -1 : 0) || roleLabel(a).localeCompare(roleLabel(b)) || modNum(a) - modNum(b)).map(m => `<tr class="click" data-act="modopen" data-id="${m.id}"><td><b>${esc(m.title)}</b></td><td>${esc(roleLabel(m))}</td><td>${tierLabel(m)}</td><td class="num">${m.items.length}</td><td class="num">${DB.enr.filter(e => e.mod === m.id).length}</td><td>${m.status === 'Published' ? '<span class="pill s-completed">Published</span>' : '<span class="pill s-notstarted">Draft</span>'}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
