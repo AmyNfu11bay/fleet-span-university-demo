@@ -12,7 +12,7 @@ Run `node tools/check-modules.js` from the repository root before every push.
   "title": "Diagnose button on the SO",
   "roles": ["Tech"],                // job roles this module is for
   "allEmployees": true,             // optional: a starter module every new employee takes first (lives in all-employees.js); role modules unlock after every starter module is done
-  "video": "videos/global-search.mp4", // optional: training video shown at the top of the module
+  "video": "videos/global-search.mp4", // optional: training video shown at the top of the module; for several parts use [{ "title": "Complaint and Cause", "src": "videos/…-part-1.mp4" }, …]
   "order": 2,                       // sort order within the track (never shown: modules are not numbered)
   "status": "Published",            // or "Draft" (drafts can't be assigned)
   "version": 2,                     // bump when the content changes

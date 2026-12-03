@@ -504,6 +504,16 @@ FSU_MODULES.push(
   "days": 1,
   "soCount": 3,
   "customers": true,
+  "video": [
+    {
+      "title": "Complaint and Cause",
+      "src": "videos/complete-the-so-part-1-complaint-and-cause.mp4"
+    },
+    {
+      "title": "Correction",
+      "src": "videos/complete-the-so-part-2-correction.mp4"
+    }
+  ],
   "why": "The SO is the shop's legal and financial record of the job. The customer reads the 3 Cs on the invoice to decide whether to pay it, a warranty claim lives or dies on them, and the next tech who touches the unit reads them to know what was already done. No clear Complaint: the tech chases the wrong problem. No Cause: the customer sees parts and hours with no reason and payment slows down. No Correction: nobody can prove the work was done. Three short, specific lines per Action Item protect the revenue, the customer relationship and the tech.",
   "before": [
     "You can log in to Fullbay and open a Service Order.",

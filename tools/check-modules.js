@@ -25,7 +25,10 @@ for (const m of ctx.FSU_MODULES) {
   if (!Number.isInteger(m.order) || m.order < 1) err('order must be a whole number (sort order only; never shown)');
   if (m.tier !== undefined) err('tier is retired: modules are not numbered; use order');
   if (/\bModules? \d/.test(JSON.stringify(m))) err('mentions a module number; refer to modules by name');
-  if (m.video !== undefined && !fs.existsSync(path.join(__dirname, '..', m.video))) err(`video file not found: ${m.video}`);
+  if (m.video !== undefined) {
+    const list = Array.isArray(m.video) ? m.video : [{ src: m.video }];
+    list.forEach((v, k) => { if (!v || !v.src) err(`video ${k + 1} needs a src`); else if (!fs.existsSync(path.join(__dirname, '..', v.src))) err(`video file not found: ${v.src}`); });
+  }
   if (!Array.isArray(m.roles) || !m.roles.length) err('roles must list at least one job role');
   if (!['Published', 'Draft'].includes(m.status)) err('status must be Published or Draft');
   if (!Number.isInteger(m.days) || m.days < 1) err('days must be a whole number of days to complete');
