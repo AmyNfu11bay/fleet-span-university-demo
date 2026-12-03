@@ -569,7 +569,7 @@ function myBadges(v, mine){
     <p class="small muted">You earn a badge when you pass the quiz and the sign-off check. Finish every module in a level to earn its achievement badge.</p></section>`;
 }
 function vMyTraining(){
-  const mine = DB.enr.filter(e => e.emp === S.viewer && !lockedFor(e)).sort((a,b) => (!!a.done - !!b.done) || a.due.localeCompare(b.due));
+  const mine = DB.enr.filter(e => e.emp === S.viewer && !lockedFor(e)).sort((a,b) => (!!a.done - !!b.done) || a.due.localeCompare(b.due) || modNum(M(a.mod)) - modNum(M(b.mod)));
   const v = me();
   const open = mine.filter(e => !e.done), done = mine.filter(e => e.done);
   const card = e => { const m = M(e.mod), s = shown(e), b = bestScore(e);
@@ -804,7 +804,7 @@ function vDetail(){
   </div>`;
 }
 
-const modNum = m => (m.order ?? 999);
+const modNum = m => (m.allEmployees ? 0 : 100) + (m.order ?? 899);
 function enrollPlan(){
   const f = S.ef, sc = scope().filter(id => id !== S.viewer && P(id).active);
   const people = (f.by === 'role' ? sc.filter(id => P(id).role === f.role) : f.picks.filter(id => sc.includes(id))).map(P);

@@ -6,7 +6,7 @@ FSU_MODULES.push(
   "roles": [
     "Tech"
   ],
-  "order": 4,
+  "order": 1,
   "level": "Basic",
   "status": "Published",
   "version": 3,
@@ -110,124 +110,12 @@ FSU_MODULES.push(
   ]
 },
 {
-  "id": "t2",
-  "title": "Diagnose button on the SO",
-  "roles": [
-    "Tech"
-  ],
-  "order": 6,
-  "level": "Basic",
-  "status": "Published",
-  "version": 5,
-  "days": 14,
-  "soCount": 10,
-  "why": "Diagnose is where the job gets real. Until it is marked diagnosed, Parts cannot quote and the customer cannot approve.",
-  "before": [
-    "The SO is in the **Diagnose** stage (the Service Advisor has created it and captured the customer signature).",
-    "You are clocked onto the job (see the Clock on and off jobs module)."
-  ],
-  "doneRight": "The Action Item shows diagnosed, the findings are clear enough that someone who was not there understands them, and parts are listed.",
-  "wrong": [
-    "You cannot find the button: the SO may not be past the signature step. Ask your Service Advisor.",
-    "You need to change the diagnosis after marking it: ask your Service Advisor to change it."
-  ],
-  "items": [
-    {
-      "type": "step",
-      "text": "Open the SO from **Tech Home**."
-    },
-    {
-      "type": "step",
-      "text": "Open the Action Item you are diagnosing."
-    },
-    {
-      "type": "step",
-      "text": "Write what you found in the **Cause** field. Say what is wrong in clear words and use AI to clean up your story."
-    },
-    {
-      "type": "step",
-      "text": "Add the parts you need (see the Request parts on the SO module). Do not enter prices."
-    },
-    {
-      "type": "step",
-      "text": "If the screen asks for usage (mileage or hours), enter it."
-    },
-    {
-      "type": "step",
-      "text": "Click **Diagnosed** on the Action Item. This sends any Special Order parts to Parts for a quote."
-    },
-    {
-      "type": "step",
-      "text": "Move to your next Action Item and repeat the above steps until all repairs have been diagnosed."
-    },
-    {
-      "type": "quiz",
-      "q": "What stage must the SO be in before you diagnose?",
-      "options": [
-        "Review",
-        "Diagnose",
-        "Invoiced",
-        "Closed"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "quiz",
-      "q": "Where do you write what you found?",
-      "options": [
-        "In the Cause field",
-        "In a text to the Service Advisor",
-        "On a sticky note",
-        "In the customer notes"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "quiz",
-      "q": "When you add the parts you need, what do you leave out?",
-      "options": [
-        "The part description",
-        "The quantity",
-        "Prices",
-        "Nothing"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "quiz",
-      "q": "What happens when you click Diagnosed on the Action Item?",
-      "options": [
-        "The SO is invoiced",
-        "It sends any Special Order parts to Parts for a quote",
-        "You are clocked out",
-        "The customer is charged"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "quiz",
-      "q": "You cannot find the Diagnose button. What is the likely reason?",
-      "options": [
-        "Your login is broken",
-        "The SO may not be past the signature step",
-        "Parts has not quoted yet",
-        "The job is already complete"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "signoff",
-      "text": "You complete Diagnose on 10 SOs with no corrections. Your manager or trainer signs off and coaches you on anything that needs work."
-    }
-  ]
-},
-{
   "id": "t3",
   "title": "Courtesy Inspection on every SO",
   "roles": [
     "Tech"
   ],
-  "order": 7,
+  "order": 2,
   "level": "Basic",
   "status": "Published",
   "version": 3,
@@ -338,7 +226,7 @@ FSU_MODULES.push(
   "roles": [
     "Tech"
   ],
-  "order": 11,
+  "order": 3,
   "level": "Basic",
   "status": "Published",
   "version": 4,
@@ -448,12 +336,124 @@ FSU_MODULES.push(
   ]
 },
 {
+  "id": "t2",
+  "title": "Diagnose button on the SO",
+  "roles": [
+    "Tech"
+  ],
+  "order": 4,
+  "level": "Basic",
+  "status": "Published",
+  "version": 5,
+  "days": 14,
+  "soCount": 10,
+  "why": "Diagnose is where the job gets real. Until it is marked diagnosed, Parts cannot quote and the customer cannot approve.",
+  "before": [
+    "The SO is in the **Diagnose** stage (the Service Advisor has created it and captured the customer signature).",
+    "You are clocked onto the job (see the Clock on and off jobs module)."
+  ],
+  "doneRight": "The Action Item shows diagnosed, the findings are clear enough that someone who was not there understands them, and parts are listed.",
+  "wrong": [
+    "You cannot find the button: the SO may not be past the signature step. Ask your Service Advisor.",
+    "You need to change the diagnosis after marking it: ask your Service Advisor to change it."
+  ],
+  "items": [
+    {
+      "type": "step",
+      "text": "Open the SO from **Tech Home**."
+    },
+    {
+      "type": "step",
+      "text": "Open the Action Item you are diagnosing."
+    },
+    {
+      "type": "step",
+      "text": "Write what you found in the **Cause** field. Say what is wrong in clear words and use AI to clean up your story."
+    },
+    {
+      "type": "step",
+      "text": "Add the parts you need (see the Request parts on the SO module). Do not enter prices."
+    },
+    {
+      "type": "step",
+      "text": "If the screen asks for usage (mileage or hours), enter it."
+    },
+    {
+      "type": "step",
+      "text": "Click **Diagnosed** on the Action Item. This sends any Special Order parts to Parts for a quote."
+    },
+    {
+      "type": "step",
+      "text": "Move to your next Action Item and repeat the above steps until all repairs have been diagnosed."
+    },
+    {
+      "type": "quiz",
+      "q": "What stage must the SO be in before you diagnose?",
+      "options": [
+        "Review",
+        "Diagnose",
+        "Invoiced",
+        "Closed"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "quiz",
+      "q": "Where do you write what you found?",
+      "options": [
+        "In the Cause field",
+        "In a text to the Service Advisor",
+        "On a sticky note",
+        "In the customer notes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "quiz",
+      "q": "When you add the parts you need, what do you leave out?",
+      "options": [
+        "The part description",
+        "The quantity",
+        "Prices",
+        "Nothing"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "quiz",
+      "q": "What happens when you click Diagnosed on the Action Item?",
+      "options": [
+        "The SO is invoiced",
+        "It sends any Special Order parts to Parts for a quote",
+        "You are clocked out",
+        "The customer is charged"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "quiz",
+      "q": "You cannot find the Diagnose button. What is the likely reason?",
+      "options": [
+        "Your login is broken",
+        "The SO may not be past the signature step",
+        "Parts has not quoted yet",
+        "The job is already complete"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "signoff",
+      "text": "You complete Diagnose on 10 SOs with no corrections. Your manager or trainer signs off and coaches you on anything that needs work."
+    }
+  ]
+},
+{
   "id": "t5",
   "title": "Complete button on the SO",
   "roles": [
     "Tech"
   ],
-  "order": 12,
+  "order": 5,
   "level": "Basic",
   "status": "Published",
   "version": 4,
@@ -588,7 +588,7 @@ FSU_MODULES.push(
   "roles": [
     "Tech"
   ],
-  "order": 13,
+  "order": 6,
   "level": "Basic",
   "status": "Published",
   "version": 4,

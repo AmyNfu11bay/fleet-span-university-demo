@@ -1,6 +1,124 @@
 // Fleetspan University — starter modules every new employee takes first (role modules unlock after these). One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
+  "id": "all2",
+  "title": "What is Fullbay",
+  "roles": [
+    "Tech",
+    "Service Advisor",
+    "Parts",
+    "Service Manager",
+    "Operations Director"
+  ],
+  "allEmployees": true,
+  "order": 1,
+  "level": "Basic",
+  "status": "Published",
+  "version": 4,
+  "days": 1,
+  "soCount": 0,
+  "video": "videos/what-is-fullbay.mp4",
+  "why": "Fullbay is the system the whole shop runs on. When you know what it does, and what it doesn't, you see why every click you make matters.",
+  "before": [
+    "You have your own Fullbay login."
+  ],
+  "doneRight": "You can explain in your own words what Fullbay does for the shop and for the customer.",
+  "wrong": [
+    "Something in Fullbay doesn't look right: ask your manager or trainer, or ask Spike in the Get help with Spike module."
+  ],
+  "sources": [
+    {
+      "title": "What is Fullbay",
+      "url": "https://help.fullbay.com/en/articles/11626773-what-is-fullbay"
+    }
+  ],
+  "items": [
+    {
+      "type": "step",
+      "text": "Fullbay is repair shop software built for the heavy-duty industry. It runs in the cloud, so you can use it on a computer, phone or tablet."
+    },
+    {
+      "type": "step",
+      "text": "Everything about the customer lives in Fullbay: customers, units, contacts, service history and PM programs."
+    },
+    {
+      "type": "step",
+      "text": "Work moves one way: a service request comes in, becomes a Service Order, and comes out the other end as an accurate invoice."
+    },
+    {
+      "type": "step",
+      "text": "Every tech has their own login. Techs clock in and document their work on a phone or tablet, and the shop sees productivity in real time."
+    },
+    {
+      "type": "step",
+      "text": "Customers have their own portal. They can create service requests, watch repairs in real time, see service history, authorize repairs and pay invoices."
+    },
+    {
+      "type": "step",
+      "text": "Fullbay is not an accounting or payroll system. It tracks your working hours on a timesheet; payroll is done in a separate system."
+    },
+    {
+      "type": "quiz",
+      "q": "What is Fullbay?",
+      "options": [
+        "Accounting software",
+        "Repair shop software built for the heavy-duty industry",
+        "A payroll system",
+        "A parts catalog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "quiz",
+      "q": "Where can you use Fullbay?",
+      "options": [
+        "Only on the shop computer",
+        "Only at the front desk",
+        "On a computer, phone or tablet",
+        "Only on a laptop"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "quiz",
+      "q": "A service request goes into Fullbay. What comes out the other end?",
+      "options": [
+        "An invoice",
+        "A paycheck",
+        "A parts order",
+        "A warranty claim"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "quiz",
+      "q": "What can customers do in their portal?",
+      "options": [
+        "Change your clocked hours",
+        "Assign techs",
+        "Edit inspection results",
+        "Authorize repairs and pay invoices"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "quiz",
+      "q": "Fullbay is NOT which of these?",
+      "options": [
+        "Repair shop software",
+        "A payroll system",
+        "Cloud-based",
+        "A place to clock in"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "signoff",
+      "text": "You explain to your manager or trainer how a job moves through Fullbay, from service request to invoice."
+    }
+  ]
+},
+{
   "id": "all1",
   "title": "Translate Fullbay to Spanish",
   "roles": [
@@ -11,7 +129,7 @@ FSU_MODULES.push(
     "Operations Director"
   ],
   "allEmployees": true,
-  "order": 1,
+  "order": 2,
   "level": "Basic",
   "status": "Published",
   "version": 5,
@@ -236,124 +354,6 @@ FSU_MODULES.push(
   ]
 },
 {
-  "id": "all2",
-  "title": "What is Fullbay",
-  "roles": [
-    "Tech",
-    "Service Advisor",
-    "Parts",
-    "Service Manager",
-    "Operations Director"
-  ],
-  "allEmployees": true,
-  "order": 2,
-  "level": "Basic",
-  "status": "Published",
-  "version": 4,
-  "days": 1,
-  "soCount": 0,
-  "video": "videos/what-is-fullbay.mp4",
-  "why": "Fullbay is the system the whole shop runs on. When you know what it does, and what it doesn't, you see why every click you make matters.",
-  "before": [
-    "You have your own Fullbay login."
-  ],
-  "doneRight": "You can explain in your own words what Fullbay does for the shop and for the customer.",
-  "wrong": [
-    "Something in Fullbay doesn't look right: ask your manager or trainer, or ask Spike in the Get help with Spike module."
-  ],
-  "sources": [
-    {
-      "title": "What is Fullbay",
-      "url": "https://help.fullbay.com/en/articles/11626773-what-is-fullbay"
-    }
-  ],
-  "items": [
-    {
-      "type": "step",
-      "text": "Fullbay is repair shop software built for the heavy-duty industry. It runs in the cloud, so you can use it on a computer, phone or tablet."
-    },
-    {
-      "type": "step",
-      "text": "Everything about the customer lives in Fullbay: customers, units, contacts, service history and PM programs."
-    },
-    {
-      "type": "step",
-      "text": "Work moves one way: a service request comes in, becomes a Service Order, and comes out the other end as an accurate invoice."
-    },
-    {
-      "type": "step",
-      "text": "Every tech has their own login. Techs clock in and document their work on a phone or tablet, and the shop sees productivity in real time."
-    },
-    {
-      "type": "step",
-      "text": "Customers have their own portal. They can create service requests, watch repairs in real time, see service history, authorize repairs and pay invoices."
-    },
-    {
-      "type": "step",
-      "text": "Fullbay is not an accounting or payroll system. It tracks your working hours on a timesheet; payroll is done in a separate system."
-    },
-    {
-      "type": "quiz",
-      "q": "What is Fullbay?",
-      "options": [
-        "Accounting software",
-        "Repair shop software built for the heavy-duty industry",
-        "A payroll system",
-        "A parts catalog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "quiz",
-      "q": "Where can you use Fullbay?",
-      "options": [
-        "Only on the shop computer",
-        "Only at the front desk",
-        "On a computer, phone or tablet",
-        "Only on a laptop"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "quiz",
-      "q": "A service request goes into Fullbay. What comes out the other end?",
-      "options": [
-        "An invoice",
-        "A paycheck",
-        "A parts order",
-        "A warranty claim"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "quiz",
-      "q": "What can customers do in their portal?",
-      "options": [
-        "Change your clocked hours",
-        "Assign techs",
-        "Edit inspection results",
-        "Authorize repairs and pay invoices"
-      ],
-      "answer": 3
-    },
-    {
-      "type": "quiz",
-      "q": "Fullbay is NOT which of these?",
-      "options": [
-        "Repair shop software",
-        "A payroll system",
-        "Cloud-based",
-        "A place to clock in"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "signoff",
-      "text": "You explain to your manager or trainer how a job moves through Fullbay, from service request to invoice."
-    }
-  ]
-},
-{
   "id": "all3",
   "title": "Tech Home and your Details",
   "roles": [
@@ -487,8 +487,8 @@ FSU_MODULES.push(
   ]
 },
 {
-  "id": "all4",
-  "title": "Global Search",
+  "id": "all7",
+  "title": "Complete the SO: Complaint, Cause, Correction",
   "roles": [
     "Tech",
     "Service Advisor",
@@ -500,108 +500,179 @@ FSU_MODULES.push(
   "order": 4,
   "level": "Basic",
   "status": "Published",
-  "version": 4,
+  "version": 2,
   "days": 1,
-  "soCount": 1,
-  "video": "videos/global-search.mp4",
-  "why": "Global Search is the fastest way to open any SO by its number, without scrolling through lists.",
+  "soCount": 3,
+  "customers": true,
+  "why": "The SO is the shop's legal and financial record of the job. The customer reads the 3 Cs on the invoice to decide whether to pay it, a warranty claim lives or dies on them, and the next tech who touches the unit reads them to know what was already done. No clear Complaint: the tech chases the wrong problem. No Cause: the customer sees parts and hours with no reason and payment slows down. No Correction: nobody can prove the work was done. Three short, specific lines per Action Item protect the revenue, the customer relationship and the tech.",
   "before": [
-    "You know the number of the SO you are looking for."
+    "You can log in to Fullbay and open a Service Order.",
+    "You know your role's part of the SO workflow (Create → Diagnose → Price Parts → Authorize → Order Parts → Repair → Invoice).",
+    "One complaint = one Action Item. If the customer reports three problems, the SO gets three Action Items, each with its own 3 Cs."
   ],
-  "doneRight": "You open any SO in a few seconds using its number.",
+  "doneRight": "Every Action Item has a Complaint, a Cause, a Recommended Service and an Actual Service before it is marked Corrected. One complaint per Action Item; extra findings are their own Action Items. The Cause names a test or inspection; the Correction names the fix and how it was verified. A customer can read the invoice and understand what was wrong, why, and what was done, with no phone call.",
   "wrong": [
-    "Too many results: filter to Service Orders only.",
-    "The SO doesn't come up: check the number with your manager or trainer, and make sure it was created in the correct shop location."
+    "Complaint is vague (\"check truck\"): the tech asks the Service Advisor to call the customer or driver and rewrite it before diagnosing.",
+    "Tech finds a different problem than the complaint: write what you found in the Cause; add a new Action Item for any extra work. The Service Advisor gets approval before it's done.",
+    "Customer declines the repair: the Service Advisor moves it to **Pending Repairs** so it isn't lost. Don't delete it.",
+    "Action Item already marked Corrected with no Correction: the Service Manager rolls it back with the **Service Status** drop-down on the Action Item header (needs the permission) so the tech can fix **Actual Service** before invoicing.",
+    "Parts landed on the wrong Action Item: Parts moves them to the right line before the invoice is created."
   ],
   "sources": [
     {
-      "title": "Service Order Edit Tab",
-      "url": "https://help.fullbay.com/en/articles/12062010-service-order-edit-tab"
+      "title": "1 | Create a new Service Order",
+      "url": "https://help.fullbay.com/en/articles/12061994-1-create-a-new-service-order"
+    },
+    {
+      "title": "2 | Diagnose and Add Parts",
+      "url": "https://help.fullbay.com/en/articles/12036616-2-diagnose-and-add-parts"
+    },
+    {
+      "title": "6 | Repair",
+      "url": "https://help.fullbay.com/en/articles/12036689-6-repair"
+    },
+    {
+      "title": "Pending Repairs",
+      "url": "https://help.fullbay.com/en/articles/12036252-pending-repairs"
     }
   ],
   "items": [
     {
       "type": "step",
-      "text": "Click into the **Global Search** field at the top of Fullbay."
+      "text": "**Complaint**: what the customer or driver is reporting, in their words, about the symptom, not the fix. It goes in the **Complaint** section of the new SO. The Service Advisor writes it when the SO is created; the tech verifies it. Weak: \"Check truck.\" Strong: \"Driver reports air pressure drops overnight; unit won't build air above 90 psi at idle.\""
     },
     {
       "type": "step",
-      "text": "Select the **funnel icon** to filter your search."
+      "text": "**Cause**: why it is happening, and the test or inspection that proved it. No guess-and-replace. The tech types it in the **Cause** field at Diagnose, plus **Cause Type** if it has a red asterisk. Weak: \"Bad part.\" Strong: \"Performed leak-down test. Found air leak at primary tank drain valve; valve cracked at threads.\""
     },
     {
       "type": "step",
-      "text": "Refine the search by checking the Service Orders checkbox."
+      "text": "**Correction**: what will be done, then what was done and how it was verified. The tech writes the plan in **Recommended Service** at Diagnose (what the customer approves), then what was really done in **Actual Service** at Repair. Weak: \"Fixed.\" Strong: \"Replaced primary tank drain valve. Built air to 120 psi, 15-minute leak-down test, no leaks.\""
     },
     {
       "type": "step",
-      "text": "Type in the SO number that you are searching for."
+      "text": "The 3 Cs go in their fields, never in the Action Item **Notes** icon. Notes are shop-only and never print on the estimate or invoice. Add proof with the **Photos** icon; check **For Customer** on a photo to show it in the Customer Portal."
     },
     {
       "type": "step",
-      "text": "Select the SO from the drop-down to open it."
+      "text": "Write so a customer who has never seen the truck understands it. Spell out abbreviations the first time. PM and Global Service Action Items skip Diagnose by default, but still get an **Actual Service** entry: what was performed and any findings."
     },
     {
       "type": "step",
-      "text": "Use the same field to find a Customer, Unit or a Service Request quickly."
+      "text": "Service Advisor: click the **+** icon at the top of the screen and select **Service Order**. Fill in **Who is the customer?**, **Who is Requesting Service?** and **Which unit needs service?**, then the unit's **Mileage**."
+    },
+    {
+      "type": "step",
+      "text": "Service Advisor: click the **Complaint** section. Type each complaint in the customer's words. Each one becomes its own Action Item. You can also pick from the **Add Access/Return Item**, **Unit PM**, **Pending Repair** or **Global Service** drop-down."
+    },
+    {
+      "type": "step",
+      "text": "Service Advisor: for each complaint, select a **Component & System**, assign the **SOAI Technician**, and enter **Invoiced Hours** and the **Labor Rate**."
+    },
+    {
+      "type": "step",
+      "text": "Service Advisor: check **Pre-authorized** only if the customer has already approved that work. Use **Skip-diagnosis** only for standard work that needs no diagnosis (Global Services and PMs default to it). Click **Create** or **Create & Capture Signature**."
+    },
+    {
+      "type": "step",
+      "text": "Service Advisor: customer calls with a new problem mid-job? Add it as a new complaint on the same SO. It lands as its own Action Item below the last complaint. Never bury it in an existing one."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Diagnose: on **Tech Home**, under **Diagnose**, click the SO, then click the Action Item. It turns green when it is tracking your time. Read the Complaint and confirm it. If it's wrong or vague, tell the Service Advisor before you diagnose."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Diagnose: type what you found, and the test that proved it, in the **Cause** field. If **Cause Type** has a red asterisk, pick one from the drop-down. If you see a **Procedures** button, complete the procedures. Anything in orange is incomplete."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Diagnose: choose the **Component** and **System**, then type the planned fix in **Recommended Service**. Add the parts the repair needs, then click **Mark Action Item # As Diagnosed**."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Diagnose: found something else during inspection? It gets its own Action Item. An inspection procedure marked **Defective** creates one automatically. Never add unrelated work to the original complaint."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Repair: once the work is authorized and parts are in, the SO shows on **Tech Home** under **Repair**. Click the SO, then the Action Item, so it tracks your time."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Repair: type what you actually did, and how you verified it, in **Actual Service**. **Copy Recommendation** copies your Recommended Service. Use it only if that is exactly what you did, then add the verification. Enter **Mileage** if the field is required."
+    },
+    {
+      "type": "step",
+      "text": "Tech, Repair: check that every part you used is on this Action Item, then click **Mark Action Item # as Corrected**. When every Action Item is corrected (and reviewed, if your shop uses the Review step), the SO shows as **Ready To Invoice** under **Recent Completed Services** on the Service home page."
+    },
+    {
+      "type": "step",
+      "text": "Service Manager: open each SO in **Ready To Invoice** and read every Action Item's Complaint → Cause → Actual Service as if you were the customer. Anything vague goes back to the tech: use the **Service Status** drop-down on the Action Item header to roll it back (needs the permission), and tell the tech what to fix."
+    },
+    {
+      "type": "step",
+      "text": "Parts and Parts Runners: attach parts to the Action Item they belong to, never a different line. A part on the wrong line makes that line's Cause and Correction look wrong on the invoice."
+    },
+    {
+      "type": "step",
+      "text": "Biller: preview the invoice before **Create Invoice**. If any line is missing a Cause or Actual Service, or reads as \"fixed,\" send it back to the Service Manager. Don't invoice an incomplete story."
     },
     {
       "type": "quiz",
-      "q": "You know the SO number. What is the fastest way to open it?",
+      "q": "A customer reports three separate problems. How many Action Items should the SO have?",
       "options": [
-        "Scroll through Tech Home",
-        "Global Search",
-        "Ask the customer",
-        "Ask Parts"
+        "One, with all three listed",
+        "Three, one per complaint",
+        "Two, grouped by system",
+        "Whatever the tech decides"
       ],
       "answer": 1
     },
     {
       "type": "quiz",
-      "q": "What do you type into Global Search to find an SO?",
+      "q": "Which is the best Complaint?",
       "options": [
-        "The customer's phone number",
-        "Your password",
-        "The SO number",
-        "A part price"
+        "\"Replace brake pads\"",
+        "\"Check truck\"",
+        "\"Driver reports brakes squeal when stopping\""
       ],
       "answer": 2
     },
     {
       "type": "quiz",
-      "q": "You get too many results. What do you do?",
+      "q": "What must a strong Cause include?",
       "options": [
-        "Check the Service Orders checkbox",
-        "Log out",
-        "Close Fullbay",
-        "Ask Parts"
+        "The test or inspection that proved the problem",
+        "The part number ordered",
+        "The customer's PO number",
+        "The tech's estimated hours"
       ],
       "answer": 0
     },
     {
       "type": "quiz",
-      "q": "How do you open the SO after searching?",
+      "q": "During inspection you find a cracked air line unrelated to the complaint. What do you do?",
       "options": [
-        "Print the results",
-        "Select it from the drop-down",
-        "Email it",
-        "Clock out"
+        "Fix it under the original Action Item",
+        "Ignore it, it wasn't requested",
+        "Write it up as its own Action Item for approval"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "quiz",
+      "q": "Where does the tech write what was actually done to fix the unit?",
+      "options": [
+        "The Action Item Notes icon",
+        "The Actual Service field, before clicking Mark Action Item # as Corrected",
+        "The Recommended Service field, after the invoice is sent",
+        "The Complaint section"
       ],
       "answer": 1
     },
     {
-      "type": "quiz",
-      "q": "What else can you find quickly with Global Search?",
-      "options": [
-        "Your paycheck",
-        "Vendor prices only",
-        "Your schedule",
-        "A Customer, Unit or Service Request"
-      ],
-      "answer": 3
-    },
-    {
       "type": "signoff",
-      "text": "You open an SO with **Global Search** while your manager or trainer watches."
+      "text": "You complete or review the 3 Cs your role's way on 3 SOs with no help: a clear Complaint, Cause and Actual Service on every Action Item you touched (Techs and Service Advisors), parts on the right lines (Parts), or every Action Item checked before it goes to invoice (Service Managers, Billers and Operations Directors)."
     }
   ]
 },
@@ -848,8 +919,8 @@ FSU_MODULES.push(
   ]
 },
 {
-  "id": "all7",
-  "title": "Complete the SO: Complaint, Cause, Correction",
+  "id": "all4",
+  "title": "Global Search",
   "roles": [
     "Tech",
     "Service Advisor",
@@ -861,179 +932,108 @@ FSU_MODULES.push(
   "order": 7,
   "level": "Basic",
   "status": "Published",
-  "version": 2,
+  "version": 4,
   "days": 1,
-  "soCount": 3,
-  "customers": true,
-  "why": "The SO is the shop's legal and financial record of the job. The customer reads the 3 Cs on the invoice to decide whether to pay it, a warranty claim lives or dies on them, and the next tech who touches the unit reads them to know what was already done. No clear Complaint: the tech chases the wrong problem. No Cause: the customer sees parts and hours with no reason and payment slows down. No Correction: nobody can prove the work was done. Three short, specific lines per Action Item protect the revenue, the customer relationship and the tech.",
+  "soCount": 1,
+  "video": "videos/global-search.mp4",
+  "why": "Global Search is the fastest way to open any SO by its number, without scrolling through lists.",
   "before": [
-    "You can log in to Fullbay and open a Service Order.",
-    "You know your role's part of the SO workflow (Create → Diagnose → Price Parts → Authorize → Order Parts → Repair → Invoice).",
-    "One complaint = one Action Item. If the customer reports three problems, the SO gets three Action Items, each with its own 3 Cs."
+    "You know the number of the SO you are looking for."
   ],
-  "doneRight": "Every Action Item has a Complaint, a Cause, a Recommended Service and an Actual Service before it is marked Corrected. One complaint per Action Item; extra findings are their own Action Items. The Cause names a test or inspection; the Correction names the fix and how it was verified. A customer can read the invoice and understand what was wrong, why, and what was done, with no phone call.",
+  "doneRight": "You open any SO in a few seconds using its number.",
   "wrong": [
-    "Complaint is vague (\"check truck\"): the tech asks the Service Advisor to call the customer or driver and rewrite it before diagnosing.",
-    "Tech finds a different problem than the complaint: write what you found in the Cause; add a new Action Item for any extra work. The Service Advisor gets approval before it's done.",
-    "Customer declines the repair: the Service Advisor moves it to **Pending Repairs** so it isn't lost. Don't delete it.",
-    "Action Item already marked Corrected with no Correction: the Service Manager rolls it back with the **Service Status** drop-down on the Action Item header (needs the permission) so the tech can fix **Actual Service** before invoicing.",
-    "Parts landed on the wrong Action Item: Parts moves them to the right line before the invoice is created."
+    "Too many results: filter to Service Orders only.",
+    "The SO doesn't come up: check the number with your manager or trainer, and make sure it was created in the correct shop location."
   ],
   "sources": [
     {
-      "title": "1 | Create a new Service Order",
-      "url": "https://help.fullbay.com/en/articles/12061994-1-create-a-new-service-order"
-    },
-    {
-      "title": "2 | Diagnose and Add Parts",
-      "url": "https://help.fullbay.com/en/articles/12036616-2-diagnose-and-add-parts"
-    },
-    {
-      "title": "6 | Repair",
-      "url": "https://help.fullbay.com/en/articles/12036689-6-repair"
-    },
-    {
-      "title": "Pending Repairs",
-      "url": "https://help.fullbay.com/en/articles/12036252-pending-repairs"
+      "title": "Service Order Edit Tab",
+      "url": "https://help.fullbay.com/en/articles/12062010-service-order-edit-tab"
     }
   ],
   "items": [
     {
       "type": "step",
-      "text": "**Complaint**: what the customer or driver is reporting, in their words, about the symptom, not the fix. It goes in the **Complaint** section of the new SO. The Service Advisor writes it when the SO is created; the tech verifies it. Weak: \"Check truck.\" Strong: \"Driver reports air pressure drops overnight; unit won't build air above 90 psi at idle.\""
+      "text": "Click into the **Global Search** field at the top of Fullbay."
     },
     {
       "type": "step",
-      "text": "**Cause**: why it is happening, and the test or inspection that proved it. No guess-and-replace. The tech types it in the **Cause** field at Diagnose, plus **Cause Type** if it has a red asterisk. Weak: \"Bad part.\" Strong: \"Performed leak-down test. Found air leak at primary tank drain valve; valve cracked at threads.\""
+      "text": "Select the **funnel icon** to filter your search."
     },
     {
       "type": "step",
-      "text": "**Correction**: what will be done, then what was done and how it was verified. The tech writes the plan in **Recommended Service** at Diagnose (what the customer approves), then what was really done in **Actual Service** at Repair. Weak: \"Fixed.\" Strong: \"Replaced primary tank drain valve. Built air to 120 psi, 15-minute leak-down test, no leaks.\""
+      "text": "Refine the search by checking the Service Orders checkbox."
     },
     {
       "type": "step",
-      "text": "The 3 Cs go in their fields, never in the Action Item **Notes** icon. Notes are shop-only and never print on the estimate or invoice. Add proof with the **Photos** icon; check **For Customer** on a photo to show it in the Customer Portal."
+      "text": "Type in the SO number that you are searching for."
     },
     {
       "type": "step",
-      "text": "Write so a customer who has never seen the truck understands it. Spell out abbreviations the first time. PM and Global Service Action Items skip Diagnose by default, but still get an **Actual Service** entry: what was performed and any findings."
+      "text": "Select the SO from the drop-down to open it."
     },
     {
       "type": "step",
-      "text": "Service Advisor: click the **+** icon at the top of the screen and select **Service Order**. Fill in **Who is the customer?**, **Who is Requesting Service?** and **Which unit needs service?**, then the unit's **Mileage**."
-    },
-    {
-      "type": "step",
-      "text": "Service Advisor: click the **Complaint** section. Type each complaint in the customer's words. Each one becomes its own Action Item. You can also pick from the **Add Access/Return Item**, **Unit PM**, **Pending Repair** or **Global Service** drop-down."
-    },
-    {
-      "type": "step",
-      "text": "Service Advisor: for each complaint, select a **Component & System**, assign the **SOAI Technician**, and enter **Invoiced Hours** and the **Labor Rate**."
-    },
-    {
-      "type": "step",
-      "text": "Service Advisor: check **Pre-authorized** only if the customer has already approved that work. Use **Skip-diagnosis** only for standard work that needs no diagnosis (Global Services and PMs default to it). Click **Create** or **Create & Capture Signature**."
-    },
-    {
-      "type": "step",
-      "text": "Service Advisor: customer calls with a new problem mid-job? Add it as a new complaint on the same SO. It lands as its own Action Item below the last complaint. Never bury it in an existing one."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Diagnose: on **Tech Home**, under **Diagnose**, click the SO, then click the Action Item. It turns green when it is tracking your time. Read the Complaint and confirm it. If it's wrong or vague, tell the Service Advisor before you diagnose."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Diagnose: type what you found, and the test that proved it, in the **Cause** field. If **Cause Type** has a red asterisk, pick one from the drop-down. If you see a **Procedures** button, complete the procedures. Anything in orange is incomplete."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Diagnose: choose the **Component** and **System**, then type the planned fix in **Recommended Service**. Add the parts the repair needs, then click **Mark Action Item # As Diagnosed**."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Diagnose: found something else during inspection? It gets its own Action Item. An inspection procedure marked **Defective** creates one automatically. Never add unrelated work to the original complaint."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Repair: once the work is authorized and parts are in, the SO shows on **Tech Home** under **Repair**. Click the SO, then the Action Item, so it tracks your time."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Repair: type what you actually did, and how you verified it, in **Actual Service**. **Copy Recommendation** copies your Recommended Service. Use it only if that is exactly what you did, then add the verification. Enter **Mileage** if the field is required."
-    },
-    {
-      "type": "step",
-      "text": "Tech, Repair: check that every part you used is on this Action Item, then click **Mark Action Item # as Corrected**. When every Action Item is corrected (and reviewed, if your shop uses the Review step), the SO shows as **Ready To Invoice** under **Recent Completed Services** on the Service home page."
-    },
-    {
-      "type": "step",
-      "text": "Service Manager: open each SO in **Ready To Invoice** and read every Action Item's Complaint → Cause → Actual Service as if you were the customer. Anything vague goes back to the tech: use the **Service Status** drop-down on the Action Item header to roll it back (needs the permission), and tell the tech what to fix."
-    },
-    {
-      "type": "step",
-      "text": "Parts and Parts Runners: attach parts to the Action Item they belong to, never a different line. A part on the wrong line makes that line's Cause and Correction look wrong on the invoice."
-    },
-    {
-      "type": "step",
-      "text": "Biller: preview the invoice before **Create Invoice**. If any line is missing a Cause or Actual Service, or reads as \"fixed,\" send it back to the Service Manager. Don't invoice an incomplete story."
+      "text": "Use the same field to find a Customer, Unit or a Service Request quickly."
     },
     {
       "type": "quiz",
-      "q": "A customer reports three separate problems. How many Action Items should the SO have?",
+      "q": "You know the SO number. What is the fastest way to open it?",
       "options": [
-        "One, with all three listed",
-        "Three, one per complaint",
-        "Two, grouped by system",
-        "Whatever the tech decides"
+        "Scroll through Tech Home",
+        "Global Search",
+        "Ask the customer",
+        "Ask Parts"
       ],
       "answer": 1
     },
     {
       "type": "quiz",
-      "q": "Which is the best Complaint?",
+      "q": "What do you type into Global Search to find an SO?",
       "options": [
-        "\"Replace brake pads\"",
-        "\"Check truck\"",
-        "\"Driver reports brakes squeal when stopping\""
+        "The customer's phone number",
+        "Your password",
+        "The SO number",
+        "A part price"
       ],
       "answer": 2
     },
     {
       "type": "quiz",
-      "q": "What must a strong Cause include?",
+      "q": "You get too many results. What do you do?",
       "options": [
-        "The test or inspection that proved the problem",
-        "The part number ordered",
-        "The customer's PO number",
-        "The tech's estimated hours"
+        "Check the Service Orders checkbox",
+        "Log out",
+        "Close Fullbay",
+        "Ask Parts"
       ],
       "answer": 0
     },
     {
       "type": "quiz",
-      "q": "During inspection you find a cracked air line unrelated to the complaint. What do you do?",
+      "q": "How do you open the SO after searching?",
       "options": [
-        "Fix it under the original Action Item",
-        "Ignore it, it wasn't requested",
-        "Write it up as its own Action Item for approval"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "quiz",
-      "q": "Where does the tech write what was actually done to fix the unit?",
-      "options": [
-        "The Action Item Notes icon",
-        "The Actual Service field, before clicking Mark Action Item # as Corrected",
-        "The Recommended Service field, after the invoice is sent",
-        "The Complaint section"
+        "Print the results",
+        "Select it from the drop-down",
+        "Email it",
+        "Clock out"
       ],
       "answer": 1
     },
     {
+      "type": "quiz",
+      "q": "What else can you find quickly with Global Search?",
+      "options": [
+        "Your paycheck",
+        "Vendor prices only",
+        "Your schedule",
+        "A Customer, Unit or Service Request"
+      ],
+      "answer": 3
+    },
+    {
       "type": "signoff",
-      "text": "You complete or review the 3 Cs your role's way on 3 SOs with no help: a clear Complaint, Cause and Actual Service on every Action Item you touched (Techs and Service Advisors), parts on the right lines (Parts), or every Action Item checked before it goes to invoice (Service Managers, Billers and Operations Directors)."
+      "text": "You open an SO with **Global Search** while your manager or trainer watches."
     }
   ]
 }
