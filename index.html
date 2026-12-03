@@ -305,6 +305,7 @@ const SEED = {
     {id:'gus', name:'Gus Pruitt', role:'Tech', access:'Reviewer', loc:'Main shop', mgr:'marcus', active:true},
     {id:'luis', name:'Luis Ortega', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
     {id:'jake', name:'Jake Turner', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'riley', name:'Riley Brooks', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
     {id:'andre', name:'Andre Wells', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
     {id:'kelly', name:'Kelly Moss', role:'Service Advisor', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
     {id:'ray', name:'Ray Collins', role:'Parts', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
@@ -315,6 +316,19 @@ const SEED = {
   ],
   modules: window.FSU_MODULES,
   enr: [
+    {id:'er1', emp:'riley', mod:'all2', assigned:'2026-12-03', due:'2026-12-04', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er2', emp:'riley', mod:'all1', assigned:'2026-12-03', due:'2026-12-11', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er3', emp:'riley', mod:'all3', assigned:'2026-12-03', due:'2026-12-12', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er4', emp:'riley', mod:'all7', assigned:'2026-12-03', due:'2026-12-13', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er5', emp:'riley', mod:'all5', assigned:'2026-12-03', due:'2026-12-14', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er6', emp:'riley', mod:'all6', assigned:'2026-12-03', due:'2026-12-15', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er7', emp:'riley', mod:'all4', assigned:'2026-12-03', due:'2026-12-16', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er8', emp:'riley', mod:'t1', assigned:'2026-12-03', due:'2026-12-23', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er9', emp:'riley', mod:'t3', assigned:'2026-12-03', due:'2027-01-06', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er10', emp:'riley', mod:'t4', assigned:'2026-12-03', due:'2027-01-20', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er11', emp:'riley', mod:'t2', assigned:'2026-12-03', due:'2027-02-03', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er12', emp:'riley', mod:'t5', assigned:'2026-12-03', due:'2027-02-17', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er13', emp:'riley', mod:'t6', assigned:'2026-12-03', due:'2027-03-03', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
     {id:'e29', emp:'luis', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-03'}], ip:0, smSign:0, handsOn:true, done:'2026-09-03'},
     {id:'e30', emp:'jake', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-04'}], ip:0, smSign:0, handsOn:true, done:'2026-09-04'},
     {id:'esa2', emp:'kelly', mod:'all2', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
@@ -942,7 +956,7 @@ const VIEWS = {mytraining:vMyTraining, player:vPlayer, queue:vQueue, dashboard:v
 function render(){
   if (!allowed(S.view)) { S.view = homeFor(); }
   const sel = document.getElementById('viewer');
-  const opts = [['dana','Admin'],['marcus','Service Manager'],['priya','Service Manager'],['gus','Reviewer'],['luis','Tech'],['jake','Tech'],['kelly','Service Advisor'],['ray','Parts']];
+  const opts = [['dana','Admin'],['marcus','Service Manager'],['priya','Service Manager'],['gus','Reviewer'],['luis','Tech'],['jake','Tech'],['riley','New Tech'],['kelly','Service Advisor'],['ray','Parts']];
   sel.innerHTML = opts.map(([id,t]) => `<option value="${id}" ${id === S.viewer ? 'selected' : ''}>${t} · ${esc(P(id).name)}</option>`).join('');
   renderNav();
   document.getElementById('main').innerHTML = `<div class="wrap">${VIEWS[S.view]()}</div>`;
