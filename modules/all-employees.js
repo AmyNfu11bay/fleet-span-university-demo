@@ -500,7 +500,7 @@ FSU_MODULES.push(
   "order": 4,
   "level": "Basic",
   "status": "Published",
-  "version": 2,
+  "version": 3,
   "days": 1,
   "soCount": 3,
   "customers": true,
@@ -566,6 +566,10 @@ FSU_MODULES.push(
     {
       "type": "step",
       "text": "Write so a customer who has never seen the truck understands it. Spell out abbreviations the first time. PM and Global Service Action Items skip Diagnose by default, but still get an **Actual Service** entry: what was performed and any findings."
+    },
+    {
+      "type": "step",
+      "text": "Click the **wrench** icon (**Clean up text with AI**) on the field to clean up your wording, then read it again. It must still say what you found, what you did and how you verified it."
     },
     {
       "type": "step",
