@@ -9,13 +9,14 @@ FSU_MODULES.push(
   "order": 1,
   "level": "Basic",
   "status": "Published",
-  "version": 3,
+  "version": 4,
   "days": 7,
   "soCount": 1,
+  "video": "videos/clock-on-and-off-jobs.mp4",
   "why": "Your clocked time is how the shop knows what each job really took. Wrong clocks mean wrong efficiency and wrong pay conversations.",
   "before": [
     "You are logged into Fullbay.",
-    "You have clocked in and are on your **Tech Home**.",
+    "You are on your **Tech Home**.",
     "The Service Order (SO) you are working on has been assigned to you."
   ],
   "doneRight": "At the end of the day every hour is on the right SO and job, or on a labeled activity.",
@@ -26,6 +27,10 @@ FSU_MODULES.push(
   "items": [
     {
       "type": "step",
+      "text": "Click **Clock In** at the top of the screen to clock in for the day."
+    },
+    {
+      "type": "step",
       "text": "Open **Tech Home**."
     },
     {
@@ -34,11 +39,15 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "Click the Action Item to clock into that job. Your red banner will turn green."
+      "text": "Click the Action Item to clock into that job. It turns green and shows your **In** time."
     },
     {
       "type": "step",
-      "text": "To change what you are doing (for example from the job to a break or training), use the arrow next to the clock button and pick the activity."
+      "text": "Click **Out** on the Action Item to clock out of that job."
+    },
+    {
+      "type": "step",
+      "text": "To change what you are doing (for example from the job to a break or training), use the arrow next to the clock button and pick the activity. Fullbay asks for a comment: type where you're going (for example, which parts and where) and click **Save**, so your team knows where you are."
     },
     {
       "type": "step",
@@ -63,7 +72,7 @@ FSU_MODULES.push(
       "type": "quiz",
       "q": "What happens when you clock into the job?",
       "options": [
-        "Your red banner will turn green",
+        "The Action Item turns green and shows your In time",
         "You get an email",
         "The SO moves to Review",
         "Parts gets notified"
