@@ -17,7 +17,7 @@ Only **published modules that have a training video** go to production for now. 
 | `release/manifest.json` | Each module's id, title, track, order, version and video files (with byte sizes), plus the modules left out and why. |
 | `release/md/*.md` | A readable copy of each module for review and sign-off. **These show the quiz answers, so keep them internal.** |
 
-Today the set is the 7 starter modules (every employee) and the Tech track: 12 modules and 13 video files (about 45 MB). A module joins automatically when its `video` is set. **PM services on the SO** will join once its video is published. Service Advisor, Parts and Service Manager employees get the starter set only until their tracks have videos.
+Today the set is the 7 starter modules (every employee) and the full Tech track: 13 modules and 14 video files (about 49 MB). A module joins automatically when its `video` is set. Service Advisor, Parts and Service Manager employees get the starter set only until their tracks have videos.
 
 ## Content format
 
