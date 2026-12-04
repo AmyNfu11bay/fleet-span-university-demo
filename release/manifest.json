@@ -261,6 +261,25 @@
           "bytes": 3615168
         }
       ]
+    },
+    {
+      "id": "t6",
+      "title": "PM services on the SO",
+      "track": "tech",
+      "order": 6,
+      "version": 4,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "PM services on the SO",
+          "src": "videos/pm-services-on-the-so.mp4",
+          "bytes": 3300624
+        }
+      ]
     }
   ],
   "notIncluded": [
@@ -436,12 +455,6 @@
       "id": "sm14",
       "title": "DIR and inspection on every SO",
       "track": "service-manager",
-      "reason": "no video yet"
-    },
-    {
-      "id": "t6",
-      "title": "PM services on the SO",
-      "track": "tech",
       "reason": "no video yet"
     }
   ]

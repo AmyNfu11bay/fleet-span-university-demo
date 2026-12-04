@@ -1644,5 +1644,117 @@
         "text": "You complete 10 SOs, and the SO review passes with none sent back. Your manager or trainer signs off and coaches you on anything that needs work."
       }
     ]
+  },
+  {
+    "id": "t6",
+    "title": "PM services on the SO",
+    "roles": [
+      "Tech"
+    ],
+    "order": 6,
+    "level": "Basic",
+    "status": "Published",
+    "version": 4,
+    "days": 14,
+    "soCount": 1,
+    "video": "videos/pm-services-on-the-so.mp4",
+    "why": "PMs keep the customer's trucks running and keep them coming back. A PM that is done but not recorded is a PM the customer is told is overdue.",
+    "before": [
+      "A PM SO exists for the unit (created from the PM schedule).",
+      "You are clocked onto the job."
+    ],
+    "doneRight": "The unit's PM shows done, with the right usage and date.",
+    "wrong": [
+      "The unit still shows overdue: tell the Service Manager. Do not redo the service."
+    ],
+    "items": [
+      {
+        "type": "step",
+        "text": "Open the PM SO from **Tech Home**."
+      },
+      {
+        "type": "step",
+        "text": "Work each procedure line on the PM service in order."
+      },
+      {
+        "type": "step",
+        "text": "Enter the current usage (mileage or hours)."
+      },
+      {
+        "type": "step",
+        "text": "Mark defects the same way as in the Courtesy Inspection (see the Courtesy Inspection on every SO module)."
+      },
+      {
+        "type": "step",
+        "text": "Each Defective line becomes its own complaint. Diagnose each one and write what needs to happen to correct it (see the Diagnose button on the SO module)."
+      },
+      {
+        "type": "step",
+        "text": "Complete the job (see the Complete button on the SO module)."
+      },
+      {
+        "type": "step",
+        "text": "Open the unit and look at its **Components & PMs** tab. The service should show as done."
+      },
+      {
+        "type": "quiz",
+        "q": "Where does the PM SO come from?",
+        "options": [
+          "The tech creates it",
+          "The PM schedule",
+          "The customer calls in",
+          "Parts"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "quiz",
+        "q": "How do you work the procedure lines on the PM service?",
+        "options": [
+          "In any order",
+          "In order",
+          "Only the important ones",
+          "Skip to completing it"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "quiz",
+        "q": "What usage do you enter?",
+        "options": [
+          "The current usage (mileage or hours)",
+          "Last visit's usage",
+          "The customer's estimate",
+          "None"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "quiz",
+        "q": "Where do you check that the service shows as done?",
+        "options": [
+          "The invoice",
+          "The unit's Components & PMs tab",
+          "Tech Home",
+          "The Courtesy Inspection"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "quiz",
+        "q": "The unit still shows overdue. What do you do?",
+        "options": [
+          "Redo the service",
+          "Tell the Service Manager. Do not redo the service.",
+          "Ignore it",
+          "Delete the PM"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "signoff",
+        "text": "You complete a PM service and the unit shows it done. Your manager or trainer signs off and coaches you on anything that needs work."
+      }
+    ]
   }
 ]
