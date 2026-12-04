@@ -1,4 +1,4 @@
-// Fleetspan University — Service Manager track. Basic modules from Amy's Service Manager step-by-step guide (cleaned-up draft, Oct 2026), Help Center modules carried over from the Service Advisor track, and Module 15 from Amy's DIR desk guide. One object per module; see modules/README.md for the format.
+// Fleetspan University — Service Manager track. Basic modules from the Service Manager step-by-step guide (Oct 2026), Help Center modules carried over from the Service Advisor track, and the DIR and inspection module from the DIR desk guide. One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
   "id": "sm5",
