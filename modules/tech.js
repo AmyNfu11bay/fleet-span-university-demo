@@ -607,6 +607,7 @@ FSU_MODULES.push(
   "version": 4,
   "days": 14,
   "soCount": 1,
+  "video": "videos/pm-services-on-the-so.mp4",
   "why": "PMs keep the customer's trucks running and keep them coming back. A PM that is done but not recorded is a PM the customer is told is overdue.",
   "before": [
     "A PM SO exists for the unit (created from the PM schedule).",
@@ -632,6 +633,10 @@ FSU_MODULES.push(
     {
       "type": "step",
       "text": "Mark defects the same way as in the Courtesy Inspection (see the Courtesy Inspection on every SO module)."
+    },
+    {
+      "type": "step",
+      "text": "Each Defective line becomes its own complaint. Diagnose each one and write what needs to happen to correct it (see the Diagnose button on the SO module)."
     },
     {
       "type": "step",
