@@ -356,6 +356,7 @@ FSU_MODULES.push(
   "version": 5,
   "days": 14,
   "soCount": 10,
+  "video": "videos/diagnose-button-on-the-so.mp4",
   "why": "Diagnose is where the job gets real. Until it is marked diagnosed, Parts cannot quote and the customer cannot approve.",
   "before": [
     "The SO is in the **Diagnose** stage (the Service Advisor has created it and captured the customer signature).",
