@@ -121,6 +121,7 @@ FSU_MODULES.push(
 {
   "id": "t3",
   "title": "Courtesy Inspection on every SO",
+  "video": "videos/courtesy-inspection-on-every-so.mp4",
   "roles": [
     "Tech"
   ],
