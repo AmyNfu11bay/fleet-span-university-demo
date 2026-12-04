@@ -130,6 +130,7 @@ FSU_MODULES.push(
   "version": 3,
   "days": 14,
   "soCount": 10,
+  "video": "videos/courtesy-inspection-on-every-so.mp4",
   "why": "The Courtesy Inspection finds the extra work the customer did not ask about. It is how the shop catches problems early and adds honest revenue. This is critical in preventing failures and building trust with your customer. The customer is aware of the requested repairs, but may be unaware of the new defects.",
   "before": [
     "The SO has a Courtesy Inspection added automatically. It appears on SOs with a complaint that is not yet diagnosed."
@@ -470,6 +471,7 @@ FSU_MODULES.push(
   "version": 4,
   "days": 14,
   "soCount": 10,
+  "video": "videos/complete-button-on-the-so.mp4",
   "why": "Completing the job is what lets the SO move to invoicing. A job that is finished in the bay but not in Fullbay is revenue that has not been billed.",
   "before": [
     "The SO shows under **Repair** on your **Tech Home**. That means it has been quoted, authorized, and its parts ordered.",
