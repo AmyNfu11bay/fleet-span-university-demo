@@ -87,6 +87,6 @@ See `modules/README.md` for every field. Key rules the app must enforce:
 
 ## Open items for IT and legal
 
-- **License:** none yet. Add the company's proprietary notice (for example "Copyright © <company>. All rights reserved.").
+- **License:** `LICENSE` is a proprietary, all-rights-reserved notice under the current legal name, **Transwest Mobile Truck Repair**. The company is rebranding: IT updates the legal name in `LICENSE` (and anywhere else it appears) on January 1.
 - **Help Center links:** 26 links to help.fullbay.com in `sources`. Run a link check from the company network.
 - **Data retention:** decide how long training records are kept after someone is deactivated.
