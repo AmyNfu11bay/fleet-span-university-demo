@@ -510,7 +510,7 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "If the unit is tracked by mileage, enter it in the **Mileage** field. It's required. You can also click the red link to open **Virtual Unit**, enter **Current Miles**, and click **Save**."
+      "text": "If the unit is tracked by mileage, enter it in the **Chassis (Miles)** box next to the **Mark Action Item # as Corrected** button. It's required. You can also click the red link to open **Virtual Unit**, enter **Current Miles**, and click **Save**."
     },
     {
       "type": "step",
