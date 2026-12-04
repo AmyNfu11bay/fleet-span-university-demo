@@ -241,6 +241,7 @@ FSU_MODULES.push(
   "version": 4,
   "days": 14,
   "soCount": 10,
+  "video": "videos/request-parts-on-the-so.mp4",
   "why": "When you ask for parts on the SO, Parts can quote, order and receive without chasing you. Calls and sticky notes get lost.",
   "before": [
     "You know the job, the unit and the part you need."
