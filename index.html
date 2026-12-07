@@ -696,6 +696,19 @@ function vQueue(){
 
 function scopedEnr(){ const sc = scope(); return DB.enr.filter(e => sc.includes(e.emp) && e.emp !== S.viewer && P(e.emp).active); }
 
+const MOD_LIMIT = 20;
+function filterMods(){
+  const list = document.getElementById('modlist'); if (!list) return;
+  const rows = [...list.querySelectorAll('.mrow')]; if (rows.length <= MOD_LIMIT) return;
+  const q = (S.modQ || '').trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hits = rows.filter(r => words.every(w => r.dataset.mq.includes(w)));
+  const show = q || S.modAll ? hits : hits.slice(0, MOD_LIMIT);
+  rows.forEach(r => { r.hidden = !show.includes(r); });
+  let none = document.getElementById('modnone');
+  if (!hits.length) { if (!none) { none = document.createElement('div'); none.id = 'modnone'; none.className = 'empty'; list.appendChild(none); } none.textContent = 'No modules match "' + q + '".'; } else if (none) none.remove();
+  document.getElementById('modcount').textContent = q ? `${hits.length} of ${rows.length} modules match` : `Showing ${show.length} of ${rows.length} modules · needs attention first`;
+  const tg = document.getElementById('modtoggle'); tg.hidden = !!q; tg.textContent = S.modAll ? 'Show fewer' : `Show all ${rows.length}`;
+}
 function vDashboard(){
   const en = scopedEnr();
   const isDue = e => e.due <= TODAY || e.done;
@@ -714,10 +727,12 @@ function vDashboard(){
   const CAT = [['c','Completed','#1F7A45'],['a','Awaiting sign-off','#000000'],['p','In progress','#8A8A85'],['n','Not started','#DCDCD7'],['f','Needs in-person or failed','#FFC112'],['o','Overdue','#C2321F']];
   const catOf = e => { const s = status(e); return lockedFor(e) ? 'n' : {completed:'c', late:'c', awaiting:'a', progress:'p', notstarted:'n', needsIP:'f', final:'f', overdue:'o'}[s]; };
   const mods = DB.modules.filter(m => en.some(e => e.mod === m.id));
+  const modBad = m => en.filter(e => e.mod === m.id && ['o','f'].includes(catOf(e))).length;
+  mods.sort((a, b) => modBad(b) - modBad(a) || en.filter(e => e.mod === b.id).length - en.filter(e => e.mod === a.id).length);
   const max = Math.max(1, ...mods.map(m => en.filter(e => e.mod === m.id).length));
   const modRows = mods.map(m => { const me2 = en.filter(e => e.mod === m.id);
     const segs = CAT.map(([k,lab,col]) => { const v = me2.filter(e => catOf(e) === k).length; return v ? `<i style="width:${(v/max*100).toFixed(2)}%;background:${col}" title="${lab}: ${v}"></i>` : ''; }).join('');
-    return `<div class="mrow"><div class="mname"><b>${esc(m.title)}</b><span>${esc(roleLabel(m))}</span></div><div class="mbar" role="img" aria-label="${esc(m.title)}: ${CAT.map(([k,lab]) => lab + ' ' + me2.filter(e => catOf(e) === k).length).join(', ')}">${segs}</div><div class="mval mono">${me2.filter(e => e.done).length} of ${me2.length} done</div></div>`; }).join('');
+    return `<div class="mrow" data-mq="${esc((m.title + ' ' + roleLabel(m)).toLowerCase())}"><div class="mname"><b>${esc(m.title)}</b><span>${esc(roleLabel(m))}</span></div><div class="mbar" role="img" aria-label="${esc(m.title)}: ${CAT.map(([k,lab]) => lab + ' ' + me2.filter(e => catOf(e) === k).length).join(', ')}">${segs}</div><div class="mval mono">${me2.filter(e => e.done).length} of ${me2.length} done</div></div>`; }).join('');
   const legend = CAT.map(([k,lab,col]) => `<span><i style="background:${col}"></i>${lab}</span>`).join('');
 
   // by location
@@ -750,7 +765,10 @@ function vDashboard(){
   </div>
   <div class="g2">
     <section class="panel"><div class="ptitle"><h2>Results by module</h2><span class="caps">${en.length} enrollments</span></div>
-      <div class="legend">${legend}</div><div>${modRows || '<div class="empty">No enrollments yet.</div>'}</div></section>
+      <div class="legend">${legend}</div>
+      ${mods.length > MOD_LIMIT ? `<input type="text" id="modq" placeholder="Search ${mods.length} modules by name or role" value="${esc(S.modQ || '')}" aria-label="Search modules" autocomplete="off">` : ''}
+      <div id="modlist">${modRows || '<div class="empty">No enrollments yet.</div>'}</div>
+      ${mods.length > MOD_LIMIT ? `<div class="ptitle"><span class="small muted" id="modcount"></span><button type="button" class="btn ghost" data-act="modall" id="modtoggle"></button></div>` : ''}</section>
     <section class="panel"><div class="ptitle"><h2>By location</h2><span class="caps">Completion rate</span></div>${locHtml}${locAlert}</section>
   </div>
   <div class="g2b">
@@ -1013,11 +1031,13 @@ function render(){
   sel.innerHTML = opts.map(([id,t]) => `<option value="${id}" ${id === S.viewer ? 'selected' : ''}>${t} · ${esc(P(id).name)}</option>`).join('');
   renderNav();
   document.getElementById('main').innerHTML = `<div class="wrap">${VIEWS[S.view]()}</div>`;
+  filterMods();
 }
 function flash(msg){ const f = document.getElementById('flash'); f.textContent = msg; f.hidden = false; clearTimeout(S.flashT); S.flashT = setTimeout(() => { f.hidden = true; }, 3200); }
 
 /* ---------- actions ---------- */
 const ACT = {
+  modall: () => { S.modAll = !S.modAll; filterMods(); return 'keep'; },
   go: d => { S.view = d.v; S.mod = null; window.scrollTo(0,0); },
   vidfull: d => { const v = document.querySelectorAll('video.vid')[+d.i || 0]; if (!v) return 'keep'; const f = v.requestFullscreen || v.webkitRequestFullscreen; try { if (f) f.call(v).catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (err) { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } v.play && v.play().catch(() => {}); return 'keep'; },
   open: d => { S.view = 'player'; S.enr = d.id; S.quiz = null; window.scrollTo(0,0); },
@@ -1077,6 +1097,8 @@ document.addEventListener('click', ev => {
   const fn = ACT[t.dataset.act]; if (!fn) return;
   if (fn(t.dataset) !== 'keep') render();
 });
+
+document.addEventListener('input', ev => { if (ev.target.id === 'modq') { S.modQ = ev.target.value; filterMods(); } });
 
 document.addEventListener('change', ev => {
   const t = ev.target;
