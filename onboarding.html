@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleetspan Customer Onboarding (Demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A new customer onboarding portal and admin console for a fleet repair company. Customers complete a guided multi-step form with tooltips, save and invite colleagues, then rate the experience. Staff review submissions, record time-stamped sign-offs, export import files and track time to value and satisfaction on a dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Fleetspan brand, calm and exact; customers see a guided form, staff see a working console.
+   IDEA: the shop's work order: black header strip, yellow action, numbered steps like a checklist.
+   PICTURE: the form itself for customers; the stage timeline bars on the dashboard.
+   COLOUR and TYPE: black #000, Fleetspan yellow #FFC112, off-white #F5F5F3, white cards, steel gray; Montserrat.
+   LAYOUT: one calm column for the form with a step rail; dashboard full width, KPIs then stage bars then tables. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F5F3,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#111,#f1f1ee);--mute:light-dark(#5F5F5A,#a9a9a3);--line:light-dark(#dcdcd7,#333);--y:#FFC112;--green:#1F7A45;--red:#C2321F;--brick:#B4513F;--char:#34353A;--soft:light-dark(#fff8e1,#2a2410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;text-transform:uppercase;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px)}h2{font-size:22px}h3{font-size:16px;letter-spacing:.04em}
+.lbl,button,.chip{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+button{font-family:inherit;cursor:pointer;border-radius:0;min-height:44px;padding:0 18px;border:2px solid #000;background:var(--y);color:#000}
+button.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
+button.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0 6px;min-height:32px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select,textarea{font:16px Montserrat,system-ui,sans-serif;width:100%;padding:11px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+textarea{min-height:96px;resize:vertical}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#000;color:#fff;padding:0 max(4vw,16px);display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.12em;font-size:18px}.logo b{color:var(--y)}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-bottom:3px solid transparent}
+.top nav a[aria-current=page]{border-color:var(--y)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(16px,2.5vw,28px)}
+.banner{border-left:6px solid #000;background:var(--card);padding:14px 18px;margin-bottom:18px}
+.banner.warn{border-color:var(--y);background:var(--soft)}.banner.ok{border-color:var(--green)}.banner.err{border-color:var(--red)}
+.demobar{background:#FFC112;color:#000;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}.demobar .link{color:#000;min-height:28px}
+.sample{font-size:12px;color:var(--mute);font-style:italic}
+</style>
+<header class="top">
+  <div class="logo">FLEET<b>SPAN</b> <span class="small mute" style="color:#bbb;letter-spacing:.06em">NEW CUSTOMER ONBOARDING</span></div>
+  <nav id="nav" hidden><a href="#dashboard">Dashboard</a><a href="#review">Review queue</a></nav>
+</header>
+
+<style>
+/* portal */
+.portal{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+.rail{position:sticky;top:16px;display:grid;gap:2px}
+.rail button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;border-left:4px solid var(--line);color:var(--ink);min-height:40px;padding:6px 10px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+.rail button[aria-current=step]{border-color:var(--y);background:var(--card)}
+.rail .n{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--line);font-size:12px;font-weight:800;flex:none}
+.rail .done .n{background:var(--green);color:#fff}.rail [aria-current=step] .n{background:#000;color:var(--y)}
+.progress{height:6px;background:var(--line);margin:4px 0 14px}.progress i{display:block;height:100%;background:var(--y)}
+.steph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.f{grid-column:1/-1}.f.half{grid-column:span 1}
+.f label,.f .legend{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:6px}
+.req{color:var(--red)}
+.tip{min-height:26px;width:26px;padding:0;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:50%;font-size:13px;letter-spacing:0}
+.tipbox{background:#000;color:#fff;padding:10px 14px;font-size:14px;margin:0 0 8px;border-left:4px solid var(--y)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);padding:10px 14px;background:var(--card);cursor:pointer;font-size:15px}
+.opt input{width:auto;margin:0}.opt:has(input:checked){border-color:#000;background:var(--soft)}
+.err{color:var(--red);font-size:13px;font-weight:600;margin-top:4px}
+.f.bad input,.f.bad select,.f.bad textarea,.f.bad .opt{border-color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.actions div{display:flex;gap:10px;flex-wrap:wrap}
+.sub{border:1px solid var(--line);padding:16px;margin:14px 0;background:var(--bg)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.check{list-style:none;padding:0;display:grid;gap:8px}.check li{padding-left:28px;position:relative}.check li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border:2px solid #000;background:var(--y)}
+.sum dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;margin:0}.sum dt{color:var(--mute);font-size:14px}.sum dd{margin:0}
+.vid{display:flex;gap:12px;align-items:center;border-left:4px solid #000;background:var(--bg);padding:10px 14px;margin:10px 0}.play{width:0;height:0;border-left:14px solid var(--y);border-top:9px solid transparent;border-bottom:9px solid transparent;flex:none;filter:drop-shadow(0 0 1px #000)}
+.chipw{display:inline-flex;align-items:center;gap:6px}.docs{padding-left:18px}.docs li{margin:6px 0}
+.stars{display:flex;gap:6px;flex-wrap:wrap}.stars button{min-width:52px;background:var(--card);color:var(--ink);border-color:var(--line)}.stars button[aria-pressed=true]{background:var(--y);color:#000;border-color:#000}
+.saved{font-size:13px;color:var(--mute)}
+dialog{border:2px solid #000;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+@media(max-width:820px){.portal{grid-template-columns:1fr}.rail{position:static;grid-auto-flow:column;overflow-x:auto}.rail button{min-width:max-content}.grid{grid-template-columns:1fr}.f.half{grid-column:1/-1}.sum dl{grid-template-columns:1fr}}
+</style>
+<main id="app" class="wrap"><p class="mute">Loading…</p></main>
+
+<style>
+/* admin */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--char);color:#fff;padding:16px}.kpi .v{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--y);white-space:nowrap}.kpi .k{font-size:12px;color:#D2D2CE;letter-spacing:.06em;text-transform:uppercase;font-weight:700}.kpi.bad{background:var(--brick)}.kpi.bad .v{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.bars{display:grid;gap:12px}.bar .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.bar .t{height:16px;background:var(--line)}.bar .t i{display:block;height:100%;background:#000}:root[data-theme=dark] .bar .t i{background:var(--y)}.bar.over .t i{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}td.num,th.num{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
+.badge{display:inline-block;padding:3px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);white-space:nowrap}
+.badge.g{background:var(--green);border-color:var(--green);color:#fff}.badge.y{background:#000;color:#fff;border-color:#000}.badge.y::before{content:"● ";color:var(--y)}.badge.r{background:var(--red);border-color:var(--red);color:#fff}.badge.n{border-color:var(--line);color:var(--mute)}
+.late{color:var(--red);font-weight:700}
+.q{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.qlist{display:grid;gap:6px}.qitem{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);padding:12px;cursor:pointer;text-align:left;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;min-height:0}
+.qitem[aria-current=true]{border-left-color:var(--y)}.qitem.late{border-left-color:var(--red)}
+.sec{margin-top:16px}
+.stage{border:1px solid var(--line);padding:16px;margin-top:14px;background:var(--card)}
+.stage h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stamp{background:#000;color:#fff;padding:8px 12px;font-size:13px;margin-top:10px;border-left:4px solid var(--y)}
+.log{font-size:13px;max-height:280px;overflow:auto}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.two,.q{grid-template-columns:1fr}}
+</style>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+{
+const H = {"cust": ["Company Name", "Customer Main Phone", "Customer Secondary Phone", "DOT #", "Physical Address Name", "Physical Address Line 1", "Physical Address Line 2", "Physical Address City", "Physical Address State", "Physical Address Zip/Postal Code", "Physical Address Country", "PO Required to Create SO", "PO Required to Create Invoice", "Blanket PO #", "Pre-Auth Dollar Threshold", "Taxable", "Tax Exempt #", "Payment Method", "Billing Contact First Name", "Billing Contact Last Name", "Preferred Method of Contact", "Billing Contact Email", "Billing Contact Phone", "Billing Contact Cell Phone", "Billing Contact Role", "Billing Contact Allows Text Messages", "Billing Address Name", "Billing Address Line 1", "Billing Address Line 2", "Billing Address City", "Billing Address State", "Billing Address Zip/Postal Code", "Billing Address Country", "Statement Preference", "Attach PDF", "Legal Business Name (manual)", "Billing Contact Department (manual)", "Billing Contact Position (manual)", "Billing Address Type (manual)", "Tax Exempt Certificate on File (manual)", "Invoice Requirements (manual)", "AP Portal (manual)"], "cont": ["Contact ID", "Customer ID", "Customer", "Customer Active", "First Name", "Last Name", "Contact Active", "Preferred Method of Contact", "Email", "Phone", "Cell Phone", "Role", "Department", "Position", "Note", "Default Authorizer", "Receive and Authorize Estimates", "Allows Text Messages", "Receives Invoices", "Receives Statements", "Receives Payment Receipts", "Preselected Contact", "Is Overall Decision Maker", "Is Day to Day Decision Maker", "Is Billing Contact", "Receives Draft Invoices (manual)"], "addr": ["Address ID", "Customer ID", "Customer", "Customer Active", "Address Name", "Address Active", "Address Line 1", "Address Line 2", "City", "State", "Zip/Postal Code", "Country", "Tax rate for this address", "Drive Distance", "Drive Time", "Special Instructions Note", "Is Default Ship To Address"]};
+const ARTIFACT_URL = "https://claude.ai/artifact/LQKH4kHJxu9e3tJyuiedoH";
+const TZ = 'America/New_York';
+const DIRECTOR = 'Director of Service Excellence and Training';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ts = t => t ? new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(t)) + ' ET' : '—';
+const dur = ms => { if (ms == null || !isFinite(ms) || ms < 0) return '—'; const h = ms/36e5; return h < 1 ? Math.max(1,Math.round(h*60)) + ' min' : h < 24 ? h.toFixed(1) + ' h' : (h/24).toFixed(1) + ' days'; };
+const now = () => Date.now();
+const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AB BC MB NB NL NS ON PE QC SK'.split(' ');
+const val = (f, d) => typeof f === 'function' ? f(d) : !!f;
+
+
+/* ---------- demo mode (GitHub Pages): data stays in this browser ---------- */
+const DEMO = !window.claude;
+const DKEY = 'fleetspan-onboarding-demo-v1';
+function demoSeed() {
+  const T = Date.now(), H = 36e5, D = 24 * H;
+  const base = (n, city, st, zip) => ({invoiceName:n, mainPhone:'713-555-0100', cellPhone:'713-555-0199', isFleet:'Yes', dot:'2045871', physLine1:'4100 Industrial Blvd', physCity:city, physState:st, physZip:zip, physCountry:'US', svcSame:'Same as physical address', poSchedule:'No', poInvoice:'Yes', blanket:'Yes', blanketNo:'BPO-2026-118', preauth:'750', billType:'Corporate office', billLine1:'PO Box 2210', billCity:city, billState:st, billZip:zip, billCountry:'US', invoiceReqs:['PO # on every invoice','Unit # on every invoice'], payMethod:'ACH / bank transfer', statement:'Email PDF', taxExempt:'No',
+    contacts:[{first:'Dana', last:'Reyes', email:'dreyes@example.com', phone:'713-555-0101', role:'Fleet Manager', pref:'Text', text:'Yes', roles:{fleet:true, approve:true, default:true}}, {first:'Lee', last:'Morgan', email:'ap@example.com', phone:'713-555-0102', role:'AP Specialist', dept:'Accounting', roles:{billing:true, invoices:true, statements:true, receipts:true}}, {first:'Chris', last:'Patel', email:'cpatel@example.com', phone:'713-555-0103', role:'Owner', roles:{overall:true, approve:true}}]});
+  const SO = {name:'Sample Director', role:DIRECTOR}, L = (at, action, by = 'sample') => ({at, by, action});
+  const out = {};
+  let i = T - 20*D, o = i + 6*H, s = i + 3.2*D, ss = s + 20*H, sg = ss + 6*H, fs = sg + 30*H, fg = fs + 4*H, en = fg + 10*H, op = en + 2*H;
+  out['accounts/sample1'] = {sample:true, company:'Ridgeway Freight (Sample)', invite:{name:'Dana Reyes', email:'dreyes@example.com'}, invitedAt:i, firstOpenedAt:o, firstSubmittedAt:s, submittedAt:s, status:'Handed to Ops', step:7, maxStep:7, activeSec:1260, data:base('Ridgeway Freight','Houston','TX','77029'),
+    starts:{sales:{name:'Sample Sales rep', at:ss}, finance:{name:'Sample Finance analyst', at:fs}}, signoffs:{submitted:{name:'Dana Reyes', email:'dreyes@example.com', at:s}, sales:{...SO, at:sg}, finance:{...SO, at:fg}, entered:{name:'Sample Office admin', at:en}, ops:{name:'Sample Office admin', at:op}},
+    internal:{sales:{salesRep:'Sample rep', assignedShop:'Houston (KAC)', priceLevel:'Fleet', laborRate:'Fleet Labor Rate'}, finance:{creditTerms:'Net 30', taxLocation:'TX Houston'}},
+    csat:{overall:4, ease:5, clarity:4, time:'About right', comment:'Inviting our AP person to the billing step saved a lot of back and forth.', at:s + H},
+    log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer'), L(s,'Customer submitted','customer'), L(ss,'Sales review started'), L(sg,'Director sign-off: Sales'), L(fs,'Finance review started'), L(fg,'Director sign-off: Finance'), L(en,'Entered in Fullbay'), L(op,'Handed to Ops')]};
+  i = T - 9*D; o = i + 2*D; const s1 = i + 4*D, r = s1 + 5*H; s = i + 5*D; ss = s + 2*H; sg = s + 5*H; fs = s + 44*H; fg = s + 2*D;
+  const d2 = {...base('Lone Star Hauling','Dallas','TX','75212'), taxExempt:'Yes', taxNo:'32-0000000', taxCert:{name:'Sample_Exemption_Certificate.pdf', size:184000}};
+  out['accounts/sample2'] = {sample:true, company:'Lone Star Hauling (Sample)', invite:{name:'Dana Reyes', email:'dreyes@example.com'}, invitedAt:i, firstOpenedAt:o, firstSubmittedAt:s1, submittedAt:s, status:'Finance signed off', step:7, maxStep:7, activeSec:1980, data:d2,
+    returns:[{at:r, by:'sample', comment:'Please upload the tax-exemption certificate; the file was missing.', resubmittedAt:s}],
+    starts:{sales:{name:'Sample Sales rep', at:ss}, finance:{name:'Sample Finance analyst', at:fs}}, signoffs:{submitted:{name:'Dana Reyes', email:'dreyes@example.com', at:s}, sales:{...SO, at:sg}, finance:{...SO, at:fg}},
+    internal:{sales:{salesRep:'Sample rep', assignedShop:'Denver', priceLevel:'Fleet', laborRate:'Standard Labor Rate'}, finance:{creditTerms:'Net 15', taxLocation:'TX Dallas', certVerified:'Yes'}},
+    csat:{overall:3, ease:3, clarity:4, time:'Longer than expected', comment:'Finding our DOT number and the tax certificate took a while.', at:s1 + H},
+    log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer'), L(s1,'Customer submitted','customer'), L(r,'Returned to customer'), L(s,'Customer resubmitted','customer'), L(ss,'Sales review started'), L(sg,'Director sign-off: Sales'), L(fs,'Finance review started'), L(fg,'Director sign-off: Finance')]};
+  i = T - 5*D; o = i + 3*H; s = T - 30*H;
+  out['accounts/sample3'] = {sample:true, company:'Bayou Bus Lines (Sample)', invite:{name:'Dana Reyes', email:'dreyes@example.com'}, invitedAt:i, firstOpenedAt:o, firstSubmittedAt:s, submittedAt:s, status:'Submitted', step:7, maxStep:7, activeSec:840, data:{...base('Bayou Bus Lines','Baton Rouge','LA','70805'), notes:'Please call Dana before any work over $2,000 even if a PO is on file.'},
+    signoffs:{submitted:{name:'Dana Reyes', email:'dreyes@example.com', at:s}}, csat:{overall:5, ease:5, clarity:5, time:'Faster than expected', comment:'The help tips answered every question I had.', at:s + H},
+    log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer'), L(s,'Customer submitted','customer')]};
+  i = T - 3*D; o = T - 2*D;
+  out['accounts/sample4'] = {sample:true, company:'Gulf Coast Septic (Sample)', invite:{name:'Sam Ortiz', email:'sam@example.com'}, invitedAt:i, firstOpenedAt:o, status:'In progress', step:3, maxStep:3, activeSec:420, data:{invoiceName:'Gulf Coast Septic', mainPhone:'409-555-0140', cellPhone:'409-555-0141', isFleet:'Yes', dot:'3110457', contacts:[{first:'Sam', last:'Ortiz', email:'sam@example.com', roles:{}}]}, log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer')]};
+  i = T - D;
+  out['accounts/sample5'] = {sample:true, company:'Permian Water Haulers (Sample)', invite:{name:'Jo Kim', email:'jo@example.com'}, invitedAt:i, status:'Invited', step:0, activeSec:0, data:{contacts:[{first:'Jo', last:'Kim', email:'jo@example.com', roles:{}}]}, log:[L(i,'Customer invited')]};
+  return out;
+}
+function demoDb() {
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(DKEY)) || null; } catch (e) { store = null; }
+  if (!store) store = demoSeed();
+  const subs = new Set();
+  const persist = () => { try { localStorage.setItem(DKEY, JSON.stringify(store)); } catch (e) {} };
+  const notify = () => setTimeout(() => subs.forEach(f => f()), 0);
+  window.addEventListener('storage', e => { if (e.key === DKEY) { try { store = JSON.parse(e.newValue) || {}; } catch (x) {} notify(); } });
+  persist();
+  const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
+  const merge = (a, b) => { for (const k in b) { const v = b[k]; if (v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) merge(a[k], v); else a[k] = clone(v); } return a; };
+  const snap = p => ({id:p.split('/').pop(), exists:p in store, data:() => clone(store[p]), metadata:{fromCache:false, hasPendingWrites:false}});
+  const doc = p => ({id:p.split('/').pop(), path:p,
+    get: async () => snap(p),
+    set: async d => { store[p] = clone(d); persist(); notify(); },
+    update: async d => { if (!store[p]) throw {code:'invalid_argument'}; merge(store[p], d); persist(); notify(); },
+    delete: async () => { delete store[p]; persist(); notify(); },
+    onSnapshot: n => { const f = () => n(snap(p)); subs.add(f); setTimeout(f, 0); return () => subs.delete(f); }});
+  const col = p => ({path:p,
+    doc: id => doc(p + '/' + (id || Math.random().toString(36).slice(2, 12))),
+    onSnapshot: n => { const f = () => { const docs = Object.keys(store).filter(k => k.startsWith(p + '/') && k.split('/').length === p.split('/').length + 1).map(snap); n({docs, size:docs.length, empty:!docs.length, docChanges:() => [], metadata:{fromCache:false}}); }; subs.add(f); setTimeout(f, 0); return () => subs.delete(f); }});
+  return {doc, collection:col};
+}
+
+/* ---------- customer form definition ---------- */
+const ADDR = (p, need, line1) => [
+  {k:p+'Line1', l:line1 || 'Street address', req:need, show:need, noPO:p==='phys', tip:p==='phys' ? ["Your brick-and-mortar business location, where your company actually operates.", "It's the main address on your account. PO boxes go in the Billing step."] : null},
+  {k:p+'Line2', l:'Suite / unit', show:need},
+  {k:p+'City', l:'City', req:need, show:need, half:1},
+  {k:p+'State', l:'State / province', type:'select', opts:STATES, req:need, show:need, half:1},
+  {k:p+'Zip', l:'Zip / postal code', type:'zip', req:need, show:need, half:1},
+  {k:p+'Country', l:'Country', type:'select', opts:['US','CA','MX'], def:'US', req:need, show:need, half:1}
+];
+const YN = ['Yes','No'];
+const diffLoc = d => d.svcSame === 'A different location';
+const billOwn = d => !!d.billType && d.billType !== 'Same as physical address';
+const STEPS = [
+  {id:'start', t:'Before you start', mins:1},
+  {id:'company', t:'Company details', mins:2, intro:'The basics we print on your invoices and use to reach you.', fields:[
+    {k:'invoiceName', l:'Name on your invoices', req:1, tip:["The business name printed on every invoice and statement.", "We set it as your account name, so it has to match what your AP team expects or invoices can be held."]},
+    {k:'legalName', l:'Legal business name', tip:["Your registered legal entity name, if it's different from the name on your invoices.", "Finance matches it to your credit application and tax-exemption certificate."]},
+    {k:'mainPhone', l:'Main phone', type:'tel', req:1, half:1, tip:["Your office's main business line.", "We call it to schedule work and answer questions during business hours."]},
+    {k:'cellPhone', l:'Secondary phone (cell)', type:'tel', req:1, half:1, tip:["A cell number for when the main line is closed.", "We use it for after-hours updates, like a unit that's ready or an urgent repair decision."]},
+    {k:'isFleet', l:'Are you a fleet customer?', type:'choice', opts:YN, req:1, tip:["Whether you run commercial vehicles (trucks, trailers, buses or service vehicles) under your company name.", "Fleet accounts get your USDOT number on file and fleet-specific setup."]},
+    {k:'dot', l:'USDOT number', type:'digits', req:d=>d.isFleet==='Yes', show:d=>d.isFleet==='Yes', tip:["Your USDOT number, up to 8 digits. It's on your truck doors and on the FMCSA SAFER website.", "We keep it on your account so compliance paperwork and inspections tie to the right company."]}
+  ]},
+  {id:'locations', t:'Locations', mins:3, intro:'Where your business is, and where your units are usually serviced.', fields:[
+    {k:'_h1', type:'heading', l:'Physical address'},
+    ...ADDR('phys', true),
+    {k:'_h2', type:'heading', l:'Where repairs normally happen'},
+    {k:'svcSame', l:'Where are your units usually serviced?', type:'choice', opts:['Same as physical address','A different location'], req:1, tip:["Where your units usually sit when they need service.", "Our techs go here for mobile work, and it's the default service address on your work orders."]},
+    {k:'svcName', l:'Location name', req:diffLoc, show:diffLoc, tip:["A short name your team uses for the location, like \"North Yard\" or \"Main Terminal\".", "It shows on work orders so techs know exactly where to go."]},
+    ...ADDR('svc', diffLoc),
+    {k:'svcNotes', l:'Special instructions', type:'textarea', ph:'Gate code, yard hours, who to check in with', tip:["Gate codes, yard hours, who to check in with, where to park.", "We attach these to the location so techs see them before they arrive."]}
+  ], extra:'locations'},
+  {id:'contacts', t:'Contacts', mins:4, intro:'Who we work with, and who does what. One person can hold several roles.', extra:'contacts'},
+  {id:'approval', t:'Repair approval & POs', mins:2, intro:'How repairs get approved, so units are not left waiting on a phone call.', fields:[
+    {k:'poSchedule', l:'Do you require a PO before we schedule a repair?', type:'choice', opts:YN, req:1, tip:["Your company needs a PO number before any work begins.", "We won't open a repair order until we have your PO, so repairs can wait if it's slow to arrive."]},
+    {k:'poInvoice', l:'Do you require a PO on the invoice?', type:'choice', opts:YN, req:1, tip:["Your AP team needs a PO number on every invoice.", "We collect the PO before we invoice so your invoices aren't rejected."]},
+    {k:'blanket', l:'Do you use a blanket PO?', type:'choice', opts:YN, req:1, tip:["One PO number that covers all repairs for a set period, often monthly or yearly.", "We apply it to your repairs automatically, so you don't issue a new PO for every job."]},
+    {k:'blanketNo', l:'Blanket PO number', req:d=>d.blanket==='Yes', show:d=>d.blanket==='Yes', tip:["The blanket PO number exactly as your AP team issued it.", "It prints on every invoice while the PO is active."]},
+    {k:'preauth', l:'Pre-authorized amount per job', type:'money', req:1, tip:["A dollar amount you approve on every job without a phone call.", "Repairs up to that amount go ahead right away. Set $500 and at $500.01 we contact you for approval. Enter 0 if you want a call on every job."]}
+  ]},
+  {id:'billing', t:'Billing & tax', mins:3, intro:'Where bills go and what your AP team needs, so invoices get paid on time.', fields:[
+    {k:'billType', l:'Where should bills go?', type:'choice', opts:['Same as physical address','Corporate office','PO Box','Other'], req:1, tip:["Where your AP team actually receives bills.", "We send invoices and statements there. The right address is the biggest factor in getting invoices paid on time."]},
+    ...ADDR('bill', billOwn, 'Street address or PO Box'),
+    {k:'invoiceReqs', l:'What must appear on your invoices?', type:'checks', opts:['PO # on every invoice','Unit # on every invoice','VIN on every invoice','Submit invoices through an AP portal','None of these'], req:1, tip:["What has to appear on an invoice for your AP team to accept it.", "We set up your account so every invoice includes these before it's sent."]},
+    {k:'invoiceOther', l:'Anything else your AP team requires? (optional)', ph:'For example: driver name, cost center'},
+    {k:'apPortal', l:'AP portal name and supplier setup contact', req:d=>(d.invoiceReqs||[]).includes('Submit invoices through an AP portal'), show:d=>(d.invoiceReqs||[]).includes('Submit invoices through an AP portal'), ph:'For example: Coupa, contact Jamie in AP', tip:["The supplier portal your AP team uses, such as Coupa, Ariba, Corcentric or Tungsten.", "Our billing team registers with it and submits your invoices there."]},
+    {k:'payMethod', l:'Preferred payment method', type:'select', opts:['Check','ACH / bank transfer','Credit card'], req:1, tip:["How you plan to pay your invoices.", "Our billing team sets it on your account and confirms the details with your billing contact."]},
+    {k:'statement', l:'How would you like to receive statements?', type:'choice', opts:['Email PDF','Print & mail (fee applies)','Customer portal'], req:1, tip:["How you receive your monthly account statement.", "We send statements that way. Email and the portal are free; print and mail carries a fee."]},
+    {k:'taxExempt', l:'Are you tax exempt?', type:'choice', opts:YN, req:1, tip:["Whether you hold a current sales-tax exemption certificate.", "Once we verify your certificate we stop charging sales tax. Until then, invoices include tax."]},
+    {k:'_taxHelp', type:'note', show:d=>d.taxExempt==='Yes', html:'<strong>Don\'t have a certificate yet?</strong> Tax-exemption certificates are issued by your state\'s tax agency, and the right form depends on your state and type of business. Find your state\'s tax agency here: <a href="https://taxadmin.org/tax-agencies/" target="_blank" rel="noopener">State tax agencies (all 50 states)</a>.'},
+    {k:'taxNo', l:'Tax exempt number', req:d=>d.taxExempt==='Yes', show:d=>d.taxExempt==='Yes', half:1, tip:["The certificate or permit number printed on your exemption certificate.", "We record it on your account with the certificate."]},
+    {k:'taxCert', l:'Upload your tax-exemption certificate', type:'file', req:d=>d.taxExempt==='Yes', show:d=>d.taxExempt==='Yes', half:1, tip:["Your state sales-tax exemption or resale certificate, as a PDF or clear photo. It must be current, signed and show your legal business name.", "Finance verifies it before turning off sales tax on your account."]}
+  ]},
+  {id:'notes', t:'Notes', mins:1, intro:'Optional, and read by the person setting up your account.', fields:[
+    {k:'notes', l:'Anything we should know?', type:'textarea', ph:'Preferred drop-off hours, units that need special handling, who to call first…', tip:["Anything else that helps us serve you from day one.", "The person setting up your account reads it and adds it to your account or location notes."]}
+  ]},
+  {id:'review', t:'Review & submit', mins:1}
+];
+const ROLES = [
+  ['overall','Makes overall decisions',["The owner or executive who makes the big decisions.", "We contact them about service agreements, pricing and account changes."]],
+  ['fleet','Makes fleet decisions',["The person who runs your fleet day to day and knows which units need what.", "Our service team works with them on scheduling and unit needs."]],
+  ['approve','Receives & approves estimates',["This person can approve or decline estimates.", "We send estimates to everyone marked. List more than one so a repair isn't held up when someone is out."]],
+  ['billing','Answers billing questions',["Your AP or accounting contact.", "Our billing team calls them with invoice and payment questions."]]
+];
+const RECEIVES = [
+  ['default','Default approver',["Your main approver. Only one person can hold this.", "They're added automatically to every estimate we send. Everyone marked \"Receives & approves estimates\" can still approve."]],
+  ['draft','Receives draft invoices',["A preview of an invoice before it's final.", "We send drafts to this person so they can catch a missing PO or unit number before the invoice posts."]],
+  ['invoices','Receives invoices',["Final invoices by email, with a link to view them in your customer portal.", "We send every invoice to this person. Usually your AP team."]],
+  ['statements','Receives statements',["Your monthly account statement showing what's open and what's been paid.", "We email each statement to this person."]],
+  ['receipts','Receives payment receipts',["A receipt each time a payment is applied to your account.", "We email it to this person as soon as the payment posts."]]
+];
+const VIDEOS = {
+  welcome:{t:'A welcome from our CEO', len:'1 min', url:''},
+  approval:{t:'How repair approval works', len:'2–3 min', url:''},
+  po:{t:'Adding a PO in your Fullbay customer portal', len:'1 min', url:''},
+  contacts:{t:'Adding, editing and inactivating contacts in your portal', len:'1 min', url:''},
+  billing:{t:'How invoices reach you: email and your portal', len:'1 min', url:''},
+  invite:{t:'Inviting a colleague to help', len:'30 sec', url:''}
+};
+const vid = k => { const v = VIDEOS[k]; if (!v || (k === 'welcome' && !v.url)) return ''; return `<div class="vid"><span class="play" aria-hidden="true"></span><div><strong>${esc(v.t)}</strong> <span class="small mute">${esc(v.len)}</span><div class="small">${v.url.startsWith('https://') ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">Watch the video</a>` : '<span class="mute">Video coming soon</span>'}</div></div></div>`; };
+const ARTICLES = [
+  ['Log in to your Fullbay customer portal','https://help.fullbay.com/portal/en/articles/16413890-log-in-to-the-fullbay-customer-portal'],
+  ['Review and approve an estimate','https://help.fullbay.com/portal/en/articles/16416057-review-and-approve-a-work-order-estimate'],
+  ['Pay your balance','https://help.fullbay.com/portal/en/articles/16415453-pay-your-balance-in-the-fullbay-customer-portal'],
+  ['View your units','https://help.fullbay.com/portal/en/articles/16419397-view-your-units-in-the-fullbay-customer-portal']
+];
+const nm = c => ((c.first || '') + ' ' + (c.last || '')).trim() || 'This contact';
+const CONTACT_F = [
+  {k:'first', l:'First name', req:1, half:1},{k:'last', l:'Last name', req:1, half:1},
+  {k:'email', l:'Email', type:'email', req:1, half:1},{k:'phone', l:'Office phone', type:'tel', half:1},
+  {k:'cell', l:'Cell phone', type:'tel', half:1},{k:'pref', l:'Preferred contact method', type:'select', opts:['Email','Phone','Text'], half:1},
+  {k:'role', l:'Role', half:1},{k:'dept', l:'Department', half:1},{k:'position', l:'Position', half:1},
+  {k:'text', l:'OK to text this person?', type:'choice', opts:YN, half:1, tip:["Whether this person agrees to receive text messages from us.", "We only text about their units: estimates, approvals and ready-for-pickup notices."]}
+];
+
+/* ---------- state ---------- */
+let db = null, user = null, dl = null, me = null, canEdit = false, ready = false;
+let accounts = [], targets = {sales:24, finance:24, entry:24}, names = {}, view = '', selId = null, showSample = true;
+let acct = null, step = 0, errs = {}, saveQ = Promise.resolve(), saveT = null, lastAct = now(), openTips = new Set(), unsubDoc = null;
+
+/* ---------- validation ---------- */
+const digits = v => String(v||'').replace(/\D/g,'');
+function checkField(f, d) {
+  const v = d[f.k] ?? f.def;
+  const empty = v == null || v === '' || (Array.isArray(v) && !v.length) || (f.type==='file' && !(v && v.name));
+  if (val(f.show ?? true, d) === false) return '';
+  if (empty) return val(f.req, d) ? 'This is required.' : '';
+  if (f.type==='tel' && digits(v).length !== 10) return 'Enter a 10-digit phone number.';
+  if (f.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address.';
+  if (f.type==='zip' && !/^(\d{5}(-?\d{4})?|[A-Za-z]\d[A-Za-z] ?\d[A-Za-z]\d)$/.test(String(v).trim())) return 'Enter a 5- or 9-digit zip, or a postal code.';
+  if (f.type==='digits' && !/^\d{1,8}$/.test(String(v).trim())) return 'Digits only, up to 8.';
+  if (f.type==='money' && !(Number(String(v).replace(/[$,]/g,'')) >= 0)) return 'Enter a dollar amount, or 0.';
+  if (f.noPO && /p\.?\s*o\.?\s*box/i.test(v)) return 'PO boxes go in the Billing step. Use your street address here.';
+  return '';
+}
+function validate(i, d = acct.data) {
+  const s = STEPS[i], e = {};
+  (s.fields || []).forEach(f => { const m = checkField(f, d); if (m) e[f.k] = m; });
+  if (s.extra === 'contacts') {
+    const cs = d.contacts || [];
+    if (!cs.length) e._contacts = 'Add at least one contact.';
+    cs.forEach((c, j) => {
+      CONTACT_F.forEach(f => { const m = checkField(f, c); if (m) e['c'+j+'_'+f.k] = m; });
+      if (!digits(c.phone) && !digits(c.cell)) e['c'+j+'_phone'] = 'Add an office or cell phone.';
+    });
+    ROLES.forEach(([r, l]) => { if (!cs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Choose who ' + l.toLowerCase() + '.'; });
+    if (!cs.some(c => c.roles && c.roles.default)) e.role_default = 'Choose one default approver.';
+    if (!cs.some(c => c.roles && c.roles.invoices)) e.role_invoices = 'Choose at least one person to receive invoices.';
+  }
+  if (s.extra === 'locations') (d.extraLocs||[]).forEach((x, j) => ['name','line1','city','state','zip'].forEach(k => { if (!x[k]) e['x'+j+'_'+k] = 'Required.'; }));
+  return e;
+}
+const stepDone = i => STEPS[i].id !== 'start' && STEPS[i].id !== 'review' && i < (acct.maxStep || 0) && !Object.keys(validate(i)).length;
+
+/* ---------- rendering helpers ---------- */
+function tipHtml(id, text) {
+  if (!text) return '';
+  const open = openTips.has(id);
+  return `<button type="button" class="tip" data-tip="${esc(id)}" aria-expanded="${open}" aria-controls="tip-${esc(id)}" aria-label="What this means and how we use it">?</button>`;
+}
+function tipBox(id, text) { if (!text || !openTips.has(id)) return ''; const body = Array.isArray(text) ? `<div><strong>What it means:</strong> ${esc(text[0])}</div><div style="margin-top:4px"><strong>How we use it:</strong> ${esc(text[1])}</div>` : esc(text); return `<div class="tipbox" id="tip-${esc(id)}" role="note">${body}</div>`; }
+function fieldHtml(f, d, prefix = '', errKey = f.k) {
+  if (f.type === 'heading') return `<div class="f"><h3 style="margin-top:8px">${esc(f.l)}</h3></div>`;
+  if (f.type === 'note') return val(f.show ?? true, d) === false ? '' : `<div class="f"><div class="banner small" style="margin:0">${f.html}</div></div>`;
+  if (val(f.show ?? true, d) === false) return '';
+  const id = prefix + f.k, v = d[f.k] ?? f.def ?? '', e = errs[errKey], req = val(f.req, d);
+  const head = `${esc(f.l)}${req ? ' <span class="req" aria-hidden="true">*</span>' : ''}`;
+  let input;
+  const attrs = `id="i-${esc(id)}" data-k="${esc(f.k)}" data-p="${esc(prefix)}" ${e ? 'aria-invalid="true"' : ''}`;
+  if (f.type === 'choice' || f.type === 'checks') {
+    const multi = f.type === 'checks', cur = multi ? (Array.isArray(v) ? v : []) : v;
+    input = `<div class="opts" role="${multi?'group':'radiogroup'}" aria-label="${esc(f.l)}">` + f.opts.map(o => `<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${esc(id)}" value="${esc(o)}" data-k="${esc(f.k)}" data-p="${esc(prefix)}" ${multi ? (cur.includes(o)?'checked':'') : (cur===o?'checked':'')}>${esc(o)}</label>`).join('') + '</div>';
+    return `<div class="f ${f.half?'half':''} ${e?'bad':''}"><div class="legend">${head} ${tipHtml(id, f.tip)}</div>${tipBox(id, f.tip)}${input}${e?`<div class="err">${esc(e)}</div>`:''}</div>`;
+  }
+  if (f.type === 'select') input = `<select ${attrs}><option value="">Choose…</option>${f.opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if (f.type === 'textarea') input = `<textarea ${attrs} placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+  else if (f.type === 'file') input = `<input type="file" accept=".pdf,.jpg,.jpeg,.png" ${attrs}>${v && v.name ? `<div class="small mute">On file: ${esc(v.name)} (${Math.round((v.size||0)/1024)} KB)</div>` : ''}`;
+  else input = `<input ${attrs} type="${f.type==='email'?'email':f.type==='tel'?'tel':'text'}" inputmode="${f.type==='tel'?'tel':f.type==='money'||f.type==='digits'?'decimal':'text'}" value="${esc(v)}" placeholder="${esc(f.ph || (f.type==='tel'?'555-555-5555':f.type==='money'?'$500':''))}" autocomplete="off">`;
+  return `<div class="f ${f.half?'half':''} ${e?'bad':''}"><label for="i-${esc(id)}">${head} ${tipHtml(id, f.tip)}</label>${tipBox(id, f.tip)}${input}${e?`<div class="err">${esc(e)}</div>`:''}</div>`;
+}
+
+/* ---------- customer portal ---------- */
+function portalHtml() {
+  const a = acct, d = a.data;
+  if (['Submitted','Sales signed off','Finance signed off','Entered in Fullbay','Handed to Ops'].includes(a.status) && !a._editing) return doneHtml();
+  const s = STEPS[step], pct = Math.round(STEPS.filter((_, i) => stepDone(i)).length / (STEPS.length - 2) * 100);
+  let body = '';
+  if (s.id === 'start') body = startHtml();
+  else if (s.id === 'review') body = reviewHtml();
+  else {
+    body = `<div class="grid">${(s.fields||[]).map(f => fieldHtml(f, d)).join('')}</div>`;
+    if (s.extra === 'locations') body += extraLocsHtml();
+    if (s.extra === 'contacts') body += contactsHtml();
+  }
+  const ret = a.status === 'Returned to customer' && a.returns && a.returns.length ? `<div class="banner warn"><strong>We need a few changes.</strong> ${esc(a.returns[a.returns.length-1].comment)}<div class="small mute">Sent ${esc(ts(a.returns[a.returns.length-1].at))}. Update your answers, then submit again from Review & submit.</div></div>` : '';
+  return `${ret}<div class="portal">
+  <nav class="rail" aria-label="Steps">${STEPS.map((x, i) => `<button type="button" data-go="${i}" ${i===step?'aria-current="step"':''} class="${stepDone(i)?'done':''}"><span class="n">${stepDone(i)?'✓':i}</span>${esc(x.t)}</button>`).join('')}</nav>
+  <section class="card" aria-labelledby="sh">
+    <div class="steph"><span class="lbl mute">Step ${step} of ${STEPS.length-1} · about ${s.mins} min</span><span class="saved" id="saved">${a.lastSavedAt ? 'Saved ' + esc(ts(a.lastSavedAt)) : ''}</span></div>
+    <div class="progress" aria-label="${pct}% complete"><i style="width:${pct}%"></i></div>
+    <h1 id="sh">${esc(s.t)}</h1>${s.intro ? `<p class="mute">${esc(s.intro)}</p>` : ''}
+    ${body}
+    <div class="actions">
+      <div>${step>0?'<button type="button" class="sec" data-act="back">Back</button>':''}<button type="button" class="sec" data-act="later">Save and finish later</button>${s.id!=='start'&&s.id!=='review'?'<button type="button" class="link" data-act="invite">Invite a colleague to this step</button>':''}</div>
+      <div>${s.id==='review' ? '' : `<button type="button" data-act="next">${step===0?'Start':'Save and continue'}</button>`}</div>
+    </div>
+  </section></div>`;
+}
+function startHtml() {
+  const inv = acct.invite || {};
+  return `<p>Welcome${inv.name ? ', ' + esc(inv.name.split(' ')[0]) : ''}. This takes about 15 minutes. Your answers save as you go, and you can invite a colleague to finish any step, like sending Billing to your AP team.</p>
+  <h3>Have these ready</h3>
+  <ul class="check"><li>Your USDOT number, if you run a fleet</li><li>Your state tax-exemption certificate (PDF or photo), if you are tax exempt</li><li>Your PO rules: when you need one, and any blanket PO number</li><li>Names, emails and phones for whoever approves repairs and handles billing</li><li>What your AP team needs to see on an invoice</li></ul>
+`;
+}
+function extraLocsHtml() {
+  const xs = acct.data.extraLocs || [];
+  return `<div class="f" style="margin-top:18px"><h3>Other yards or service locations</h3><p class="small mute">Optional. Add any other place our techs may service your units.</p>${xs.map((x, j) => `<div class="sub"><div class="grid">${[
+    {k:'name', l:'Location name', req:1},{k:'line1', l:'Street address', req:1},{k:'city', l:'City', req:1, half:1},{k:'state', l:'State / province', type:'select', opts:STATES, req:1, half:1},{k:'zip', l:'Zip / postal code', type:'zip', req:1, half:1},{k:'notes', l:'Special instructions', half:1}
+  ].map(f => fieldHtml(f, x, 'x'+j+'_', 'x'+j+'_'+f.k)).join('')}</div><button type="button" class="link" data-act="rmloc" data-i="${j}">Remove this location</button></div>`).join('')}<button type="button" class="sec" data-act="addloc">Add a location</button></div>`;
+}
+function contactsHtml() {
+  const cs = acct.data.contacts || [];
+  const roleErr = Object.keys(errs).filter(k => k.startsWith('role_')).map(k => errs[k]);
+  const chip = (j, c, [r, l, t]) => `<span class="chipw"><label class="opt"><input type="checkbox" data-role="${r}" data-i="${j}" ${c.roles && c.roles[r] ? 'checked' : ''}>${esc(l)}</label>${tipHtml('r' + j + r, t)}</span>`;
+  const group = (j, c, list, title) => `<div class="legend" style="margin-top:14px">${esc(title)}</div><div class="roles">${list.map(x => chip(j, c, x)).join('')}</div>${list.map(([r, , t]) => tipBox('r' + j + r, t)).join('')}`;
+  return `${acct._notice ? `<div class="banner warn" role="status">${esc(acct._notice)}</div>` : ''}${errs._contacts ? `<div class="err">${esc(errs._contacts)}</div>` : ''}${roleErr.length ? `<div class="banner err small">${roleErr.map(esc).join('<br>')}</div>` : ''}
+  ${cs.map((c, j) => `<div class="sub"><h3>Contact ${j+1}${c.first ? ': ' + esc(c.first + ' ' + (c.last||'')) : ''}${c.roles && c.roles.default ? ' <span class="badge y">Default approver</span>' : ''}</h3><div class="grid">${CONTACT_F.map(f => fieldHtml(f, c, 'c'+j+'_', 'c'+j+'_'+f.k)).join('')}</div>
+  ${group(j, c, ROLES, 'This person…')}${group(j, c, RECEIVES, 'What this person receives')}
+  ${cs.length > 1 ? `<button type="button" class="link" data-act="rmc" data-i="${j}">Remove this contact</button>` : ''}</div>`).join('')}
+  <button type="button" class="sec" data-act="addc">Add another contact</button>`;
+}
+function needHtml() {
+  const live = acct.status === 'Handed to Ops';
+  return `<section class="card" style="margin-top:18px"><h2>Your Fullbay portal: need-to-knows</h2><p class="small mute">${live ? 'Your account is active. These short guides cover what you will use most.' : 'These guides unlock when your account is active in Fullbay. We will email you when it is ready; come back here then.'}</p>${live && Object.values(VIDEOS).some(v => v.url.startsWith('https://')) ? `<h3>Videos</h3>${Object.keys(VIDEOS).filter(k => VIDEOS[k].url.startsWith('https://')).map(vid).join('')}` : ''}<ul class="docs">${ARTICLES.map(([t, u]) => live ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li><span class="badge n">Locked</span> ${esc(t)} <span class="small mute">· available once your account is active</span></li>`).join('')}</ul></section>`;
+}
+const SHOW = d => [
+  ['Company details', [['Name on invoices', d.invoiceName],['Legal name', d.legalName],['Main phone', d.mainPhone],['Cell', d.cellPhone],['Fleet customer', d.isFleet],['USDOT', d.isFleet==='Yes'?d.dot:'']], 1],
+  ['Locations', [['Physical address', addr(d,'phys')],['Usually serviced at', d.svcSame==='A different location' ? (d.svcName + ', ' + addr(d,'svc')) : 'Physical address'],['Special instructions', d.svcNotes],['Other locations', (d.extraLocs||[]).map(x=>x.name).join(', ')]], 2],
+  ['Contacts', (d.contacts||[]).map(c => [((c.first||'')+' '+(c.last||'')).trim() || 'Unnamed', [c.email, c.phone||c.cell, [...ROLES, ...RECEIVES].filter(([r])=>c.roles&&c.roles[r]).map(([,l])=>l).join(', ')].filter(Boolean).join(' · ')]), 3],
+  ['Repair approval & POs', [['PO to schedule', d.poSchedule],['PO on invoice', d.poInvoice],['Blanket PO', d.blanket==='Yes' ? d.blanketNo : d.blanket],['Pre-authorized per job', d.preauth!=null&&d.preauth!==''?'$'+String(d.preauth).replace(/[$]/g,''):'']], 4],
+  ['Billing & tax', [['Bills go to', d.billType==='Same as physical address' ? 'Physical address' : d.billType ? d.billType + ': ' + addr(d,'bill') : ''],['Invoice requirements', [...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; ')],['AP portal', d.apPortal],['Payment method', d.payMethod],['Statements', d.statement],['Tax exempt', d.taxExempt==='Yes' ? 'Yes, # ' + (d.taxNo||'') + (d.taxCert&&d.taxCert.name ? ', certificate: ' + d.taxCert.name : '') : d.taxExempt]], 5],
+  ['Notes', [['Notes', d.notes]], 6]
+];
+function addr(d, p) { return [d[p+'Line1'], d[p+'Line2'], d[p+'City'], [d[p+'State'], d[p+'Zip']].filter(Boolean).join(' ')].filter(Boolean).join(', '); }
+function summaryHtml(d, edit) {
+  return SHOW(d).map(([t, rows, si]) => `<div class="sub sum"><h3 style="display:flex;justify-content:space-between">${esc(t)}${edit ? `<button type="button" class="link" data-go="${si}">Edit</button>` : ''}</h3><dl>${rows.filter(r => r[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') || '<dd class="mute">Nothing entered</dd>'}</dl></div>`).join('');
+}
+function reviewHtml() {
+  const missing = STEPS.map((s, i) => [s, i]).filter(([s, i]) => s.fields || s.extra).filter(([s, i]) => Object.keys(validate(i)).length);
+  const sub = acct.submitter || {};
+  return `${missing.length ? `<div class="banner err"><strong>A few things are still needed:</strong> ${missing.map(([s, i]) => `<button type="button" class="link" data-go="${i}">${esc(s.t)}</button>`).join(' ')}</div>` : '<div class="banner ok">Everything required is filled in. Check your answers, then submit.</div>'}
+  ${summaryHtml(acct.data, true)}
+  <div class="grid" style="margin-top:16px">${fieldHtml({k:'subName', l:'Your name', req:1, half:1}, sub, 'sub_', 'sub_subName')}${fieldHtml({k:'subEmail', l:'Your email', type:'email', req:1, half:1}, sub, 'sub_', 'sub_subEmail')}</div>
+  <label class="opt" style="margin-top:14px"><input type="checkbox" id="attest" ${acct._attest?'checked':''}> I confirm this information is accurate and I am authorized to provide it.</label>${errs._attest?`<div class="err">${esc(errs._attest)}</div>`:''}
+  <div class="actions"><div></div><div><button type="button" data-act="submit" ${missing.length?'disabled':''}>Submit to Fleetspan</button></div></div>`;
+}
+function doneHtml() {
+  const a = acct, c = a.csat;
+  if (c && c.at) return `<div class="card"><h1>Thank you</h1><p>Your information is with our team. Your account is set up by our Sales and Finance teams, and you will hear from us when it is ready.</p><p class="mute small">Submitted ${esc(ts(a.submittedAt))}. Status: ${esc(a.status)}.</p></div>${needHtml()}`;
+  const q = (k, l) => `<div class="f"><div class="legend">${esc(l)}</div><div class="stars" role="group" aria-label="${esc(l)}">${[1,2,3,4,5].map(n => `<button type="button" data-csat="${k}" data-v="${n}" aria-pressed="${a._c && a._c[k]===n}">${n}</button>`).join('')}</div><div class="small mute">1 = poor · 5 = excellent</div></div>`;
+  const tc = a._c && a._c.time;
+  return `<div class="banner ok"><strong>Submitted.</strong> Thanks! We received your information ${esc(ts(a.submittedAt))}. Our team will review it and reach out if anything is unclear.</div>
+  <section class="card"><h1>How did we do?</h1><p class="mute">Two minutes of feedback helps us make onboarding faster for the next customer.</p>
+  <div class="grid">${q('overall','Overall, how was onboarding with Fleetspan?')}${q('ease','How easy was this form to use?')}${q('clarity','How clear were the questions and help tips?')}
+  <div class="f"><div class="legend">Did it take about as long as you expected?</div><div class="opts">${['Faster than expected','About right','Longer than expected'].map(o => `<label class="opt"><input type="radio" name="ctime" value="${esc(o)}" ${tc===o?'checked':''}>${esc(o)}</label>`).join('')}</div></div>
+  <div class="f"><label for="ccomment">What would have made this easier? (optional)</label><textarea id="ccomment">${esc((a._c && a._c.comment) || '')}</textarea></div></div>
+  <div class="actions"><div></div><div><button type="button" data-act="csat">Send feedback</button></div></div></section>${needHtml()}`;
+}
+
+/* ---------- portal events ---------- */
+function setVal(t) {
+  const k = t.dataset.k, p = t.dataset.p || '';
+  let obj = acct.data;
+  if (p.startsWith('c')) obj = acct.data.contacts[+p.slice(1).split('_')[0]];
+  else if (p.startsWith('x')) obj = acct.data.extraLocs[+p.slice(1).split('_')[0]];
+  else if (p === 'sub_') obj = acct.submitter = acct.submitter || {};
+  if (t.type === 'checkbox') { const cur = new Set(obj[k] || []); t.checked ? cur.add(t.value) : cur.delete(t.value); if (t.value==='None of these' && t.checked) cur.forEach(v=>v!=='None of these'&&cur.delete(v)); else if (t.checked) cur.delete('None of these'); obj[k] = [...cur]; }
+  else if (t.type === 'file') { const f = t.files[0]; obj[k] = f ? {name:f.name, size:f.size, type:f.type} : null; }
+  else obj[k] = t.value;
+  const ek = p ? p + k : k; if (errs[ek]) { delete errs[ek]; }
+  queueSave();
+}
+function queueSave(soon) { clearTimeout(saveT); saveT = setTimeout(save, soon ? 50 : 1200); }
+function save(extra = {}) {
+  if (!db || !acct) return Promise.resolve();
+  const body = {data: acct.data, step, maxStep: acct.maxStep || 0, activeSec: acct.activeSec || 0, submitter: acct.submitter || {}, lastSavedAt: now(), ...extra};
+  acct.lastSavedAt = body.lastSavedAt;
+  saveQ = saveQ.then(() => db.doc('accounts/' + acct.id).update(body)).then(() => { const s = $('#saved'); if (s) s.textContent = 'Saved ' + ts(acct.lastSavedAt); }).catch(() => { const s = $('#saved'); if (s) s.textContent = 'Could not save. Check your connection.'; });
+  return saveQ;
+}
+function rerender(keepFocus) {
+  const id = keepFocus && document.activeElement && document.activeElement.id;
+  render();
+  if (id) { const el = document.getElementById(id); if (el) { el.focus(); if (el.setSelectionRange && el.type !== 'email' && el.value) try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
+}
+function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); acct.maxStep = Math.max(acct.maxStep || 0, step); errs = {}; save(); render(); window.scrollTo({top:0}); }
+function onPortalClick(e) {
+  const t = e.target.closest('button,input[data-role]'); if (!t) return;
+  if (t.dataset.tip) { const id = t.dataset.tip; openTips.has(id) ? openTips.delete(id) : openTips.add(id); return rerender(); }
+  if (t.dataset.go != null) { if (acct._editing === false) acct._editing = true; return go(+t.dataset.go); }
+  if (t.dataset.role) {
+    const j = +t.dataset.i, r = t.dataset.role, cs = acct.data.contacts, c = cs[j]; c.roles = c.roles || {}; acct._notice = '';
+    if (r === 'default' && t.checked) {
+      const prev = cs.find((x, k) => k !== j && x.roles && x.roles.default);
+      cs.forEach((x, k) => { if (k !== j && x.roles) x.roles.default = false; });
+      c.roles.default = true; c.roles.approve = true; delete errs.role_approve;
+      if (prev) acct._notice = `Only one person can be your default approver. ${nm(c)} is now your default approver, replacing ${nm(prev)}. ${nm(prev)} can still approve estimates.`;
+    } else if (r === 'approve' && !t.checked && c.roles.default) {
+      c.roles.approve = false; c.roles.default = false;
+      acct._notice = `${nm(c)} no longer approves estimates, so they are no longer your default approver. Choose a new default approver.`;
+    } else c.roles[r] = t.checked;
+    delete errs['role_' + r]; queueSave(); return rerender();
+  }
+  if (t.dataset.csat) { acct._c = acct._c || {}; acct._c[t.dataset.csat] = +t.dataset.v; return rerender(); }
+  const act = t.dataset.act; if (!act) return;
+  if (act === 'next') { errs = validate(step); if (Object.keys(errs).length) { render(); const b = document.querySelector('.bad,.banner.err'); if (b) b.scrollIntoView({block:'center'}); return; } return go(step + 1); }
+  if (act === 'back') return go(step - 1);
+  if (act === 'later') { save(); return showDlg(`<h2>Your progress is saved</h2><p>Come back any time with your invite link. Everything you entered is waiting.</p><p class="small mute">Your link:</p><input readonly value="${esc(linkFor(acct.id))}"><div class="actions"><div></div><div><button type="button" data-copy="${esc(linkFor(acct.id))}">Copy link</button><button type="button" class="sec" data-close>Close</button></div></div>`); }
+  if (act === 'invite') return showDlg(`<h2>Invite a colleague</h2><p>Send this step to someone who has the answers, like your AP team for Billing. They use the same link and see your progress.</p><div class="grid"><div class="f"><label for="ivn">Their name</label><input id="ivn"></div><div class="f"><label for="ive">Their email</label><input id="ive" type="email"></div></div><div class="actions"><div></div><div><button type="button" data-invite="${step}">Create invite</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  if (act === 'addc') { acct.data.contacts.push({roles:{}}); queueSave(); return rerender(); }
+  if (act === 'rmc') { const gone = acct.data.contacts.splice(+t.dataset.i, 1)[0]; acct._notice = gone && gone.roles && gone.roles.default ? 'You removed your default approver. Choose a new one.' : ''; queueSave(); return rerender(); }
+  if (act === 'addloc') { (acct.data.extraLocs = acct.data.extraLocs || []).push({}); queueSave(); return rerender(); }
+  if (act === 'rmloc') { acct.data.extraLocs.splice(+t.dataset.i, 1); queueSave(); return rerender(); }
+  if (act === 'submit') return submit();
+  if (act === 'csat') return sendCsat();
+}
+function submit() {
+  errs = {};
+  const s = acct.submitter || {};
+  ['subName','subEmail'].forEach(k => { const m = checkField({k, req:1, type:k==='subEmail'?'email':''}, s); if (m) errs['sub_'+k] = m; });
+  if (!$('#attest').checked) errs._attest = 'Please confirm the information is accurate.';
+  if (Object.keys(errs).length) return render();
+  const t = now(), first = !acct.firstSubmittedAt;
+  const returns = (acct.returns || []).map(r => r.resubmittedAt ? r : {...r, resubmittedAt: t});
+  const log = [...(acct.log||[]), {at:t, by:'customer', action: first ? 'Customer submitted' : 'Customer resubmitted', detail: s.subName + ' <' + s.subEmail + '>'}];
+  const upd = {status:'Submitted', submittedAt:t, returns, log, signoffs:{...(acct.signoffs||{}), submitted:{name:s.subName, email:s.subEmail, at:t}}};
+  if (first) upd.firstSubmittedAt = t;
+  Object.assign(acct, upd); acct._editing = false;
+  save(upd); render(); window.scrollTo({top:0});
+}
+function sendCsat() {
+  const c = acct._c || {}, time = c.time || '';
+  if (!c.overall || !c.ease || !c.clarity) return showDlg('<h2>Almost done</h2><p>Please rate all three questions from 1 to 5.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>');
+  acct.csat = {overall:c.overall, ease:c.ease, clarity:c.clarity, time, comment:(c.comment||'').slice(0,2000), at:now()};
+  saveQ = saveQ.then(() => db.doc('accounts/' + acct.id).update({csat: acct.csat})).catch(() => {});
+  render();
+}
+function linkFor(id) { return (!DEMO && ARTIFACT_URL.startsWith('https://') ? ARTIFACT_URL : location.href.split('#')[0]) + '#portal-' + id; }
+
+/* ---------- dialog ---------- */
+function showDlg(html) { $('#dlgBody').innerHTML = html; const d = $('#dlg'); if (!d.open) d.showModal(); }
+$('#dlg').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-close')) return $('#dlg').close();
+  if (t.dataset.copy != null) { navigator.clipboard.writeText(t.dataset.copy).then(() => t.textContent = 'Copied', () => t.textContent = 'Copy failed: select the text'); return; }
+  if (t.dataset.invite != null) {
+    const n = $('#ivn').value.trim(), m = $('#ive').value.trim();
+    if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { $('#ive').setAttribute('aria-invalid','true'); return; }
+    const inv = {step: STEPS[+t.dataset.invite].t, name:n, email:m, at:now()};
+    acct.invites = [...(acct.invites||[]), inv];
+    save({invites: acct.invites});
+    showDlg(`<h2>Invite ready</h2><p>Send ${esc(n)} this link and ask them to complete <strong>${esc(inv.step)}</strong>. Their answers save to the same form.</p><input readonly value="${esc(linkFor(acct.id))}"><p class="small mute">This prototype does not send email. Paste the link into your own email to ${esc(m)}.</p><div class="actions"><div></div><div><button type="button" data-copy="${esc(linkFor(acct.id))}">Copy link</button><button type="button" class="sec" data-close>Done</button></div></div>`);
+  }
+  if (t.dataset.dlgact) adminDialogAction(t);
+});
+
+/* ---------- metrics ---------- */
+const avg = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+function custWait(a) { return (a.returns||[]).reduce((s, r) => s + ((r.resubmittedAt || (a.status==='Returned to customer' ? now() : r.at)) - r.at), 0); }
+function stages(a) {
+  const s = a.signoffs || {}, st = a.starts || {};
+  return {
+    open: a.firstOpenedAt && a.invitedAt ? a.firstOpenedAt - a.invitedAt : null,
+    collect: a.firstSubmittedAt && a.invitedAt ? a.firstSubmittedAt - a.invitedAt : null,
+    salesWait: st.sales && a.submittedAt ? Math.max(0, st.sales.at - a.submittedAt) : null,
+    salesWork: s.sales && st.sales ? s.sales.at - st.sales.at : null,
+    sales: s.sales && a.submittedAt ? s.sales.at - a.submittedAt : null,
+    finWait: st.finance && s.sales ? Math.max(0, st.finance.at - s.sales.at) : null,
+    finWork: s.finance && st.finance ? s.finance.at - st.finance.at : null,
+    finance: s.finance && s.sales ? s.finance.at - s.sales.at : null,
+    entry: s.entered && s.finance ? s.entered.at - s.finance.at : null,
+    ops: s.ops && s.entered ? s.ops.at - s.entered.at : null,
+    total: (s.ops || s.entered) && a.invitedAt ? (s.ops || s.entered).at - a.invitedAt : null,
+    custWait: custWait(a)
+  };
+}
+function waitingOn(a) {
+  const s = a.signoffs || {}, t = now();
+  if (a.status === 'Submitted') return {team:'Sales', since:a.submittedAt, target:targets.sales};
+  if (a.status === 'Sales signed off') return {team:'Finance', since:s.sales.at, target:targets.finance};
+  if (a.status === 'Finance signed off') return {team:'Fullbay entry', since:s.finance.at, target:targets.entry};
+  if (a.status === 'Entered in Fullbay') return {team:'Hand off to Ops', since:s.entered.at, target:targets.entry};
+  if (a.status === 'Returned to customer') return {team:'Customer (returned)', since:a.returns[a.returns.length-1].at};
+  if (a.status === 'Invited' || a.status === 'In progress') return {team:'Customer', since:a.invitedAt};
+  return null;
+}
+const isLate = w => w && w.target && (now() - w.since) > w.target * 36e5;
+
+/* ---------- admin: dashboard ---------- */
+function visibleAccts() { return accounts.filter(a => showSample || !a.sample); }
+function dashHtml() {
+  const as = visibleAccts(), st = as.map(stages);
+  const pick = k => st.map(x => x[k]).filter(x => x != null);
+  const live = as.filter(a => a.status !== 'Handed to Ops');
+  const late = live.map(a => [a, waitingOn(a)]).filter(([, w]) => isLate(w));
+  const cs = as.filter(a => a.csat && a.csat.at).map(a => a.csat);
+  const cavg = k => { const v = avg(cs.map(c => c[k]).filter(Boolean)); return v == null ? '—' : v.toFixed(1) + ' / 5'; };
+  const STG = [['Invite → customer opens','open'],['Customer fills in form (invite → submit)','collect'],['Sales: waiting in queue','salesWait'],['Sales: review to sign-off','salesWork'],['Finance: waiting in queue','finWait'],['Finance: review to sign-off','finWork'],['Entry in Fullbay','entry'],['Hand off to Ops','ops']];
+  const rows = STG.map(([l, k]) => [l, k, avg(pick(k)), pick(k).length]);
+  const mx = Math.max(1, ...rows.map(r => r[2] || 0));
+  const tgt = {salesWait:targets.sales, salesWork:targets.sales, finWait:targets.finance, finWork:targets.finance, entry:targets.entry, ops:targets.entry};
+  const longest = rows.filter(r => r[2] != null).sort((a, b) => b[2] - a[2])[0];
+  const team = (lbl, wk, wo, tot, target, teamName) => {
+    const done = pick(tot), within = done.filter(x => x <= target * 36e5).length;
+    const waiting = live.filter(a => (waitingOn(a)||{}).team === teamName);
+    return `<tr><td><strong>${lbl}</strong></td><td class="num">${dur(avg(pick(wk)))}</td><td class="num">${dur(avg(pick(wo)))}</td><td class="num">${dur(avg(done))}</td><td class="num">${done.length ? Math.round(within / done.length * 100) + '%' : '—'}</td><td class="num">${waiting.length}</td><td class="num ${waiting.some(a=>isLate(waitingOn(a)))?'late':''}">${waiting.length ? dur(Math.max(...waiting.map(a => now() - waitingOn(a).since))) : '—'}</td></tr>`;
+  };
+  const steps = {}; as.filter(a => a.status === 'In progress').forEach(a => { const n = STEPS[a.step||0].t; steps[n] = (steps[n]||0) + 1; });
+  const counts = {}; as.forEach(a => counts[a.status] = (counts[a.status]||0) + 1);
+  return `<div class="steph"><div><span class="lbl mute">Onboarding dashboard · times in Eastern</span>
+  <h1>${longest ? `${esc(longest[0])} is the longest stage, averaging ${esc(dur(longest[2]))}` : 'No onboarding data yet'}</h1></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-act="newinvite">Invite a customer</button><button type="button" class="sec" data-act="targets">Set team targets</button></div></div>
+  ${as.some(a=>a.sample) ? `<p class="sample">Includes sample accounts marked (Sample). <label><input type="checkbox" id="showSample" ${showSample?'checked':''} style="width:auto"> Show sample accounts</label> ${canEdit ? '<button type="button" class="link" data-act="delsample">Delete sample accounts</button>' : ''}</p>` : ''}
+  <div class="kpis">
+    <div class="kpi"><div class="k">Active onboardings</div><div class="v">${live.length}</div></div>
+    <div class="kpi"><div class="k">Avg time to collect data</div><div class="v">${dur(avg(pick('collect')))}</div><div class="k">invite → submitted</div></div>
+    <div class="kpi"><div class="k">Avg time in form</div><div class="v">${dur(avg(as.filter(a=>a.firstSubmittedAt).map(a => (a.activeSec||0)*1000)))}</div><div class="k">active minutes</div></div>
+    <div class="kpi"><div class="k">Avg total time to value</div><div class="v">${dur(avg(pick('total')))}</div><div class="k">invite → handed to Ops</div></div>
+    <div class="kpi ${late.length?'bad':''}"><div class="k">Past team target now</div><div class="v">${late.length}</div></div>
+    <div class="kpi"><div class="k">CSAT overall</div><div class="v">${cavg('overall')}</div><div class="k">${cs.length} responses</div></div>
+  </div>
+  <div class="two">
+    <section class="card"><h2>Average time in each stage</h2><p class="small mute">Bars turn red when the average is over that team's target. Time waiting on the customer after a return is not counted against Sales or Finance.</p>
+      <div class="bars">${rows.map(([l, k, v, n]) => `<div class="bar ${tgt[k] && v > tgt[k]*36e5 ? 'over' : ''}"><div class="row"><span>${esc(l)}</span><span>${esc(dur(v))} <span class="mute small">(${n})</span></span></div><div class="t"><i style="width:${v ? Math.max(2, v / mx * 100) : 0}%"></i></div></div>`).join('')}</div></section>
+    <section class="card"><h2>Customer feedback</h2>
+      <table><tbody><tr><td>Overall onboarding</td><td class="num">${cavg('overall')}</td></tr><tr><td>Ease of use</td><td class="num">${cavg('ease')}</td></tr><tr><td>Clarity of questions and tips</td><td class="num">${cavg('clarity')}</td></tr>${['Faster than expected','About right','Longer than expected'].map(o => `<tr><td>Time: ${esc(o)}</td><td class="num">${cs.filter(c => c.time === o).length}</td></tr>`).join('')}</tbody></table>
+      <h3 style="margin-top:16px">Recent comments</h3>${as.filter(a => a.csat && a.csat.comment).sort((a,b)=>b.csat.at-a.csat.at).slice(0,4).map(a => `<p class="small"><strong>${esc(a.company)}:</strong> ${esc(a.csat.comment)}</p>`).join('') || '<p class="small mute">None yet.</p>'}
+    </section>
+  </div>
+  <section class="card sec"><h2>Team response times</h2><p class="small mute">Waiting = submitted (or handed off) until someone presses Start review. Working = Start review until the Director's sign-off. Targets: Sales ${targets.sales} h, Finance ${targets.finance} h, Fullbay entry ${targets.entry} h.</p>
+    <div class="scroll"><table><thead><tr><th>Team</th><th class="num">Avg waiting</th><th class="num">Avg working</th><th class="num">Avg total</th><th class="num">Within target</th><th class="num">In queue now</th><th class="num">Oldest in queue</th></tr></thead><tbody>
+    ${team('Sales','salesWait','salesWork','sales',targets.sales,'Sales')}${team('Finance','finWait','finWork','finance',targets.finance,'Finance')}
+    ${team('Fullbay entry','_none','_none','entry',targets.entry,'Fullbay entry')}
+    </tbody></table></div>
+    <p class="small mute">Returns: ${as.reduce((s,a)=>s+(a.returns||[]).length,0)} sent back to customers, ${as.reduce((s,a)=>s+(a.log||[]).filter(l=>l.action==='Finance returned to Sales').length,0)} sent back from Finance to Sales. Avg customer wait after a return: ${dur(avg(st.map(x=>x.custWait).filter(x=>x>0)))}.</p></section>
+  <section class="card sec"><h2>Status</h2><p>${['Invited','In progress','Returned to customer','Submitted','Sales signed off','Finance signed off','Entered in Fullbay','Handed to Ops'].map(s => `<span class="badge ${badgeCls(s)}">${esc(s)}: ${counts[s]||0}</span>`).join(' ')}</p>
+    ${Object.keys(steps).length ? `<p class="small">Customers in progress are on: ${Object.entries(steps).map(([k, v]) => esc(k) + ' (' + v + ')').join(', ')}</p>` : ''}
+    <div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Status</th><th>Waiting on</th><th>Invited</th><th class="num">Data collection</th><th class="num">Time in form</th><th class="num">Sales</th><th class="num">Finance</th><th class="num">Total TTV</th><th class="num">CSAT</th></tr></thead><tbody>
+    ${as.sort((a,b)=>(b.invitedAt||0)-(a.invitedAt||0)).map(a => { const x = stages(a), w = waitingOn(a); return `<tr class="click" data-open="${esc(a.id)}"><td><strong>${esc(a.company)}</strong></td><td><span class="badge ${badgeCls(a.status)}">${esc(a.status)}</span></td><td class="${isLate(w)?'late':''}">${w ? esc(w.team) + ' · ' + esc(dur(now() - w.since)) : '—'}</td><td>${esc(ts(a.invitedAt))}</td><td class="num">${dur(x.collect)}</td><td class="num">${a.activeSec ? dur(a.activeSec*1000) : '—'}</td><td class="num">${dur(x.sales)}</td><td class="num">${dur(x.finance)}</td><td class="num">${dur(x.total)}</td><td class="num">${a.csat && a.csat.overall ? a.csat.overall + '/5' : '—'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">No customers invited yet. Use Invite a customer to start.</td></tr>'}
+    </tbody></table></div></section>`;
+}
+function badgeCls(s) { return s === 'Handed to Ops' ? 'g' : s === 'Returned to customer' ? 'r' : ['Submitted','Sales signed off','Finance signed off','Entered in Fullbay'].includes(s) ? 'y' : s === 'Invited' ? 'n' : ''; }
+
+/* ---------- admin: review queue ---------- */
+const SAMPLE_LIST = ' (sample list: replace with your approved list)';
+const SALES_F = [
+  {k:'salesRep', l:'Sales rep', req:1, half:1},
+  {k:'assignedShop', l:'Assigned shop', type:'select', opts:['Houston (KAC)','Phoenix','Denver','Albuquerque'], req:1, half:1, tip:'Sample list: replace with your approved shop list.'},
+  {k:'customerGroup', l:'Customer group', type:'select', opts:['Fleet','National account','Retail','Government'], half:1, tip:'Sample list.'},
+  {k:'priceLevel', l:'Price level', type:'select', opts:['Fleet','List','Wholesale','Internal-Cost'], req:1, half:1},
+  {k:'laborRate', l:'Default labor rate', type:'select', opts:['Standard Labor Rate','Fleet Labor Rate','Mobile Labor Rate'], req:1, half:1, tip:'Sample list. Pick from approved rates only, so no new duplicate labor rates are created.'},
+  {k:'accessMethod', l:'Access method', type:'select', opts:['Customer will bring unit to the shop','Mobile service at customer location'], half:1},
+  {k:'fbNote', l:'Customer Note for Fullbay (from the customer\'s notes)', type:'textarea'}
+];
+const FIN_F = [
+  {k:'creditTerms', l:'Credit terms', type:'select', opts:['COD','Net 15','Net 30','Net 45'], req:1, half:1},
+  {k:'creditLimit', l:'Credit limit', type:'money', half:1},
+  {k:'taxLocation', l:'Tax location (rate)', req:1, half:1, tip:'Signed off by Finance. Never auto-populated.'},
+  {k:'fees', l:'Fees', half:1, ph:'Include the mail-statement fee if they chose print & mail'},
+  {k:'portalOn', l:'Customer portal on', type:'choice', opts:YN, half:1},
+  {k:'certVerified', l:'Tax certificate verified (name matches)', type:'choice', opts:YN, half:1, req:a=>a._exempt, show:a=>a._exempt}
+];
+function nameOf(id) {
+  if (!id) return '—'; if (id === 'customer') return 'Customer'; if (id === 'sample') return 'Sample staff';
+  if (names[id] != null) return names[id] || 'Someone';
+  names[id] = ''; if (user && user.profiles) user.profiles([id]).then(ps => { names[id] = (ps[id] && ps[id].name) || 'Someone'; render(); }).catch(() => {});
+  return 'Someone';
+}
+function stampHtml(s, label) { return s ? `<div class="stamp">${esc(label)}: <strong>${esc(s.name || nameOf(s.by))}</strong>${s.role ? ' · ' + esc(s.role) : ''} · ${esc(ts(s.at))}</div>` : ''; }
+function reviewQueueHtml() {
+  const as = visibleAccts().filter(a => a.status !== 'Invited' && a.status !== 'In progress').sort((a, b) => (isLate(waitingOn(b)) - isLate(waitingOn(a))) || ((waitingOn(a)||{}).since||0) - ((waitingOn(b)||{}).since||0));
+  const pending = visibleAccts().filter(a => a.status === 'Invited' || a.status === 'In progress');
+  if (!selId && as[0]) selId = as[0].id;
+  const a = accounts.find(x => x.id === selId);
+  return `<div class="steph"><div><span class="lbl mute">Review queue · oldest and overdue first</span><h1>${as.filter(x => isLate(waitingOn(x))).length} past target, ${as.filter(x=>x.status!=='Handed to Ops').length} in review</h1></div></div>
+  <div class="q"><div class="qlist">${as.map(x => { const w = waitingOn(x); return `<button type="button" class="qitem ${isLate(w)?'late':''}" data-sel="${esc(x.id)}" aria-current="${x.id===selId}"><strong>${esc(x.company)}</strong><br><span class="badge ${badgeCls(x.status)}">${esc(x.status)}</span><br><span class="small ${isLate(w)?'late':'mute'}">${w ? 'Waiting on ' + esc(w.team) + ' · ' + esc(dur(now() - w.since)) : 'Complete'}</span></button>`; }).join('') || '<p class="mute">No submissions yet.</p>'}
+  ${pending.length ? `<p class="small mute" style="margin-top:10px">Still with customers: ${pending.map(x => `<button type="button" class="link" data-sel="${esc(x.id)}">${esc(x.company)}</button>`).join(', ')}</p>` : ''}</div>
+  <div>${a ? detailHtml(a) : '<div class="card mute">Pick a customer.</div>'}</div></div>`;
+}
+function detailHtml(a) {
+  const s = a.signoffs || {}, st = a.starts || {}, i = a.internal || {}, sales = i.sales || {}, fin = i.finance || {};
+  const pre = a.status === 'Invited' || a.status === 'In progress' || a.status === 'Returned to customer';
+  const lockS = !!s.sales || pre, lockF = !!s.finance || !s.sales, lockE = !!s.entered;
+  const x = stages(a), w = waitingOn(a);
+  const fctx = {...fin, _exempt: a.data && a.data.taxExempt === 'Yes'};
+  const fset = (F, d, p, lock) => `<fieldset ${lock?'disabled':''} style="border:0;padding:0;margin:0"><div class="grid">${F.map(f => fieldHtml(f, d, p, p+f.k)).join('')}</div></fieldset>`;
+  return `<div class="card"><div class="steph"><h2>${esc(a.company)}</h2><span class="badge ${badgeCls(a.status)}">${esc(a.status)}</span></div>
+  <p class="small mute">Invited ${esc(ts(a.invitedAt))}${a.invite && a.invite.email ? ' · ' + esc(a.invite.name || '') + ' &lt;' + esc(a.invite.email) + '&gt;' : ''} · opened ${esc(ts(a.firstOpenedAt))} · submitted ${esc(ts(a.submittedAt))}${w ? ` · <span class="${isLate(w)?'late':''}">waiting on ${esc(w.team)} for ${esc(dur(now()-w.since))}</span>` : ''}</p>
+  <p><button type="button" class="link" data-copy-link="${esc(a.id)}">Copy customer link</button> <a href="#portal-${esc(a.id)}">Open customer portal view</a></p>
+  ${a.data && a.data.notes ? `<div class="banner warn"><strong>Customer notes:</strong> ${esc(a.data.notes)}</div>` : ''}
+  ${(a.invites||[]).length ? `<p class="small mute">Colleagues invited: ${a.invites.map(v => esc(v.name) + ' (' + esc(v.step) + ', ' + esc(ts(v.at)) + ')').join('; ')}</p>` : ''}
+  <details ${pre?'':'open'}><summary class="lbl" style="cursor:pointer;padding:8px 0">Customer answers</summary>${a.data ? summaryHtml(a.data, false) : ''}</details>
+  ${stampHtml(s.submitted && {name: s.submitted.name + ' (customer)', at: s.submitted.at}, 'Submitted by')}
+
+  <div class="stage"><h3>1 · Sales review <span class="small mute">${x.sales != null ? 'Took ' + esc(dur(x.sales)) : ''}</span></h3>
+    ${pre ? '<p class="small mute">Opens when the customer submits.</p>' : st.sales ? stampHtml(st.sales, 'Review started by') : `<button type="button" data-adm="start" data-team="sales">Start Sales review</button> <span class="small mute">Stamps who picked it up and when.</span>`}
+    ${fset(SALES_F, sales, 's_', lockS || !st.sales)}
+    ${s.sales ? stampHtml(s.sales, 'Signed off') : !pre && st.sales ? `<div class="actions"><div><button type="button" class="sec" data-adm="return">Return to customer</button></div><div><button type="button" data-adm="signSales">Director sign-off: Sales</button></div></div>` : ''}
+  </div>
+  <div class="stage"><h3>2 · Finance review <span class="small mute">${x.finance != null ? 'Took ' + esc(dur(x.finance)) : ''}</span></h3>
+    ${!s.sales ? '<p class="small mute">Opens after the Sales sign-off.</p>' : st.finance ? stampHtml(st.finance, 'Review started by') : `<button type="button" data-adm="start" data-team="finance">Start Finance review</button>`}
+    ${fset(FIN_F, fctx, 'f_', lockF || !st.finance)}
+    ${s.finance ? stampHtml(s.finance, 'Signed off') : s.sales && st.finance ? `<div class="actions"><div><button type="button" class="sec" data-adm="returnSales">Return to Sales</button></div><div><button type="button" data-adm="signFin">Director sign-off: Finance</button></div></div>` : ''}
+  </div>
+  <div class="stage"><h3>3 · Set up & hand off</h3>
+    ${!s.finance ? '<p class="small mute">Opens after the Finance sign-off.</p>' : `<p><button type="button" class="sec" data-adm="files">Download import files</button> <span class="small mute">Customers, Contacts, Addresses and Internal settings CSVs.</span></p>
+    ${s.entered ? stampHtml(s.entered, 'Entered in Fullbay by') + (s.entered.fbId ? `<p class="small">Fullbay customer ID: ${esc(s.entered.fbId)}</p>` : '') : `<div class="grid"><div class="f half"><label for="fbid">Fullbay customer ID (optional)</label><input id="fbid"></div></div><div class="actions"><div></div><div><button type="button" data-adm="entered">Mark entered in Fullbay</button></div></div>`}
+    ${s.entered ? (s.ops ? stampHtml(s.ops, 'Handed to Ops') : `<div class="actions"><div class="small mute">Ops gets view-only access to customer details.</div><div><button type="button" data-adm="ops">Hand off to Ops</button></div></div>`) : ''}`}
+  </div>
+  <details class="sec"><summary class="lbl" style="cursor:pointer;padding:8px 0">Activity log (${(a.log||[]).length})</summary><div class="log"><table><tbody>${[...(a.log||[])].reverse().map(l => `<tr><td style="white-space:nowrap">${esc(ts(l.at))}</td><td>${esc(nameOf(l.by))}</td><td><strong>${esc(l.action)}</strong>${l.detail ? '<br><span class="mute">' + esc(l.detail) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div></details>
+  </div>`;
+}
+function writeAcct(a, upd, logEntry, quiet) {
+  if (logEntry) upd.log = [...(a.log||[]), {at:now(), by:me || 'unknown', ...logEntry}];
+  Object.assign(a, upd);
+  if (!quiet) render();
+  return db.doc('accounts/' + a.id).update(upd).catch(e => showDlg(`<h2>Not saved</h2><p>${esc(e && e.code === 'invalid_argument' ? 'You do not have permission to change this.' : 'Could not reach the server. Try again.')}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`));
+}
+function onAdminInput(t) {
+  const a = accounts.find(x => x.id === selId); if (!a) return;
+  const p = t.dataset.p, team = p === 's_' ? 'sales' : 'finance';
+  const internal = JSON.parse(JSON.stringify(a.internal || {})); internal[team] = internal[team] || {};
+  internal[team][t.dataset.k] = t.type === 'radio' ? t.value : t.value;
+  a.internal = internal; const tk = team + t.dataset.k; clearTimeout(adminTimers[tk]);
+  adminTimers[tk] = setTimeout(() => writeAcct(a, {internal}, {action: (team==='sales'?'Sales':'Finance') + ' field updated', detail: t.dataset.k + ' = ' + String(t.value).slice(0,80)}, true), 900);
+}
+function adminClick(e) {
+  const t = e.target.closest('button,[data-open],a'); if (!t) return;
+  if (t.dataset.tip) { const id = t.dataset.tip; openTips.has(id) ? openTips.delete(id) : openTips.add(id); return render(); }
+  if (t.dataset.open) { selId = t.dataset.open; location.hash = 'review'; return; }
+  if (t.dataset.sel) { selId = t.dataset.sel; return render(); }
+  if (t.dataset.copyLink) { navigator.clipboard.writeText(linkFor(t.dataset.copyLink)).then(() => t.textContent = 'Copied', () => showDlg(`<p>Copy this link:</p><input readonly value="${esc(linkFor(t.dataset.copyLink))}"><div class="actions"><div></div><div><button type="button" data-close>Close</button></div></div>`)); return; }
+  const act = t.dataset.act;
+  if (act === 'newinvite') return showDlg(`<h2>Invite a customer</h2><p class="small mute">Creates their onboarding record and a link to send. The invite time starts the time-to-value clock.</p><div class="grid"><div class="f"><label for="nc">Company</label><input id="nc"></div><div class="f half"><label for="nn">Contact name</label><input id="nn"></div><div class="f half"><label for="ne">Contact email</label><input id="ne" type="email"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="create">Create invite</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  if (act === 'targets') return showDlg(`<h2>Team targets</h2><p class="small mute">Hours from hand-off to sign-off. Anything waiting longer shows in red.</p><div class="grid"><div class="f half"><label for="tsl">Sales (hours)</label><input id="tsl" inputmode="decimal" value="${targets.sales}"></div><div class="f half"><label for="tfn">Finance (hours)</label><input id="tfn" inputmode="decimal" value="${targets.finance}"></div><div class="f half"><label for="ten">Fullbay entry (hours)</label><input id="ten" inputmode="decimal" value="${targets.entry}"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="targets">Save targets</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  if (act === 'delsample') return showDlg(`<h2>Delete sample accounts?</h2><p>This removes the ${accounts.filter(a=>a.sample).length} accounts marked (Sample). Real customers are not touched. This cannot be undone.</p><div class="actions"><div></div><div><button type="button" data-dlgact="delsample">Delete sample accounts</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  const adm = t.dataset.adm; if (!adm) return;
+  const a = accounts.find(x => x.id === selId); if (!a) return;
+  const s = {...(a.signoffs||{})}, st = {...(a.starts||{})};
+  if (adm === 'start') { st[t.dataset.team] = {by:me, at:now()}; return writeAcct(a, {starts:st}, {action: (t.dataset.team==='sales'?'Sales':'Finance') + ' review started'}); }
+  if (adm === 'return') return showDlg(`<h2>Return to customer</h2><p>Tell the customer exactly what to fix. They see this at the top of their form. The clock pauses for your team while it is with them.</p><div class="f"><label for="rc">Message to the customer</label><textarea id="rc"></textarea></div><div class="actions"><div></div><div><button type="button" data-dlgact="return">Return to customer</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  if (adm === 'returnSales') return showDlg(`<h2>Return to Sales</h2><div class="f"><label for="rs">What needs to change?</label><textarea id="rs"></textarea></div><p class="small mute">This reopens the Sales sign-off.</p><div class="actions"><div></div><div><button type="button" data-dlgact="returnSales">Return to Sales</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  if (adm === 'signSales' || adm === 'signFin') {
+    const sales = adm === 'signSales', F = sales ? SALES_F : FIN_F, d = sales ? ((a.internal||{}).sales||{}) : {...((a.internal||{}).finance||{}), _exempt: a.data.taxExempt === 'Yes'};
+    const miss = F.filter(f => checkField(f, d)).map(f => f.l);
+    if (!sales && d._exempt && d.certVerified !== 'Yes') miss.push('Tax certificate must be verified as Yes');
+    if (miss.length) return showDlg(`<h2>Not ready to sign</h2><p>Fill these first:</p><ul>${miss.map(m => `<li>${esc(m)}</li>`).join('')}</ul><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
+    return showDlg(`<h2>Director sign-off: ${sales?'Sales':'Finance'}</h2><p>Your name, the date and the time are recorded on this account.</p><label class="opt"><input type="checkbox" id="dirok"> I am the ${esc(DIRECTOR)} and I approve this ${sales?'Sales':'Finance'} setup.</label><div class="actions"><div></div><div><button type="button" data-dlgact="${adm}">Sign off</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+  }
+  if (adm === 'files') return downloadFiles(a);
+  if (adm === 'entered') { s.entered = {by:me, at:now(), fbId: ($('#fbid')||{}).value || ''}; return writeAcct(a, {signoffs:s, status:'Entered in Fullbay'}, {action:'Entered in Fullbay', detail: s.entered.fbId ? 'Fullbay ID ' + s.entered.fbId : ''}); }
+  if (adm === 'ops') { s.ops = {by:me, at:now()}; return writeAcct(a, {signoffs:s, status:'Handed to Ops'}, {action:'Handed to Ops'}); }
+}
+function adminDialogAction(t) {
+  const act = t.dataset.dlgact, a = accounts.find(x => x.id === selId);
+  if (act === 'create') {
+    const c = $('#nc').value.trim(), n = $('#nn').value.trim(), m = $('#ne').value.trim();
+    if (!c || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return;
+    const ref = db.collection('accounts').doc(), t0 = now();
+    const doc = {company:c, invite:{name:n, email:m}, invitedAt:t0, invitedBy:me, status:'Invited', step:0, activeSec:0, data:{contacts:[{first:n.split(' ')[0]||'', last:n.split(' ').slice(1).join(' '), email:m, roles:{}}]}, log:[{at:t0, by:me, action:'Customer invited', detail:n + ' <' + m + '>'}]};
+    ref.set(doc).then(() => showDlg(`<h2>Invite created</h2><p>Send this link to ${esc(n || c)}. The clock started ${esc(ts(t0))}.</p><input readonly value="${esc(linkFor(ref.id))}"><p class="small mute">This prototype does not send email. Paste the link into your welcome email.</p><div class="actions"><div></div><div><button type="button" data-copy="${esc(linkFor(ref.id))}">Copy link</button><button type="button" class="sec" data-close>Done</button></div></div>`)).catch(() => showDlg('<p>Could not create the invite. Try again.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>'));
+    return;
+  }
+  if (act === 'targets') {
+    const v = id => Math.max(1, Number($(id).value) || 24);
+    targets = {sales:v('#tsl'), finance:v('#tfn'), entry:v('#ten')};
+    db.doc('settings/targets').set(targets).catch(() => {}); $('#dlg').close(); return render();
+  }
+  if (act === 'delsample') { accounts.filter(x => x.sample).forEach(x => db.doc('accounts/' + x.id).delete().catch(() => {})); $('#dlg').close(); return; }
+  if (!a) return;
+  const s = {...(a.signoffs||{})};
+  if (act === 'return') { const msg = $('#rc').value.trim(); if (!msg) return; const st = {...(a.starts||{})}; delete st.sales; $('#dlg').close(); return writeAcct(a, {status:'Returned to customer', starts:st, returns:[...(a.returns||[]), {at:now(), by:me, comment:msg}]}, {action:'Returned to customer', detail:msg}); }
+  if (act === 'returnSales') { const msg = $('#rs').value.trim(); if (!msg) return; delete s.sales; const st = {...(a.starts||{})}; delete st.finance; $('#dlg').close(); return writeAcct(a, {status:'Submitted', signoffs:s, starts:st}, {action:'Finance returned to Sales', detail:msg}); }
+  if (act === 'signSales' || act === 'signFin') {
+    if (!$('#dirok').checked) return;
+    const sales = act === 'signSales';
+    s[sales ? 'sales' : 'finance'] = {by:me, at:now(), role:DIRECTOR};
+    $('#dlg').close();
+    return writeAcct(a, {signoffs:s, status: sales ? 'Sales signed off' : 'Finance signed off'}, {action: 'Director sign-off: ' + (sales ? 'Sales' : 'Finance')});
+  }
+}
+
+/* ---------- import files ---------- */
+const csv = rows => rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n') + '\r\n';
+const yn = v => v === 'Yes' ? 'Yes' : v === 'No' ? 'No' : '';
+function files(a) {
+  const d = a.data || {}, cs = d.contacts || [], bc = cs.find(c => c.roles && c.roles.billing) || {}, same = d.billType === 'Same as physical address';
+  const B = k => same ? d['phys' + k] : d['bill' + k];
+  const stmt = {'Email PDF':'Email','Print & mail (fee applies)':'Mail','Customer portal':'Portal'}[d.statement] || '';
+  const cm = {'Company Name':d.invoiceName,'Customer Main Phone':d.mainPhone,'Customer Secondary Phone':d.cellPhone,'DOT #':d.isFleet==='Yes'?d.dot:'',
+    'Physical Address Name':'Main Location','Physical Address Line 1':d.physLine1,'Physical Address Line 2':d.physLine2,'Physical Address City':d.physCity,'Physical Address State':d.physState,'Physical Address Zip/Postal Code':d.physZip,'Physical Address Country':d.physCountry||'US',
+    'PO Required to Create SO':yn(d.poSchedule),'PO Required to Create Invoice':yn(d.poInvoice),'Blanket PO #':d.blanket==='Yes'?d.blanketNo:'','Pre-Auth Dollar Threshold':String(d.preauth??'').replace(/[$,]/g,''),
+    'Taxable':d.taxExempt==='Yes'?'No':'Yes','Tax Exempt #':d.taxExempt==='Yes'?d.taxNo:'','Payment Method':d.payMethod,
+    'Billing Contact First Name':bc.first||'Not Provided','Billing Contact Last Name':bc.last,'Preferred Method of Contact':bc.pref,'Billing Contact Email':bc.email,'Billing Contact Phone':bc.phone,'Billing Contact Cell Phone':bc.cell,'Billing Contact Role':bc.role,'Billing Contact Allows Text Messages':yn(bc.text)||'No',
+    'Billing Address Name':same?'Main Location':d.billType,'Billing Address Line 1':B('Line1'),'Billing Address Line 2':B('Line2'),'Billing Address City':B('City'),'Billing Address State':B('State'),'Billing Address Zip/Postal Code':B('Zip'),'Billing Address Country':B('Country')||'US',
+    'Statement Preference':stmt,'Attach PDF':d.statement==='Email PDF'?'Yes':'No',
+    'Legal Business Name (manual)':d.legalName,'Billing Contact Department (manual)':bc.dept,'Billing Contact Position (manual)':bc.position,'Billing Address Type (manual)':d.billType,'Tax Exempt Certificate on File (manual)':d.taxCert&&d.taxCert.name?'Yes: '+d.taxCert.name:(d.taxExempt==='Yes'?'No':''),'Invoice Requirements (manual)':[...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; '),'AP Portal (manual)':d.apPortal};
+  const customers = csv([H.cust, H.cust.map(h => cm[h] ?? '')]);
+  const contacts = csv([H.cont, ...cs.map(c => { const r = c.roles || {}, m = {'Customer':d.invoiceName,'Customer Active':'Yes','First Name':c.first,'Last Name':c.last,'Contact Active':'Yes','Preferred Method of Contact':c.pref,'Email':c.email,'Phone':c.phone,'Cell Phone':c.cell,'Role':c.role,'Department':c.dept,'Position':c.position,'Default Authorizer':r.default?'Yes':'No','Receive and Authorize Estimates':r.approve?'Yes':'No','Allows Text Messages':yn(c.text)||'No','Is Overall Decision Maker':r.overall?'Yes':'No','Is Day to Day Decision Maker':r.fleet?'Yes':'No','Is Billing Contact':r.billing?'Yes':'No','Receives Invoices':r.invoices?'Yes':'No','Receives Statements':r.statements?'Yes':'No','Receives Payment Receipts':r.receipts?'Yes':'No','Receives Draft Invoices (manual)':r.draft?'Yes':'No'}; return H.cont.map(h => m[h] ?? ''); })]);
+  const locs = [d.svcSame === 'A different location' ? {name:d.svcName, l1:d.svcLine1, l2:d.svcLine2, c:d.svcCity, s:d.svcState, z:d.svcZip, co:d.svcCountry||'US', n:d.svcNotes, def:'Yes'} : {name:'Main Location', l1:d.physLine1, l2:d.physLine2, c:d.physCity, s:d.physState, z:d.physZip, co:d.physCountry||'US', n:d.svcNotes, def:'Yes'},
+    ...(d.extraLocs||[]).map(x => ({name:x.name, l1:x.line1, c:x.city, s:x.state, z:x.zip, co:'US', n:x.notes, def:'No'}))];
+  const addresses = csv([H.addr, ...locs.map(l => { const m = {'Customer':d.invoiceName,'Customer Active':'Yes','Address Name':l.name,'Address Active':'Yes','Address Line 1':l.l1,'Address Line 2':l.l2,'City':l.c,'State':l.s,'Zip/Postal Code':l.z,'Country':l.co,'Special Instructions Note':l.n,'Is Default Ship To Address':l.def}; return H.addr.map(h => m[h] ?? ''); })]);
+  const i = a.internal || {}, s = a.signoffs || {};
+  const internal = csv([['Team','Setting','Value'], ...SALES_F.map(f => ['Sales', f.l, (i.sales||{})[f.k]]), ...FIN_F.filter(f=>f.k!=='certVerified'||d.taxExempt==='Yes').map(f => ['Finance', f.l, (i.finance||{})[f.k]]), ['Sign-off','Sales', s.sales ? nameOf(s.sales.by) + ', ' + ts(s.sales.at) : ''], ['Sign-off','Finance', s.finance ? nameOf(s.finance.by) + ', ' + ts(s.finance.at) : '']]);
+  const base = (d.invoiceName || a.company || 'Customer').replace(/[^A-Za-z0-9 _.-]/g, '').trim();
+  return [[base + ' Customers Import.csv', customers], [base + ' Contacts Import.csv', contacts], [base + ' Addresses Import.csv', addresses], [base + ' Internal Settings.csv', internal]];
+}
+async function downloadFiles(a) {
+  const fs = files(a);
+  if (dl) { try { for (const [n, d] of fs) await dl.save({filename:n, data:d}); writeAcct(a, {}, {action:'Import files downloaded'}); return; } catch (e) { /* fall through */ } }
+  showDlg(`<h2>Import files</h2><p class="small mute">Downloads are not available here. Copy each file into a .csv.</p>${fs.map(([n, d], j) => `<p><strong>${esc(n)}</strong> <button type="button" data-copy="${esc(d)}">Copy</button></p>`).join('')}<div class="actions"><div></div><div><button type="button" data-close>Close</button></div></div>`);
+}
+
+/* ---------- routing & render ---------- */
+function render() {
+  const h = location.hash.slice(1);
+  const app = $('#app');
+  if (!ready) { app.innerHTML = '<p class="mute">Loading…</p>'; return; }
+  if (h.startsWith('portal-')) {
+    $('#nav').hidden = true;
+    if (!acct) { app.innerHTML = db ? '<p class="mute">Loading your onboarding…</p>' : '<div class="card"><h1>Sign in to continue</h1><p>Open your invite link while signed in to load your onboarding form.</p></div>'; return; }
+    if (acct.missing) { app.innerHTML = '<div class="card"><h1>Invite not found</h1><p>This link may be mistyped or expired. Contact your Fleetspan representative for a new link.</p></div>'; return; }
+    app.innerHTML = portalHtml(); return;
+  }
+  $('#nav').hidden = false;
+  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + (h || 'dashboard') ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (!db) { app.innerHTML = '<div class="card"><h1>Not connected</h1><p>The shared data store is not available in this view. Open this page from claude.ai while signed in.</p></div>'; return; }
+  app.innerHTML = h === 'review' ? reviewQueueHtml() : dashHtml();
+}
+function openPortal(id) {
+  if (unsubDoc) unsubDoc(); acct = null; step = 0; errs = {};
+  if (!db) return render();
+  let first = true;
+  const timer = setTimeout(() => { if (!acct) { $('#app').innerHTML = '<div class="card"><h1>Still loading</h1><p>We cannot reach your form yet. Check your connection; it will load when it can.</p></div>'; } }, 10000);
+  unsubDoc = db.doc('accounts/' + id).onSnapshot(snap => {
+    if (snap.metadata.fromCache && !snap.exists) return;
+    clearTimeout(timer);
+    if (!snap.exists) { acct = {missing:true}; return render(); }
+    const d = snap.data();
+    if (first) {
+      first = false;
+      acct = JSON.parse(JSON.stringify(d)); acct.id = id;
+      acct.data = acct.data || {}; acct.data.contacts = acct.data.contacts && acct.data.contacts.length ? acct.data.contacts : [{roles:{}}];
+      step = acct.status === 'Returned to customer' ? STEPS.length - 1 : Math.min(acct.step || 0, STEPS.length - 1);
+      acct._editing = acct.status === 'Returned to customer';
+      if (!acct.firstOpenedAt) { const t = now(); acct.firstOpenedAt = t; const upd = {firstOpenedAt:t, log:[...(acct.log||[]), {at:t, by:'customer', action:'Customer opened the form'}]}; acct.log = upd.log; if (acct.status === 'Invited') { upd.status = acct.status = 'In progress'; } saveQ = saveQ.then(() => db.doc('accounts/' + id).update(upd)).catch(() => {}); }
+      render();
+    } else if (acct && !acct.missing) {
+      const was = acct.status; acct.status = d.status; acct.returns = d.returns; acct.signoffs = d.signoffs;
+      if (d.status === 'Returned to customer' && was !== d.status) { acct._editing = true; render(); } else if (was !== d.status && !acct._editing) render();
+    }
+  }, () => { clearTimeout(timer); $('#app').innerHTML = '<div class="card"><h1>Unavailable</h1><p>Your form cannot be loaded right now.</p></div>'; });
+}
+let unsubAll = null; const adminTimers = {};
+function startAdmin() {
+  if (unsubAll || !db) return;
+  const timer = setTimeout(() => { if (!accounts.length) { const n = document.createElement('p'); n.className = 'banner warn'; n.textContent = 'Data is taking a while to load. It will appear when the connection answers.'; $('#app').prepend(n); } }, 10000);
+  unsubAll = db.collection('accounts').onSnapshot(q => { clearTimeout(timer); accounts = q.docs.map(x => ({id:x.id, ...JSON.parse(JSON.stringify(x.data()))})); if (!['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName)) render(); }, () => clearTimeout(timer));
+  db.doc('settings/targets').onSnapshot(s => { if (s.exists) { targets = {...targets, ...s.data()}; render(); } }, () => {});
+}
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('portal-')) { const id = h.slice(7); if (!acct || acct.id !== id) openPortal(id); else render(); }
+  else { startAdmin(); render(); }
+}
+
+document.addEventListener('click', e => { if (e.target.closest('#dlg')) return; location.hash.startsWith('#portal-') ? onPortalClick(e) : adminClick(e); lastAct = now(); });
+document.addEventListener('input', e => {
+  lastAct = now(); const t = e.target;
+  if (t.closest('#dlg')) return;
+  if (t.id === 'ccomment' && acct) { acct._c = acct._c || {}; acct._c.comment = t.value; return; }
+  if (location.hash.startsWith('#portal-')) { if (t.dataset.k && t.type !== 'radio' && t.type !== 'checkbox' && t.type !== 'file') setVal(t); }
+  else if (t.dataset.k && (t.dataset.p === 's_' || t.dataset.p === 'f_') && t.type !== 'radio') onAdminInput(t);
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (t.closest('#dlg')) return;
+  if (t.id === 'showSample') { showSample = t.checked; return render(); }
+  if (t.id === 'attest') { acct._attest = t.checked; return; }
+  if (t.name === 'ctime' && acct) { acct._c = acct._c || {}; acct._c.time = t.value; return; }
+  if (location.hash.startsWith('#portal-')) { if (t.dataset.k && (t.type === 'radio' || t.type === 'checkbox' || t.type === 'file' || t.tagName === 'SELECT')) { setVal(t); rerender(); } }
+  else if (t.dataset.k && (t.dataset.p === 's_' || t.dataset.p === 'f_')) onAdminInput(t);
+});
+setInterval(() => { if (acct && !acct.missing && location.hash.startsWith('#portal-') && document.visibilityState === 'visible' && now() - lastAct < 120000 && !acct.firstSubmittedAt) acct.activeSec = (acct.activeSec || 0) + 15; }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && acct && !acct.missing && location.hash.startsWith('#portal-')) save(); });
+window.addEventListener('hashchange', route);
+
+route();
+(async () => {
+  if (DEMO) {
+    db = demoDb(); me = 'demo-director'; canEdit = true; names['demo-director'] = 'Demo Director';
+    user = {profiles: async ids => Object.fromEntries(ids.map(i => [i, {name: i === 'demo-director' ? 'Demo Director' : ''}]))};
+    dl = {save: async ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'text/csv'})); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }};
+    const b = document.createElement('div'); b.className = 'demobar'; b.innerHTML = 'Demo for sign-off · sample data only · saves in this browser <button type="button" class="link" id="resetDemo">Reset demo data</button>'; document.body.insertBefore(b, $('#app'));
+    $('#resetDemo').addEventListener('click', () => { try { localStorage.removeItem(DKEY); } catch (e) {} location.hash = 'dashboard'; location.reload(); });
+  } else { try { db = await claude.use('db'); user = await claude.use('user'); dl = await claude.use('downloads'); } catch (e) {} }
+  if (user && !DEMO) { try { me = await user.id(); canEdit = !!(await user.canEdit()); } catch (e) {} }
+  ready = true;
+  if (!location.hash) location.hash = 'dashboard'; else route();
+})();
+}
+</script>
+</body>
+</html>
