@@ -521,6 +521,7 @@ const NAV = [
   {id:'team', label:'Team progress', who:['Admin','Manager']},
   {id:'enroll', label:'Enroll', who:['Admin','Manager']},
   {id:'reminders', label:'Reminders', who:['Admin','Manager']},
+  {id:'onboarding', label:'Customer onboarding', who:['Admin','Manager'], group:'Customers'},
   {id:'modules', label:'Modules', who:['Admin'], group:'Admin'},
   {id:'roster', label:'Roster', who:['Admin']},
   {id:'audit', label:'Audit log', who:['Admin']}
@@ -547,7 +548,7 @@ function queueItems(){
 function renderNav(){
   const sc = scope();
   const attention = DB.enr.filter(e => sc.includes(e.emp) && e.emp !== S.viewer && ['overdue','needsIP','final'].includes(status(e))).length;
-  const counts = { queue: queueItems().length, team: attention, mytraining: DB.enr.filter(e => e.emp === S.viewer && !e.done && !lockedFor(e)).length };
+  const counts = { onboarding: obAccts().filter(a => a.status !== 'Handed to Ops').length, queue: queueItems().length, team: attention, mytraining: DB.enr.filter(e => e.emp === S.viewer && !e.done && !lockedFor(e)).length };
   const cur = PARENT[S.view] || S.view;
   let html = '';
   NAV.filter(n => n.who.includes(lvl())).forEach(n => {
@@ -953,7 +954,57 @@ function vAudit(){
   </tbody></table></div>`;
 }
 
-const VIEWS = {mytraining:vMyTraining, player:vPlayer, queue:vQueue, dashboard:vDashboard, team:vTeam, detail:vDetail, enroll:vEnroll, reminders:vReminders, modules:vModules, roster:vRoster, audit:vAudit};
+/* ---------- customer onboarding (reads the onboarding page's saved data) ---------- */
+const OB_KEY = 'fleetspan-onboarding-demo-v1';
+function obAccts(){
+  let st = null; try { st = JSON.parse(localStorage.getItem(OB_KEY)); } catch (e) {}
+  if (!st) { obLoad(); return []; }
+  return Object.keys(st).filter(k => /^accounts\/[^/]+$/.test(k)).map(k => ({id:k.split('/')[1], ...st[k]}));
+}
+function obTargets(){ let t = {}; try { t = (JSON.parse(localStorage.getItem(OB_KEY)) || {})['settings/targets'] || {}; } catch (e) {} return {sales:24, finance:24, entry:24, ...t}; }
+function obLoad(){
+  if (S.obLoading) return; S.obLoading = true;
+  const f = document.createElement('iframe'); f.hidden = true; f.src = 'onboarding.html';
+  f.onload = () => setTimeout(() => { f.remove(); S.obLoading = false; render(); }, 400);
+  document.body.appendChild(f);
+}
+function obWaiting(a){
+  const s = a.signoffs || {}, t = obTargets(), at = x => (x && x.at) || a.submittedAt;
+  if (a.status === 'Submitted') return {team:'Sales', since:a.submittedAt, target:t.sales};
+  if (a.status === 'Sales signed off') return {team:'Finance', since:at(s.sales), target:t.finance};
+  if (a.status === 'Finance signed off') return {team:'Fullbay entry', since:at(s.finance), target:t.entry};
+  if (a.status === 'Entered in Fullbay') return {team:'Hand off to Ops', since:at(s.entered), target:t.entry};
+  if (a.status === 'Returned to customer') { const r = (a.returns || []).slice(-1)[0]; return {team:'Customer (returned)', since:r ? r.at : a.submittedAt}; }
+  if (a.status === 'Invited' || a.status === 'In progress') return {team:'Customer', since:a.invitedAt};
+  return null;
+}
+function obAge(ms){ if (!ms || ms < 0) return '—'; const h = ms / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min' : h < 24 ? h.toFixed(1) + ' h' : (h / 24).toFixed(1) + ' days'; }
+function obDate(t){ return t ? new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', year:'numeric'}).format(new Date(t)) : '—'; }
+function vOnboarding(){
+  const all = obAccts(), now = Date.now();
+  if (!all.length) return `<div class="head"><div><h1>Customer onboarding</h1><p>Loading customer onboarding…</p></div></div>`;
+  const open = all.filter(a => a.status !== 'Handed to Ops').map(a => ({a, w:obWaiting(a)}));
+  const late = x => x.w && x.w.target && (now - x.w.since) / 36e5 > x.w.target;
+  const withCust = open.filter(x => ['Invited','In progress','Returned to customer'].includes(x.a.status));
+  const inReview = open.filter(x => !withCust.includes(x));
+  const lateN = open.filter(late).length;
+  const kpi = (v, l, sub, cls) => `<div class="kpi ${cls || ''}"><span class="v mono ${cls ? '' : 'plain'}">${v}</span><span class="l">${l}</span><span class="s">${sub}</span></div>`;
+  const row = x => `<tr><td><strong>${esc(x.a.company)}</strong></td><td><span class="tag">${esc(x.a.status)}</span></td><td ${late(x) ? 'style="color:var(--bad);font-weight:700"' : ''}>${x.w ? esc(x.w.team) + ' · ' + obAge(now - x.w.since) + (late(x) ? ' · past target' : '') : '—'}</td><td class="mono">${obDate(x.a.invitedAt)}</td><td>${esc((x.a.invite || {}).name || '')}</td></tr>`;
+  const table = (list, empty) => list.length ? `<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Status</th><th>Waiting on</th><th>Invited</th><th>Customer contact</th></tr></thead><tbody>${list.sort((p, q) => (late(q) - late(p)) || ((p.w || {}).since || 0) - ((q.w || {}).since || 0)).map(row).join('')}</tbody></table></div>` : `<div class="empty">${empty}</div>`;
+  return `<div class="head"><div><h1>Customer onboarding</h1><p>New customers who haven't been handed to Ops yet. Oldest and past-target first.</p></div><a class="btn primary" href="onboarding.html#dashboard" target="_blank" rel="noopener">Open onboarding portal</a></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0">
+    ${kpi(open.length, 'Pending customers', 'Not handed to Ops yet')}
+    ${kpi(inReview.length, 'In review', 'With Sales, Finance or Fullbay entry')}
+    ${kpi(withCust.length, 'With customer', 'Invited, filling out, or returned')}
+    ${kpi(lateN, 'Past target', 'Waiting longer than the team target', lateN ? 'alert' : '')}
+  </div>
+  <h2 style="margin:22px 0 10px">In review</h2>${table(inReview, 'Nothing waiting on our team.')}
+  <h2 style="margin:22px 0 10px">Waiting on the customer</h2>${table(withCust, 'No customers are filling out forms right now.')}
+  <p class="small muted" style="margin-top:14px">${all.length - open.length} customer${all.length - open.length === 1 ? '' : 's'} already handed to Ops. Demo data comes from the onboarding portal in this browser.</p>`;
+}
+window.addEventListener('storage', e => { if (e.key === OB_KEY) render(); });
+
+const VIEWS = {mytraining:vMyTraining, player:vPlayer, queue:vQueue, dashboard:vDashboard, team:vTeam, detail:vDetail, enroll:vEnroll, reminders:vReminders, modules:vModules, roster:vRoster, audit:vAudit, onboarding:vOnboarding};
 
 function render(){
   if (!allowed(S.view)) { S.view = homeFor(); }
