@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Fleetspan University</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: FleetSpan brand — black top strip, white brand bar, white side nav with yellow active rule, full-width working area.
+   Single committed light theme mirroring fleetspan.com: black, white, FleetSpan yellow; green/red only for pass/overdue. */
+:root{
+  --black:#000000; --ink:#141414; --yellow:#FFC112; --yellow-deep:#E0A800; --white:#FFFFFF;
+  --g50:#F5F5F3; --g100:#ECECE9; --g200:#DCDCD7; --g300:#CFCFCA; --g500:#8A8A85; --g600:#5F5F5A;
+  --good:#1F7A45; --good-soft:#E3F2E8; --bad:#C2321F; --bad-soft:#FBE6E2; --warn-soft:#FFF6DC;
+  --f:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{background:var(--g50);color:var(--ink)}
+body{font-family:var(--f);font-size:14.5px;line-height:1.55;font-weight:500}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:var(--f);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:30px} h2{font-size:18px} h3{font-size:15px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--g600)}
+.small{font-size:13px}
+.eyebrow,.caps{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g600);font-weight:700}
+
+/* top strip + brand bar */
+.strip{background:var(--black);color:var(--white);padding-block:9px;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.strip b{color:var(--yellow);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.strip span{color:#D6D6D1}
+.top{background:var(--white);border-bottom:1px solid var(--g100);padding-block:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:30px;width:auto;display:block}
+.brand .uni{border-left:2px solid var(--black);padding-left:14px;font-weight:800;letter-spacing:.22em;font-size:13px}
+.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.switch label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--g600)}
+select,input[type=text],input[type=date],input[type=number],textarea{background:var(--white);border:2px solid var(--black);border-radius:0;padding:8px 10px;min-width:0;max-width:100%}
+textarea{width:100%;resize:vertical}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select:disabled,input:disabled{border-color:var(--g300);color:var(--g600)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 110px)}
+nav.side{border-right:1px solid var(--g100);background:var(--white);padding:18px 0;display:flex;flex-direction:column;gap:2px}
+.navbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;padding:10px 16px 10px 14px;cursor:pointer;color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.navbtn:hover{background:var(--g50)}
+.navbtn[aria-current="page"]{border-left-color:var(--yellow);background:var(--g50)}
+.count{font-size:11.5px;background:var(--bad);color:#fff;padding:0 7px;line-height:20px;letter-spacing:0;min-width:20px;text-align:center}
+.navgroup{margin:16px 18px 4px;color:var(--g500)!important}
+main{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.wrap{max-width:1600px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.head p{color:var(--g600);margin-top:6px}
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  nav.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g100);padding:6px 8px;gap:2px}
+  .navbtn{width:auto;white-space:nowrap;border-left:0;border-bottom:4px solid transparent;padding:10px 12px}
+  .navbtn[aria-current="page"]{border-bottom-color:var(--yellow)}
+  .navgroup{display:none}
+}
+
+/* module hero */
+.hero{background:linear-gradient(90deg,#000 0%,#0b0b0b 60%,#1d1d1c 100%);color:var(--white);padding:28px 28px 30px;display:flex;flex-direction:column;gap:14px}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--white)}
+.hero .eyebrow .y{color:var(--yellow)}
+.vidpanel .vid{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 96px);margin-inline:auto;background:#000;border:0;object-fit:contain}
+.vidpanel .vidrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid:fullscreen{max-height:none;width:100%;height:100%}
+@media (max-width:700px){.panel.vidpanel{padding:12px 0 14px;border-inline:0}.vidpanel .vidrow{padding-inline:12px}}
+.dashes{display:inline-flex;gap:8px}
+.dashes i{display:block;width:26px;height:4px;background:var(--yellow)}
+.herorow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(26px,4vw,44px);max-width:22ch}
+.hero .lead{color:#E6E6E3;max-width:70ch;font-size:15px}
+.hero .lead b{color:var(--yellow)}
+
+/* panels, tables */
+.panel{background:var(--white);border:1px solid var(--g100);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--g100);background:var(--white)}
+.panel .tablewrap{border:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--g100);vertical-align:middle}
+th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--g600);font-weight:700;background:var(--white);white-space:nowrap;border-bottom:2px solid var(--black)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--warn-soft)}
+
+/* status badges */
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:2px solid transparent;line-height:1.3}
+.pill::before{content:"";width:7px;height:7px;background:currentColor;flex:none}
+.s-notstarted{background:var(--g100);color:var(--g600)}
+.s-progress{background:var(--white);color:var(--ink);border-color:var(--ink)}
+.s-awaiting{background:var(--black);color:var(--white)}
+.s-awaiting::before{background:var(--yellow)}
+.s-needsIP{background:var(--yellow);color:var(--black)}
+.s-overdue{background:var(--bad);color:var(--white)}
+.s-completed{background:var(--good);color:var(--white)}
+.s-late{background:var(--white);color:var(--good);border-color:var(--good)}
+.s-final{background:var(--black);color:var(--yellow);border:2px dashed var(--yellow)}
+.s-locked{background:var(--g100);color:var(--g500);border-color:var(--g300);border-style:dashed}
+.s-contact{background:var(--white);color:var(--ink);border-color:var(--g300)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;background:var(--g100);color:var(--g600)}
+.tag.internal{background:var(--black);color:var(--yellow)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-radius:0}
+.btn:hover{background:var(--g50)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.btn.primary:hover{background:var(--yellow-deep);border-color:var(--yellow-deep)}
+.btn.good{background:var(--black);border-color:var(--black);color:var(--white)}
+.btn.good:hover{background:#2a2a28}
+.btn.ghost{background:none;border-color:transparent;padding-inline:0;color:var(--ink)}
+.btn.ghost:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;background:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#34353A;color:var(--white);padding:16px 18px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kpi .v{font-size:36px;font-weight:800;line-height:1;color:var(--yellow)}
+.kpi .v.plain{color:var(--white)}
+.kpi .l{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.kpi .s{font-size:12.5px;color:#D2D2CE}
+.kpi.alert{background:#B4513F}
+.kpi.alert .v{color:var(--white)}
+.kpi.alert .s{color:#FCEAE6}
+.kpi .bar{height:5px;background:#55565B;margin-top:8px}
+.kpi .bar i{display:block;height:100%;background:var(--yellow)}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.g2b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1000px){.g2,.g2b{grid-template-columns:1fr}}
+
+/* results by module */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.mrow{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr) 96px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--g100);cursor:default}
+.mrow:last-child{border-bottom:0}
+.mname{display:flex;flex-direction:column;min-width:0}
+.mname b{font-weight:700}
+.mname span{font-size:12px;color:var(--g600)}
+.mbar{display:flex;gap:2px;height:18px}
+.mbar i{display:block;height:100%}
+.mval{text-align:right;font-size:13px;font-weight:700}
+@media (max-width:600px){.mrow{grid-template-columns:1fr;gap:6px}.mval{text-align:left}}
+.loc{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--g100)}
+.loc:last-of-type{border-bottom:0}
+.lt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.lt span{font-weight:800;font-size:22px}
+.lbar{height:10px;background:var(--g100)}
+.lbar i{display:block;height:100%;background:var(--yellow)}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--g100);cursor:pointer}
+ul.list li:hover{background:var(--warn-soft)}
+ul.list li:last-child{border-bottom:0}
+ul.list li > div{display:flex;flex-direction:column;min-width:0}
+ul.list li > div span{font-size:13px;color:var(--g600)}
+ul.list .rt{align-items:flex-end;text-align:right;flex:none}
+ul.list .score{font-weight:800;font-size:18px;color:var(--good)!important}
+ul.list .score.low{color:var(--bad)!important}
+ul.list.due li{justify-content:flex-start}
+ul.list.due li > div{flex:1}
+.dd{font-weight:800;width:56px;flex:none;font-size:14px}
+
+/* my training cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--white);border:1px solid var(--g100);border-top:4px solid var(--black);padding:16px;display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;width:100%;border-radius:0}
+.card:hover{border-top-color:var(--yellow)}
+.card h3{font-size:16px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:none;border:0;padding:6px;cursor:pointer;font-size:12.5px;color:var(--g600);font-weight:600}
+.bdg svg{width:136px;max-width:100%;height:auto;display:block}
+.bdg:hover svg{transform:translateY(-2px)}
+.bdg .got{color:var(--good);font-weight:700}
+.bdg.big{cursor:default;padding:0}
+.bdg.big svg{width:150px}
+.lvl{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--g100)}
+.ach{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.ach svg{width:220px;max-width:100%;height:auto;flex:none}
+.achtext{display:flex;flex-direction:column;gap:8px;flex:1 1 280px;min-width:0}
+.achtext h2{font-size:28px}
+details summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+details[open] summary{margin-bottom:12px}
+.earned{flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px;border-left:6px solid var(--good)}
+.earnedtext{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 260px}
+@media (prefers-reduced-motion:no-preference){.bdg svg{transition:transform .15s}}
+
+/* player */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--g100)}
+.steps li:last-child{border-bottom:0}
+.steps input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--black);background:var(--white);display:grid;place-content:center;flex:none;cursor:pointer}
+.steps input:checked{background:var(--yellow)}
+.steps input:checked::before{content:"";width:10px;height:6px;border-left:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.steps input:disabled{cursor:default}
+.steps .n{font-weight:800;width:18px;flex:none;margin-top:1px}
+.steps .done span.t{color:var(--g600)}
+ul.guide{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.q{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--g100)}
+.q:first-child{border-top:0}
+.q select{width:100%;max-width:600px;padding:10px 34px 10px 12px}
+.ql{display:block}
+.sobox{border:2px solid var(--black);padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--white)}
+.redtxt{color:var(--bad);font-weight:800}
+.entrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:8px 0;border-top:1px solid var(--g200,#e5e5e2)}
+.entrow:first-of-type{border-top:0}
+.soin select{width:100%;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.sobox .sohead{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.sogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.devpick{display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid var(--black);background:var(--white)}
+.devpick .btn{padding:8px 12px;font-size:11px}
+.review{border:2px solid var(--black);background:var(--white);padding:14px;display:flex;flex-direction:column;gap:10px}
+.rv{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--g100);font-size:14px}
+.rvx{color:var(--bad);font-weight:700}
+.rvok{color:var(--good);font-weight:700}
+.soin{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g600)}
+.soin input{width:100%;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.callout{padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14px;border-left:6px solid;background:var(--white)}
+.callout > b{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.callout.info{border-color:var(--black);background:var(--g50)}
+.callout.good{border-color:var(--good);background:var(--good-soft)}
+.callout.warn{border-color:var(--yellow);background:var(--warn-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout.internal{border-color:var(--yellow);background:var(--black);color:var(--white)}
+.callout.internal > b{color:var(--yellow)}
+.locked{opacity:.5}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px 20px}
+.facts div span{display:block}
+.facts .k{font-size:11.5px;color:var(--g600);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.flash{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--black);color:var(--white);border-left:6px solid var(--yellow);padding:12px 18px;font-weight:700;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}
+.cell{background:none;border:0;padding:0;cursor:pointer}
+.empty{color:var(--g600);padding:18px;text-align:center;border:2px dashed var(--g300);background:var(--white)}
+.fieldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.checklist label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--g200);cursor:pointer;background:var(--white)}
+.checklist input{accent-color:#000}
+.checklist label.off{opacity:.5;cursor:not-allowed}
+.email{border:1px solid var(--g100);background:var(--white)}
+.email .eh{background:var(--black);color:var(--yellow);padding:12px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.email .eh span{color:var(--white)}
+.email .eb{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.btn,.card,.navbtn{transition:background .15s,border-color .15s}}
+</style>
+
+
+</head>
+<body>
+<div class="strip"><b>Fleetspan University</b><span>Demo with sample people and data. In the real app, each person's Microsoft login decides what they see. The "Viewing as" switcher exists only in this demo.</span></div>
+<header class="top">
+  <div class="brand"><img src="data:image/png;base64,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" alt="FleetSpan"><span class="uni">UNIVERSITY</span></div>
+  <div class="switch">
+    <label for="viewer">Viewing as</label>
+    <select id="viewer"></select>
+    <button class="btn" data-act="reset" type="button">Reset demo</button>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" id="nav" aria-label="Main"></nav>
+  <main id="main"></main>
+</div>
+<div class="flash" id="flash" hidden></div>
+
+<script>window.FSU_MODULES = [];</script>
+<script src="modules/all-employees.js"></script>
+<script src="modules/tech.js"></script>
+<script src="modules/service-advisor.js"></script>
+<script src="modules/parts.js"></script>
+<script src="modules/service-manager.js"></script>
+<script>
+const TODAY = '2026-10-15';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = d => d ? MONTHS[+d.slice(5,7)-1] + ' ' + (+d.slice(8,10)) : '—';
+const addDays = (iso,n) => { const d = new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a,b) => b ? Math.round(a/b*100) : null;
+const rich = s => esc(s).replace(/!!(.+?)!!/g, '<b class="redtxt">$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+const SEED = {
+  people: [
+    {id:'dana', name:'Dana Ruiz', role:'Operations Director', access:'Admin', loc:'Main shop', mgr:null, active:true},
+    {id:'marcus', name:'Marcus Hale', role:'Service Manager', access:'Manager', loc:'Main shop', mgr:'dana', active:true},
+    {id:'priya', name:'Priya Shah', role:'Service Manager', access:'Manager', loc:'North yard', mgr:'dana', active:true},
+    {id:'gus', name:'Gus Pruitt', role:'Tech', access:'Reviewer', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'luis', name:'Luis Ortega', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'jake', name:'Jake Turner', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'riley', name:'Riley Brooks', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'andre', name:'Andre Wells', role:'Tech', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'kelly', name:'Kelly Moss', role:'Service Advisor', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'ray', name:'Ray Collins', role:'Parts', access:'Employee', loc:'Main shop', mgr:'marcus', active:true},
+    {id:'sam', name:'Sam Becker', role:'Tech', access:'Employee', loc:'North yard', mgr:'priya', active:true},
+    {id:'tony', name:'Tony Nguyen', role:'Tech', access:'Employee', loc:'North yard', mgr:'priya', active:true},
+    {id:'eli', name:'Eli Foster', role:'Tech', access:'Employee', loc:'North yard', mgr:'priya', active:true},
+    {id:'ben', name:'Ben Ortiz', role:'Service Advisor', access:'Employee', loc:'North yard', mgr:'priya', active:true}
+  ],
+  modules: window.FSU_MODULES,
+  enr: [
+    {id:'er1', emp:'riley', mod:'all2', assigned:'2026-12-03', due:'2026-12-04', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er2', emp:'riley', mod:'all1', assigned:'2026-12-03', due:'2026-12-11', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er3', emp:'riley', mod:'all3', assigned:'2026-12-03', due:'2026-12-12', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er4', emp:'riley', mod:'all7', assigned:'2026-12-03', due:'2026-12-13', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er5', emp:'riley', mod:'all5', assigned:'2026-12-03', due:'2026-12-14', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er6', emp:'riley', mod:'all6', assigned:'2026-12-03', due:'2026-12-15', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er7', emp:'riley', mod:'all4', assigned:'2026-12-03', due:'2026-12-16', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er8', emp:'riley', mod:'t1', assigned:'2026-12-03', due:'2026-12-23', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er9', emp:'riley', mod:'t3', assigned:'2026-12-03', due:'2027-01-06', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er10', emp:'riley', mod:'t4', assigned:'2026-12-03', due:'2027-01-20', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er11', emp:'riley', mod:'t2', assigned:'2026-12-03', due:'2027-02-03', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er12', emp:'riley', mod:'t5', assigned:'2026-12-03', due:'2027-02-17', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'er13', emp:'riley', mod:'t6', assigned:'2026-12-03', due:'2027-03-03', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e29', emp:'luis', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-03'}], ip:0, smSign:0, handsOn:true, done:'2026-09-03'},
+    {id:'e30', emp:'jake', mod:'all1', device:'android', assigned:'2026-09-01', due:'2026-09-08', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], attempts:[{phase:0,score:100,date:'2026-09-04'}], ip:0, smSign:0, handsOn:true, done:'2026-09-04'},
+    {id:'esa2', emp:'kelly', mod:'all2', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa3', emp:'kelly', mod:'all3', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa4', emp:'kelly', mod:'all4', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa5', emp:'kelly', mod:'sa5', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa6', emp:'kelly', mod:'sa6', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa7', emp:'kelly', mod:'sa7', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa8', emp:'kelly', mod:'sa8', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa9', emp:'kelly', mod:'sa9', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa10', emp:'kelly', mod:'sa10', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa11', emp:'kelly', mod:'sa11', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa12', emp:'kelly', mod:'all5', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa13', emp:'kelly', mod:'sa13', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa14', emp:'kelly', mod:'sa14', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa15', emp:'kelly', mod:'sa15', assigned:'2026-10-19', due:'2026-11-02', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esa16', emp:'kelly', mod:'all6', assigned:'2026-10-19', due:'2026-10-26', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e31', emp:'kelly', mod:'all1', assigned:'2026-10-12', due:'2026-10-19', reviewer:'marcus', so:'', stepsDone:[0,1,2], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3c1', emp:'luis', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3c2', emp:'kelly', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3c3', emp:'ray', mod:'all7', assigned:'2026-10-20', due:'2026-10-27', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e19', emp:'luis', mod:'all2', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-09-12'}], ip:0, smSign:0, handsOn:true, done:'2026-09-12'},
+    {id:'e20', emp:'luis', mod:'all3', assigned:'2026-09-15', due:'2026-09-22', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5, 6, 7], attempts:[{phase:0,score:100,date:'2026-09-17'}], ip:0, smSign:0, handsOn:true, done:'2026-09-17'},
+    {id:'e2', emp:'luis', mod:'t1', assigned:'2026-09-22', due:'2026-09-29', reviewer:'gus', so:'48104', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-09-26'}], ip:0, smSign:0, handsOn:true, done:'2026-09-26'},
+    {id:'e1', emp:'luis', mod:'t2', assigned:'2026-09-29', due:'2026-10-13', reviewer:'gus', so:'48131, 48140, 48152, 48166, 48171', stepsDone:[0, 1, 2, 3, 4, 5, 6], attempts:[{phase:0,score:100,date:'2026-10-09'}], ip:0, smSign:0, handsOn:true, done:'2026-10-09'},
+    {id:'e17', emp:'luis', mod:'t3', assigned:'2026-10-01', due:'2026-10-15', reviewer:'gus', so:'48180, 48183, 48186, 48190, 48194, 48197, 48201, 48205, 48208, 48212', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:80,date:'2026-10-12'}], ip:0, smSign:0, handsOn:true, done:'2026-10-12'},
+    {id:'e21', emp:'luis', mod:'all5', assigned:'2026-10-06', due:'2026-10-14', reviewer:'gus', so:'48216, 48219, 48223', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-13'}], ip:0, smSign:0, handsOn:true, done:'2026-10-13'},
+    {id:'e22', emp:'luis', mod:'all4', assigned:'2026-10-07', due:'2026-10-14', reviewer:'gus', so:'48226', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:true, done:'2026-10-14'},
+    {id:'e23', emp:'luis', mod:'all6', assigned:'2026-10-08', due:'2026-10-15', reviewer:'gus', so:'', stepsDone:[0, 1, 2, 3, 4, 5], attempts:[{phase:0,score:100,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
+    {id:'e24', emp:'luis', mod:'t4', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48230, 48234, 48238, 48241, 48245', stepsDone:[0,1,2,3,4,5,6,7], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:true, done:'2026-10-14'},
+    {id:'e32', emp:'luis', mod:'t5', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48250, 48252, 48255, 48257, 48260, 48262, 48265, 48268, 48270, 48273', stepsDone:[0,1,2,3,4], attempts:[{phase:0,score:80,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
+    {id:'e33', emp:'luis', mod:'t6', assigned:'2026-10-09', due:'2026-10-15', reviewer:'gus', so:'48277', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-10-15'}], ip:0, smSign:0, handsOn:true, done:'2026-10-15'},
+    {id:'e25', emp:'jake', mod:'all2', assigned:'2026-09-08', due:'2026-09-15', reviewer:'gus', so:'', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-14'}], ip:0, smSign:0, handsOn:true, done:'2026-09-14'},
+    {id:'e26', emp:'jake', mod:'all3', assigned:'2026-10-06', due:'2026-10-20', reviewer:'gus', so:'', stepsDone:[0,1,2,3], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e27', emp:'jake', mod:'t3', assigned:'2026-10-15', due:'2026-10-29', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e28', emp:'jake', mod:'t4', assigned:'2026-10-15', due:'2026-10-29', reviewer:'gus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e3', so:'48213, 48227, 48240, 48251, 48266', emp:'jake', mod:'t2', assigned:'2026-10-01', due:'2026-10-18', reviewer:'gus', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:80,date:'2026-10-13'}], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e4', so:'48190, 48204, 48219, 48233, 48245', emp:'andre', mod:'t2', assigned:'2026-09-26', due:'2026-10-10', reviewer:'gus', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:60,date:'2026-10-08'},{phase:0,score:60,date:'2026-10-09'}], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e5', emp:'gus', mod:'t1', assigned:'2026-09-14', due:'2026-09-21', reviewer:'marcus', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-16'}], ip:0, smSign:0, handsOn:true, done:'2026-09-17'},
+    {id:'e18', emp:'gus', mod:'t2', assigned:'2026-09-21', due:'2026-10-05', reviewer:'marcus', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:100,date:'2026-09-30'}], ip:0, smSign:0, handsOn:true, done:'2026-10-01'},
+    {id:'epall1', emp:'ray', mod:'all1', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep2', emp:'ray', mod:'all2', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep3', emp:'ray', mod:'all3', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep4', emp:'ray', mod:'all4', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep5', emp:'ray', mod:'p5', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep6', emp:'ray', mod:'p6', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep7', emp:'ray', mod:'p7', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep8', emp:'ray', mod:'p8', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep9', emp:'ray', mod:'p9', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep10', emp:'ray', mod:'p10', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep11', emp:'ray', mod:'p11', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep12', emp:'ray', mod:'p12', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep13', emp:'ray', mod:'p13', assigned:'2026-10-21', due:'2026-11-04', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep14', emp:'ray', mod:'all5', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'ep15', emp:'ray', mod:'all6', assigned:'2026-10-21', due:'2026-10-28', reviewer:'marcus', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e8', so:'51022, 51040, 51057, 51063, 51079', emp:'sam', mod:'t2', assigned:'2026-09-28', due:'2026-10-12', reviewer:'priya', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:100,date:'2026-10-07'}], ip:0, smSign:0, handsOn:true, done:'2026-10-08'},
+    {id:'e9', emp:'tony', mod:'t2', assigned:'2026-09-29', due:'2026-10-13', reviewer:'priya', stepsDone:[0,1], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e10', so:'50877, 50902, 50914, 50931, 50948', emp:'eli', mod:'t2', assigned:'2026-09-01', due:'2026-09-15', reviewer:'priya', stepsDone:[0,1,2,3,4,5,6], attempts:[{phase:0,score:40,date:'2026-09-10'},{phase:0,score:60,date:'2026-09-11'},{phase:1,score:60,date:'2026-09-22'},{phase:2,score:60,date:'2026-10-06'}], ip:2, smSign:0, handsOn:false, done:null},
+    {id:'esmall1', emp:'marcus', mod:'all1', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm2', emp:'marcus', mod:'all2', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm3', emp:'marcus', mod:'all3', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm4', emp:'marcus', mod:'all4', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm5', emp:'marcus', mod:'sm5', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm6', emp:'marcus', mod:'sm6', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm7', emp:'marcus', mod:'sm7', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm8', emp:'marcus', mod:'sm8', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm9', emp:'marcus', mod:'sm9', assigned:'2026-10-22', due:'2026-11-21', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm10', emp:'marcus', mod:'sm10', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm11', emp:'marcus', mod:'sm11', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm12', emp:'marcus', mod:'sm12', assigned:'2026-10-22', due:'2026-11-21', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm13', emp:'marcus', mod:'sm13', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm14', emp:'marcus', mod:'sm14', assigned:'2026-10-22', due:'2026-11-05', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm15', emp:'marcus', mod:'all5', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'esm16', emp:'marcus', mod:'all6', assigned:'2026-10-22', due:'2026-10-29', reviewer:'dana', so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e13', so:'51108', emp:'sam', mod:'t1', assigned:'2026-10-10', due:'2026-10-17', reviewer:'priya', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-10-14'}], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e14', emp:'andre', mod:'t1', assigned:'2026-09-22', due:'2026-09-29', reviewer:'gus', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-29'}], ip:0, smSign:0, handsOn:true, done:'2026-09-29'},
+    {id:'e15', emp:'tony', mod:'t1', assigned:'2026-10-14', due:'2026-10-21', reviewer:'priya', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null},
+    {id:'e16', emp:'jake', mod:'t1', assigned:'2026-09-22', due:'2026-09-29', reviewer:'gus', stepsDone:[0,1,2,3,4,5], attempts:[{phase:0,score:100,date:'2026-09-28'}], ip:0, smSign:0, handsOn:true, done:'2026-09-28'}
+  ],
+  audit: [
+    {date:'2026-10-14', who:'Dana Ruiz', what:'Updated all six Tech modules to version 2 from the revised Technician step-by-step guide'},
+    {date:'2026-10-14', who:'System', what:'Overdue reminder sent to Tony Nguyen and Priya Shah: Diagnose button on the SO'},
+    {date:'2026-10-09', who:'System', what:'Andre Wells used both quiz attempts on Diagnose button on the SO (60%, 60%). Status set to Needs in-person training. Andre and Marcus Hale notified.'},
+    {date:'2026-10-06', who:'System', what:'Eli Foster failed the quiz after the second in-person training on Diagnose button on the SO (60%). Status set to Final attempt failed. Priya Shah and admins notified.', internal:true},
+    {date:'2026-10-02', who:'Dana Ruiz', what:'Changed access level for Gus Pruitt: Employee → Reviewer'},
+    {date:'2026-09-30', who:'Priya Shah', what:'Logged in-person training #2 for Eli Foster: Diagnose button on the SO'}
+  ]
+};
+
+let DB;
+const S = { viewer:'dana', view:'dashboard', enr:null, mod:null, quiz:null, ef:null, flashT:null };
+function seed(){ DB = JSON.parse(JSON.stringify(SEED)); S.ef = null; S.quiz = null; }
+seed();
+
+const P = id => DB.people.find(p => p.id === id);
+const M = id => DB.modules.find(m => m.id === id);
+const E = id => DB.enr.find(e => e.id === id);
+const me = () => P(S.viewer);
+const lvl = () => me().access;
+function teamOf(id){ const out = []; const walk = m => DB.people.filter(p => p.mgr === m).forEach(p => { out.push(p.id); walk(p.id); }); walk(id); return out; }
+function scope(){ const v = me(); if (v.access === 'Admin') return DB.people.map(p => p.id); if (v.access === 'Manager') return teamOf(v.id); return [v.id]; }
+function smOf(empId){ let p = P(empId); while (p && p.mgr){ const m = P(p.mgr); if (m.role === 'Service Manager') return m; p = m; } return null; }
+function log(what, internal){ DB.audit.unshift({date:TODAY, who:me().name, what, internal:!!internal}); }
+
+/* ---------- status rules ---------- */
+const phaseAtt = (e,ph) => e.attempts.filter(a => a.phase === ph);
+const appSteps = e => { const m = M(e.mod), st = m.items.filter(i => i.type === 'step').map((s, i) => ({s, i})); if (!m.devices) return st; return st.filter(x => !x.s.device || x.s.device === e.device); };
+const stepsTotal = e => appSteps(e).length;
+const stepsDoneN = e => appSteps(e).filter(x => e.stepsDone.includes(x.i)).length;
+const stepsComplete = e => (!M(e.mod).devices || !!e.device) && stepsDoneN(e) >= stepsTotal(e);
+const soList = e => (e.so || '').split(',').map(x => x.trim()).filter(Boolean);
+const ENT = e => M(e.mod).entry;
+const entVals = e => e.entry || [];
+const entFilled = e => { const en = ENT(e); return en ? Array.from({length: en.rows}, (_, r) => en.fields.every((f, c) => String((entVals(e)[r] || [])[c] || '').trim())).filter(Boolean).length : 0; };
+const soNeed = e => ENT(e) ? 0 : (M(e.mod).soCount ?? 1);
+const soReady = e => ENT(e) ? entFilled(e) >= ENT(e).rows : soList(e).length >= soNeed(e);
+const recLabel = e => ENT(e) ? ENT(e).title : 'SO number' + ((e.so || '').includes(',') ? 's' : '');
+const hasSignoff = e => M(e.mod).items.some(i => i.type === 'signoff');
+const quizPassed = e => phaseAtt(e, e.ip).some(a => a.score >= 80);
+const signoffOk = e => e.ip === 0 ? (e.handsOn || !hasSignoff(e)) : e.smSign >= e.ip;
+const bestScore = e => e.attempts.length ? Math.max(...e.attempts.map(a => a.score)) : null;
+function status(e){
+  if (e.done) return e.done <= e.due ? 'completed' : 'late';
+  const cur = phaseAtt(e, e.ip), limit = e.ip === 0 ? 2 : 1;
+  if (e.ip === 2 && cur.length && !quizPassed(e)) return 'final';
+  if (cur.length >= limit && !quizPassed(e)) return 'needsIP';
+  if (e.due < TODAY) return 'overdue';
+  if (quizPassed(e)) return 'awaiting';
+  if (e.stepsDone.length || e.attempts.length || e.ip) return 'progress';
+  return 'notstarted';
+}
+const canSeeFinal = e => lvl() === 'Admin' || (smOf(e.emp) && smOf(e.emp).id === S.viewer);
+function shown(e){ if (lockedFor(e)) return 'locked'; const s = status(e); return (s === 'final' && !canSeeFinal(e)) ? 'contact' : s; }
+const LABEL = {locked:'Locked', notstarted:'Not started', progress:'In progress', awaiting:'Awaiting sign-off', needsIP:'Needs in-person training', overdue:'Overdue', completed:'Completed', late:'Completed late', final:'Final attempt failed', contact:'See your Service Manager'};
+const RANK = {locked:5.5, final:0, needsIP:1, overdue:2, awaiting:3, progress:4, notstarted:5, contact:6, late:7, completed:8};
+const pill = s => `<span class="pill s-${s}">${LABEL[s]}</span>`;
+function maybeComplete(e){ if (!e.done && stepsComplete(e) && quizPassed(e) && signoffOk(e)) { e.done = TODAY; return true; } return false; }
+function quizFields(qs, key, disabled){
+  return qs.map((q,qi) => `<div class="q"><label class="ql" for="q${key}_${qi}"><b>${qi + 1}. ${esc(q.q)}</b></label><select id="q${key}_${qi}" name="q${qi}" ${disabled ? 'disabled' : ''}><option value="">Choose an answer</option>${q.options.map((o,oi) => `<option value="${oi}">${esc(o)}</option>`).join('')}</select></div>`).join('');
+}
+function wrapWords(t, n){ const lines = ['']; t.split(' ').forEach(w => { const cur = lines[lines.length - 1]; if (cur && (cur + ' ' + w).length > n) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim(); }); return lines.slice(0, 2); }
+function badgeSvg(e, earned){
+  const m = M(e.mod), id = 'arc-' + e.id, lines = wrapWords(m.title.toUpperCase(), 17);
+  const ring = earned ? '#FFC112' : '#B5B5B0', bg = earned ? '#000' : '#ECECE9', ink = earned ? '#fff' : '#6E6E69', sub = earned ? '#C9C9C4' : '#8A8A85';
+  const who = m.allEmployees ? 'All employees' : m.roles[0], line2 = who;
+  return `<svg viewBox="0 0 220 220" role="img" aria-label="${earned ? 'Certified' : 'Not earned yet'}: ${esc(m.title)}">
+    <circle cx="110" cy="110" r="104" fill="${bg}"/><circle cx="110" cy="110" r="96" fill="none" stroke="${ring}" stroke-width="6"/>
+    <circle cx="110" cy="110" r="79" fill="none" stroke="${ring}" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <defs><path id="${id}" d="M 28 110 A 82 82 0 0 1 192 110"/></defs>
+    <text fill="${ring}" font-family="Montserrat,Arial" font-weight="700" font-size="11" letter-spacing="2.2"><textPath href="#${id}" startOffset="50%" text-anchor="middle">FLEETSPAN UNIVERSITY</textPath></text>
+    <rect x="74" y="76" width="16" height="4" fill="${ring}"/><rect x="94" y="76" width="16" height="4" fill="${ring}"/><rect x="114" y="76" width="16" height="4" fill="${ring}"/><rect x="134" y="76" width="12" height="4" fill="${ring}"/>
+    <text x="110" y="110" text-anchor="middle" fill="${ink}" font-family="Montserrat,Arial" font-weight="800" font-size="${earned ? 22 : 17}" letter-spacing="1">${earned ? 'CERTIFIED' : 'IN TRAINING'}</text>
+    <text x="110" y="131" text-anchor="middle" fill="${ink}" font-family="Montserrat,Arial" font-weight="700" font-size="10" letter-spacing="1.4">${esc(line2.toUpperCase())}</text>
+    ${lines.map((l, i) => `<text x="110" y="${149 + i * 13}" text-anchor="middle" fill="${sub}" font-family="Montserrat,Arial" font-weight="600" font-size="9.5" letter-spacing=".6">${esc(l)}</text>`).join('')}
+  </svg>`;
+}
+const roleLabel = m => m.allEmployees ? 'All employees' : m.roles.join(', ');
+const vids = m => !m.video ? [] : (Array.isArray(m.video) ? m.video : [{src: m.video}]);
+const vidBlock = (m, head, note) => vids(m).map((v, i, all) => `<section class="panel vidpanel"><div class="vidrow"><h2>${esc(head)}${all.length > 1 ? ` · Part ${i + 1} of ${all.length}` : ''}${v.title ? ': ' + esc(v.title) : ''}</h2><button class="btn" type="button" data-act="vidfull" data-i="${i}">Full screen</button></div><video class="vid" controls preload="metadata" playsinline src="${esc(v.src)}"></video>${note && i === all.length - 1 ? `<div class="vidrow"><p class="small muted">${note}</p></div>` : ''}</section>`).join('');
+const tierLabel = m => m.allEmployees ? 'Starter' : (m.level || 'Role');
+const LEVELS = ['Basic', 'Advanced', 'Master'];
+const LEVEL_NAME = {Basic:'Fullbay Basics', Advanced:'Fullbay Advanced', Master:'Fullbay Master'};
+const levelMods = (level, role) => DB.modules.filter(m => m.level === level && m.status === 'Published' && !m.sample && m.roles.includes(role));
+const levelReady = (level, role) => levelMods(level, role).some(m => !m.allEmployees);
+function levelDone(empId, level){ const mods = levelMods(level, P(empId).role); if (!levelReady(level, P(empId).role)) return null; const ens = mods.map(m => DB.enr.find(e => e.emp === empId && e.mod === m.id && e.done)); return ens.every(Boolean) ? ens.map(e => e.done).sort().at(-1) : null; }
+const starterOpen = empId => DB.enr.some(x => x.emp === empId && M(x.mod) && M(x.mod).allEmployees && !x.done);
+function lockedFor(e){ const m = M(e.mod); if (e.done) return ''; if (!m.allEmployees && starterOpen(e.emp)) return 'starter'; const i = LEVELS.indexOf(m.level); return i > 0 && !levelDone(e.emp, LEVELS[i - 1]) ? 'level' : ''; }
+const star = (cx, cy, r, fill) => { const pts = Array.from({length: 10}, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(' '); return `<polygon points="${pts}" fill="${fill}"/>`; };
+function achievementSvg(level, count, key){
+  const name = LEVEL_NAME[level].split(' '), id = 'ach-' + key;
+  return `<svg viewBox="0 0 260 260" role="img" aria-label="${esc(LEVEL_NAME[level])} achievement">
+    <circle cx="130" cy="130" r="126" fill="#FFC112"/><circle cx="130" cy="130" r="116" fill="#000"/>
+    <circle cx="130" cy="130" r="106" fill="none" stroke="#FFC112" stroke-width="2"/><circle cx="130" cy="130" r="84" fill="none" stroke="#FFC112" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <defs><path id="${id}-t" d="M 36 130 A 94 94 0 0 1 224 130"/><path id="${id}-b" d="M 30 130 A 100 100 0 0 0 230 130"/></defs>
+    <text fill="#FFC112" font-family="Montserrat,Arial" font-weight="700" font-size="12" letter-spacing="2.6"><textPath href="#${id}-t" startOffset="50%" text-anchor="middle">FLEETSPAN UNIVERSITY</textPath></text>
+    <text fill="#FFC112" font-family="Montserrat,Arial" font-weight="700" font-size="11" letter-spacing="3"><textPath href="#${id}-b" startOffset="50%" text-anchor="middle">ACHIEVEMENT</textPath></text>
+    ${star(100, 82, 8, '#FFC112')}${star(130, 74, 11, '#FFC112')}${star(160, 82, 8, '#FFC112')}
+    <text x="130" y="124" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial" font-weight="800" font-size="22" letter-spacing="2">${esc(name[0].toUpperCase())}</text>
+    <text x="130" y="158" text-anchor="middle" fill="#FFC112" font-family="Montserrat,Arial" font-weight="800" font-size="34" letter-spacing="1">${esc((name[1] || '').toUpperCase())}</text>
+    <text x="130" y="182" text-anchor="middle" fill="#C9C9C4" font-family="Montserrat,Arial" font-weight="700" font-size="9.5" letter-spacing="1.6">ALL ${count} MODULES COMPLETE</text>
+  </svg>`;
+}
+const phaseName = (ph, i) => ph === 0 ? `Online attempt ${i}` : `After in-person training ${ph}`;
+
+/* ---------- navigation ---------- */
+const NAV = [
+  {id:'mytraining', label:'My Training', who:['Admin','Manager','Reviewer','Employee']},
+  {id:'queue', label:'Sign-off queue', who:['Admin','Manager','Reviewer']},
+  {id:'dashboard', label:'Dashboard', who:['Admin','Manager'], group:'Team'},
+  {id:'team', label:'Team progress', who:['Admin','Manager']},
+  {id:'enroll', label:'Enroll', who:['Admin','Manager']},
+  {id:'reminders', label:'Reminders', who:['Admin','Manager']},
+  {id:'onboarding', label:'Customer onboarding', who:['Admin','Manager'], group:'Customers'},
+  {id:'modules', label:'Modules', who:['Admin'], group:'Admin'},
+  {id:'roster', label:'Roster', who:['Admin']},
+  {id:'audit', label:'Audit log', who:['Admin']}
+];
+const PARENT = {player:'mytraining', detail:'team'};
+const allowed = id => NAV.find(n => n.id === (PARENT[id] || id)).who.includes(lvl());
+function homeFor(){ return {Admin:'dashboard', Manager:'dashboard', Reviewer:'queue', Employee:'mytraining'}[lvl()]; }
+
+function queueItems(){
+  const sc = scope();
+  return DB.enr.filter(e => {
+    if (e.done) return false;
+    const st = status(e);
+    if (e.ip === 0 && st !== 'needsIP' && quizPassed(e) && !e.handsOn && hasSignoff(e)) {
+      return e.reviewer === S.viewer || (lvl() !== 'Reviewer' && sc.includes(e.emp));
+    }
+    if (e.ip > 0 && e.smSign < e.ip && !['final','needsIP'].includes(st)) {
+      return lvl() === 'Admin' || (smOf(e.emp) && smOf(e.emp).id === S.viewer);
+    }
+    return false;
+  });
+}
+
+function renderNav(){
+  const sc = scope();
+  const attention = DB.enr.filter(e => sc.includes(e.emp) && e.emp !== S.viewer && ['overdue','needsIP','final'].includes(status(e))).length;
+  const counts = { onboarding: obAccts().filter(a => a.status !== 'Handed to Ops').length, queue: queueItems().length, team: attention, mytraining: DB.enr.filter(e => e.emp === S.viewer && !e.done && !lockedFor(e)).length };
+  const cur = PARENT[S.view] || S.view;
+  let html = '';
+  NAV.filter(n => n.who.includes(lvl())).forEach(n => {
+    if (n.group) html += `<div class="navgroup eyebrow">${n.group}</div>`;
+    const c = counts[n.id];
+    const badge = c ? `<span class="count" ${n.id === 'mytraining' ? 'style="background:var(--black);color:var(--yellow)"' : ''}>${c}</span>` : '';
+    html += `<button class="navbtn" type="button" data-act="go" data-v="${n.id}" ${cur === n.id ? 'aria-current="page"' : ''}><span>${n.label}</span>${badge}</button>`;
+  });
+  document.getElementById('nav').innerHTML = html;
+}
+
+/* ---------- views ---------- */
+function myBadges(v, mine){
+  const bdg = e => `<button type="button" class="bdg ${e.done ? '' : 'off'}" data-act="open" data-id="${e.id}">${badgeSvg(e, !!e.done)}<span class="${e.done ? 'got' : ''}">${e.done ? 'Earned ' + fmt(e.done) : lockedFor(e) ? 'Locked' : 'Not earned yet'}</span></button>`;
+  const order = list => [...list.filter(e => e.done), ...list.filter(e => !e.done)];
+  let html = '';
+  LEVELS.forEach((l, i) => {
+    const mods = levelMods(l, v.role); if (!mods.length) return;
+    const inLevel = mine.filter(e => M(e.mod).level === l), doneDate = levelDone(v.id, l);
+    const prevOk = i === 0 || levelDone(v.id, LEVELS[i - 1]);
+    if (!prevOk) return;
+    if (doneDate) {
+      html += `<div class="lvl"><div class="ach">${achievementSvg(l, mods.length, v.id + l)}<div class="achtext"><span class="caps" style="color:var(--good)">Achievement earned · ${fmt(doneDate)}</span><h2>${esc(LEVEL_NAME[l])}</h2><p>You completed all ${mods.length} ${esc(LEVEL_NAME[l])} modules.${LEVELS[i + 1] && levelMods(LEVELS[i + 1], v.role).length ? ` ${esc(LEVEL_NAME[LEVELS[i + 1]])} modules are now unlocked.` : ''}</p>
+        <details><summary>Show the ${mods.length} module badges</summary><div class="badges">${order(inLevel).map(bdg).join('')}</div></details></div></div></div>`;
+    } else if (inLevel.length) {
+      const n = inLevel.filter(e => e.done).length;
+      html += `<div class="lvl"><div class="ptitle"><h3>${esc(LEVEL_NAME[l])}</h3><span class="caps">${prevOk ? `${n} of ${mods.length} modules complete` : `Unlocks after ${esc(LEVEL_NAME[LEVELS[i - 1]])}`}</span></div>
+        <div class="lbar"><i style="width:${Math.round(n / mods.length * 100)}%"></i></div><div class="badges">${order(inLevel).map(bdg).join('')}</div>
+        ${!levelReady(l, v.role) ? `<p class="small muted">More ${esc(LEVEL_NAME[l])} modules for your role are on the way.</p>` : prevOk ? `<p class="small muted">Finish all ${mods.length} to earn the ${esc(LEVEL_NAME[l])} achievement badge.</p>` : ''}</div>`;
+    }
+  });
+  const other = mine.filter(e => !M(e.mod).level);
+  if (other.length) html += `<div class="lvl"><div class="ptitle"><h3>Other modules</h3></div><div class="badges">${order(other).map(bdg).join('')}</div></div>`;
+  return `<section class="panel"><div class="ptitle"><h2>My badges</h2><span class="caps">${mine.filter(e => e.done).length} of ${mine.length} modules earned</span></div>${html}
+    <p class="small muted">You earn a badge when you pass the quiz and the sign-off check. Finish every module in a level to earn its achievement badge.</p></section>`;
+}
+function vMyTraining(){
+  const mine = DB.enr.filter(e => e.emp === S.viewer && !lockedFor(e)).sort((a,b) => (!!a.done - !!b.done) || a.due.localeCompare(b.due) || modNum(M(a.mod)) - modNum(M(b.mod)));
+  const v = me();
+  const open = mine.filter(e => !e.done), done = mine.filter(e => e.done);
+  const card = e => { const m = M(e.mod), s = shown(e), b = bestScore(e);
+    return `<button class="card" type="button" data-act="open" data-id="${e.id}">
+      <div class="meta"><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)}</span>${pill(s)}</div>
+      <h3>${esc(m.title)}</h3>
+      <div class="meta small muted"><span>${e.done ? 'Finished ' + fmt(e.done) : 'Due <span class="mono">' + fmt(e.due) + '</span>'}</span><span>${b !== null ? 'Best score <span class="mono">' + b + '%</span>' : stepsDoneN(e) + ' of ' + stepsTotal(e) + ' steps'}</span></div>
+    </button>`; };
+  return `<div class="head"><div><h1>My Training</h1><p>${esc(v.name)} · ${esc(v.role)}</p></div></div>
+    ${mine.length ? myBadges(v, mine) : ''}
+    ${open.length ? `<div class="cards">${open.map(card).join('')}</div>` : `<div class="empty">Nothing assigned to you right now.</div>`}
+    ${done.length ? `<h2>Finished</h2><div class="cards">${done.map(card).join('')}</div>` : ''}`;
+}
+
+function vPlayer(){
+  const e = E(S.enr); if (!e) return vMyTraining();
+  const m = M(e.mod), s = shown(e), st = status(e);
+  const steps = m.items.filter(i => i.type === 'step'), qs = m.items.filter(i => i.type === 'quiz'), so = m.items.find(i => i.type === 'signoff');
+  const mineView = e.emp === S.viewer;
+  const lk = lockedFor(e), prevName = lk === 'level' ? LEVEL_NAME[LEVELS[LEVELS.indexOf(m.level) - 1]] : '';
+  const locked = e.done || st === 'final' || st === 'needsIP' || lk;
+  const cur = phaseAtt(e, e.ip), limit = e.ip === 0 ? 2 : 1;
+  const canQuiz = mineView && !locked && stepsComplete(e) && soReady(e) && !quizPassed(e) && cur.length < limit;
+  const rev = P(e.reviewer), sm = smOf(e.emp);
+
+  let quizBlock;
+  const qr = S.quiz && S.quiz.id === e.id ? S.quiz : null;
+  const review = qr && qr.missed.length ? `<div class="review"><b class="sohead">Review what you missed</b>${qr.missed.map(x => `<div class="rv"><b>${x.n}. ${esc(x.q)}</b><span>Your answer: <span class="rvx">${esc(x.pick)}</span></span>${qr.reveal ? `<span>Correct answer: <span class="rvok">${esc(x.right)}</span></span>` : ''}</div>`).join('')}<p class="small muted">${qr.reveal ? 'Not sure why? Ask your trainer or Service Manager to walk you through it.' : 'Review the steps, then try again. The correct answers show after you pass or use your last attempt. Questions? Ask your trainer or Service Manager.'}</p></div>` : '';
+  const result = qr ? `<div class="callout ${qr.pass ? 'good' : 'bad'}"><b>${qr.pass ? 'Passed' : 'Not passed'}: ${qr.score}%</b><span>${esc(qr.msg)}</span></div>${review}` : '';
+  if (lk) {
+    quizBlock = lk === 'starter' ? `<p class="muted">Locked until you finish your starter modules.</p>` : `<p class="muted">Locked until you earn ${esc(prevName)}.</p>`;
+  } else if (st === 'final' || s === 'contact') {
+    quizBlock = mineView ? `<div class="callout warn"><b>Please see your Service Manager.</b><span>${esc(sm ? sm.name : 'Your Service Manager')} will talk with you about next steps.</span></div>` : '';
+  } else if (st === 'needsIP') {
+    quizBlock = `<div class="callout warn"><b>In-person training is next.</b><span>${esc(sm ? sm.name : 'Your Service Manager')} will schedule ${e.ip === 0 ? 'an in-person session' : 'another in-person session'}. After it, you get a fresh quiz and a sign-off from your Service Manager.</span></div>`;
+  } else if (quizPassed(e)) {
+    const a = cur.find(x => x.score >= 80);
+    quizBlock = `<div class="callout good"><b>Quiz passed: ${a.score}%</b><span>${e.attempts.length} attempt${e.attempts.length > 1 ? 's' : ''} on record.</span></div>`;
+  } else if (!stepsComplete(e)) {
+    quizBlock = `<p class="muted">Finish every step to unlock the quiz. You need 80% to pass. You get ${e.ip === 0 ? '2 attempts' : '1 fresh attempt after in-person training'}.</p>`;
+  } else if (!soReady(e)) {
+    quizBlock = ENT(e) ? `<p class="muted">Fill in every ${esc(ENT(e).title.toLowerCase())} entry to unlock the quiz.</p>` : `<p class="muted">Enter ${soNeed(e) === 1 ? 'the SO number' : 'all ' + soNeed(e) + ' SO numbers'} you completed the steps on to unlock the quiz.</p>`;
+  } else if (canQuiz) {
+    quizBlock = `<p class="small muted">Attempt ${cur.length + 1} of ${limit}${e.ip ? ' (after in-person training)' : ''}. You need 80% to pass.</p>
+      <form id="quizForm" data-id="${e.id}">${quizFields(qs, e.id, false)}
+      <div class="row"><button class="btn primary" type="submit">Submit answers</button></div></form>`;
+  } else {
+    quizBlock = `<p class="muted">The quiz is available to the employee.</p>`;
+  }
+
+  let signBlock;
+  if (e.ip === 0 && !hasSignoff(e)) {
+    signBlock = `<p class="muted">This module has no sign-off check. Passing the quiz completes it.</p>`;
+  } else if (e.ip === 0) {
+    signBlock = e.handsOn ? `<div class="callout good"><b>Hands-on check passed</b><span>Signed off by ${esc(rev ? rev.name : 'reviewer')}.</span></div>`
+      : `<p>${rich(so ? so.text : '')}</p><p class="small muted">Reviewer: <b>${esc(rev ? rev.name : 'Not set')}</b>. ${quizPassed(e) ? 'Waiting for the reviewer to watch the task and sign off.' : 'Unlocks after you pass the quiz.'}</p>${e.note ? `<div class="callout warn"><b>Reviewer note</b><span>${esc(e.note)}</span></div>` : ''}`;
+  } else {
+    signBlock = e.smSign >= e.ip ? `<div class="callout good"><b>Service Manager sign-off recorded</b><span>${esc(sm ? sm.name : '')} confirmed you can complete all tasks without assistance.</span></div>`
+      : `<p>After in-person training, ${esc(sm ? sm.name : 'your Service Manager')} signs off that you can complete all tasks without assistance.</p>`;
+  }
+
+  return `<div><button class="btn ghost" type="button" data-act="go" data-v="mytraining">← My Training</button></div>
+  <div class="hero"><div class="eyebrow"><span class="dashes"><i></i><i></i><i></i></span><span>${esc(roleLabel(m))}</span><span>•</span><span>${tierLabel(m)}</span><span>•</span><span class="y">Due ${fmt(e.due)}</span><span>•</span><span>Assigned ${fmt(e.assigned)}</span></div>
+    <div class="herorow"><h1>${esc(m.title)}</h1>${pill(s)}</div>
+    ${m.why ? `<p class="lead"><b>Why it matters:</b> ${rich(m.why)}</p>` : ''}</div>
+  ${vidBlock(m, 'Watch first', vids(m).length > 1 ? 'Watch every part, then do the steps below.' : 'Watch the video, then do the steps below.')}
+  ${lk === 'starter' ? `<div class="callout warn"><b>Locked</b><span>Role modules unlock when you finish every starter module.</span></div>` : lk ? `<div class="callout warn"><b>Locked</b><span>This is a ${esc(LEVEL_NAME[m.level])} module. It unlocks when you finish every ${esc(prevName)} module.</span></div>` : ''}
+  ${e.done ? `<section class="panel earned"><div class="bdg big">${badgeSvg(e, true)}</div><div class="earnedtext"><span class="caps" style="color:var(--good)">Badge earned</span><h2>${esc(m.title)}</h2><p>Completed ${fmt(e.done)}${e.done > e.due ? ' (after the ' + fmt(e.due) + ' due date)' : ''} · best quiz score ${bestScore(e)}%.</p><p class="small muted">${mineView ? 'This badge now shows in My badges on your My Training page.' : 'This badge shows in My badges on the employee\'s My Training page.'}</p></div></section>` : ''}
+  <div class="split">
+    <section class="panel">
+      ${m.before ? `<div><h3>Before you start</h3><ul class="guide">${m.before.map(b => `<li>${rich(b)}</li>`).join('')}</ul></div>` : ''}
+      <div class="row" style="justify-content:space-between"><h2>1. Steps</h2><span class="mono small muted">${stepsDoneN(e)}/${stepsTotal(e)}</span></div>
+      ${m.devices ? `<div class="devpick"><b class="sohead">Which device do you use?</b><div class="row">${m.devices.map(d => `<button type="button" class="btn ${e.device === d.id ? 'primary' : ''}" data-act="device" data-id="${e.id}" data-dev="${d.id}" ${(!mineView || locked) ? 'disabled' : ''}>${esc(d.label)}</button>`).join('')}</div>${e.device ? '' : '<p class="small muted">Pick your device to see your steps.</p>'}</div>` : ''}
+      <p class="small muted">Do the steps in order, and do them with your trainer watching the first time.</p>
+      <ol class="steps">${(m.devices && !e.device ? [] : appSteps(e)).map(({s: st2, i}, k) => { const d = e.stepsDone.includes(i); return `<li class="${d ? 'done' : ''}"><input type="checkbox" id="st_${e.id}_${i}" data-step="${i}" data-id="${e.id}" ${d ? 'checked' : ''} ${(!mineView || locked) ? 'disabled' : ''}><span class="n">${k + 1}</span><label for="st_${e.id}_${i}"><span class="t">${rich(st2.text)}</span></label></li>`; }).join('')}</ol>
+      ${soNeed(e) ? `<div class="sobox"><b class="sohead">SO numbers · ${soNeed(e)} required</b><p class="small muted">Type the number of ${soNeed(e) === 1 ? 'the SO' : 'each SO'} you completed these steps on. Your trainer uses ${soNeed(e) === 1 ? 'it' : 'them'} to check your work.</p>
+        <div class="sogrid">${Array.from({length: soNeed(e)}, (_, i) => `<label class="soin"><span>SO ${i + 1}</span><input type="text" id="so_${e.id}_${i}" value="${esc(soList(e)[i] || '')}" placeholder="SO number" inputmode="numeric" ${(!mineView || locked) ? 'disabled' : ''}></label>`).join('')}</div>
+        ${mineView && !locked ? `<div class="row"><button class="btn" type="button" data-act="saveso" data-id="${e.id}">Save SO numbers</button><span class="small muted">${soList(e).length} of ${soNeed(e)} entered</span></div>` : ''}</div>` : ''}
+      ${ENT(e) ? `<div class="sobox"><b class="sohead">${esc(ENT(e).title)}${ENT(e).rows > 1 ? ' · ' + ENT(e).rows + ' required' : ''}</b><p class="small muted">${esc(ENT(e).help)}</p>
+        ${Array.from({length: ENT(e).rows}, (_, r) => `<div class="entrow">${ENT(e).fields.map((f, c) => { const v = (entVals(e)[r] || [])[c] || '', id = 'en_' + e.id + '_' + r + '_' + c, dis = (!mineView || locked) ? 'disabled' : '', lab = ENT(e).rows > 1 ? f.label + ' ' + (r + 1) : f.label;
+          return `<label class="soin" for="${id}"><span>${esc(lab)}</span>${f.type === 'select' ? `<select id="${id}" ${dis}><option value="">Choose</option>${f.options.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` : `<input type="${f.type === 'date' ? 'date' : 'text'}" id="${id}" value="${esc(v)}" ${dis}>`}</label>`; }).join('')}</div>`).join('')}
+        ${mineView && !locked ? `<div class="row"><button class="btn" type="button" data-act="saveent" data-id="${e.id}">Save entries</button><span class="small muted">${entFilled(e)} of ${ENT(e).rows} complete</span></div>` : ''}</div>` : ''}
+      ${m.doneRight ? `<div class="callout good"><b>Done right looks like</b><span>${rich(m.doneRight)}</span></div>` : ''}
+      ${m.wrong ? `<div><h3>If something goes wrong</h3><ul class="guide">${m.wrong.map(w => `<li>${rich(w)}</li>`).join('')}</ul></div>` : ''}
+      ${m.sources ? `<p class="small muted">Full article in Fullbay Help & Training: ${m.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">${esc(x.title)}</a>`).join(' · ')}</p>` : ''}
+    </section>
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <section class="panel ${!stepsComplete(e) ? 'locked' : ''}"><h2>2. Quiz</h2>${result}${quizBlock}</section>
+      <section class="panel ${!quizPassed(e) && !e.done ? 'locked' : ''}"><h2>3. ${e.ip ? 'Service Manager sign-off' : 'Sign-off check'}</h2>${signBlock}</section>
+    </div>
+  </div>`;
+}
+
+function vQueue(){
+  const items = queueItems();
+  const card = e => { const p = P(e.emp), m = M(e.mod), so = m.items.find(i => i.type === 'signoff');
+    const smType = e.ip > 0;
+    return `<section class="panel">
+      <div class="row" style="justify-content:space-between"><div><h3>${esc(p.name)} · ${esc(m.title)}</h3><p class="small muted">${esc(p.role)} · Due <span class="mono">${fmt(e.due)}</span> · Quiz ${bestScore(e)}%</p><p class="small">${esc(recLabel(e))}: <b class="mono">${esc(e.so || 'Not entered')}</b></p></div>${smType ? '<span class="tag">After in-person training</span>' : '<span class="tag">Hands-on check</span>'}</div>
+      <p><b>${smType ? 'Confirm the employee can complete all tasks without assistance.' : rich(so ? so.text : '')}</b></p>
+      <div class="field"><label for="note_${e.id}">Notes</label><textarea id="note_${e.id}" rows="2" placeholder="What you watched, anything to coach on"></textarea></div>
+      <div class="row"><button class="btn good" type="button" data-act="${smType ? 'smsign' : 'pass'}" data-id="${e.id}">${smType ? 'Sign off' : 'Pass'}</button>${smType ? '' : `<button class="btn" type="button" data-act="needswork" data-id="${e.id}">Needs work</button>`}</div>
+    </section>`; };
+  return `<div class="head"><div><h1>Sign-off queue</h1><p>Hands-on checks waiting for you. Watch the employee do the task live in Fullbay, then record the result.</p></div></div>
+    ${items.length ? items.map(card).join('') : '<div class="empty">No sign-offs waiting. Items appear here when an employee passes a quiz.</div>'}`;
+}
+
+function scopedEnr(){ const sc = scope(); return DB.enr.filter(e => sc.includes(e.emp) && e.emp !== S.viewer && P(e.emp).active); }
+
+const MOD_LIMIT = 20;
+function filterMods(){
+  const list = document.getElementById('modlist'); if (!list) return;
+  const rows = [...list.querySelectorAll('.mrow')]; if (rows.length <= MOD_LIMIT) return;
+  const q = (S.modQ || '').trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hits = rows.filter(r => words.every(w => r.dataset.mq.includes(w)));
+  const show = q || S.modAll ? hits : hits.slice(0, MOD_LIMIT);
+  rows.forEach(r => { r.hidden = !show.includes(r); });
+  let none = document.getElementById('modnone');
+  if (!hits.length) { if (!none) { none = document.createElement('div'); none.id = 'modnone'; none.className = 'empty'; list.appendChild(none); } none.textContent = 'No modules match "' + q + '".'; } else if (none) none.remove();
+  document.getElementById('modcount').textContent = q ? `${hits.length} of ${rows.length} modules match` : `Showing ${show.length} of ${rows.length} modules · needs attention first`;
+  const tg = document.getElementById('modtoggle'); tg.hidden = !!q; tg.textContent = S.modAll ? 'Show fewer' : `Show all ${rows.length}`;
+}
+function vDashboard(){
+  const en = scopedEnr();
+  const isDue = e => e.due <= TODAY || e.done;
+  const due = en.filter(isDue), done = en.filter(e => e.done);
+  const doneDue = done.filter(isDue);
+  const ontime = done.filter(e => e.done <= e.due);
+  const comp = pct(doneDue.length, due.length), on = pct(ontime.length, done.length);
+  const avg = done.length ? Math.round(done.reduce((s,e) => s + bestScore(e), 0) / done.length) : null;
+  const tried = en.filter(e => phaseAtt(e,0).length), first = tried.filter(e => phaseAtt(e,0)[0].score >= 80);
+  const fpr = pct(first.length, tried.length);
+  const q = queueItems();
+  const overdue = en.filter(e => status(e) === 'overdue').length, needs = en.filter(e => ['needsIP','final'].includes(status(e))).length;
+  const kpi = (v,l,sub,bar,cls) => `<div class="kpi ${cls || ''}"><span class="v mono ${bar === undefined && !cls ? 'plain' : ''}">${v}</span><span class="l">${l}</span><span class="s">${sub}</span>${bar !== undefined ? `<div class="bar"><i style="width:${bar}%"></i></div>` : ''}</div>`;
+
+  // results by module
+  const CAT = [['c','Completed','#1F7A45'],['a','Awaiting sign-off','#000000'],['p','In progress','#8A8A85'],['n','Not started','#DCDCD7'],['f','Needs in-person or failed','#FFC112'],['o','Overdue','#C2321F']];
+  const catOf = e => { const s = status(e); return lockedFor(e) ? 'n' : {completed:'c', late:'c', awaiting:'a', progress:'p', notstarted:'n', needsIP:'f', final:'f', overdue:'o'}[s]; };
+  const mods = DB.modules.filter(m => en.some(e => e.mod === m.id));
+  const modBad = m => en.filter(e => e.mod === m.id && ['o','f'].includes(catOf(e))).length;
+  mods.sort((a, b) => modBad(b) - modBad(a) || en.filter(e => e.mod === b.id).length - en.filter(e => e.mod === a.id).length);
+  const max = Math.max(1, ...mods.map(m => en.filter(e => e.mod === m.id).length));
+  const modRows = mods.map(m => { const me2 = en.filter(e => e.mod === m.id);
+    const segs = CAT.map(([k,lab,col]) => { const v = me2.filter(e => catOf(e) === k).length; return v ? `<i style="width:${(v/max*100).toFixed(2)}%;background:${col}" title="${lab}: ${v}"></i>` : ''; }).join('');
+    return `<div class="mrow" data-mq="${esc((m.title + ' ' + roleLabel(m)).toLowerCase())}"><div class="mname"><b>${esc(m.title)}</b><span>${esc(roleLabel(m))}</span></div><div class="mbar" role="img" aria-label="${esc(m.title)}: ${CAT.map(([k,lab]) => lab + ' ' + me2.filter(e => catOf(e) === k).length).join(', ')}">${segs}</div><div class="mval mono">${me2.filter(e => e.done).length} of ${me2.length} done</div></div>`; }).join('');
+  const legend = CAT.map(([k,lab,col]) => `<span><i style="background:${col}"></i>${lab}</span>`).join('');
+
+  // by location
+  const locs = [...new Set(en.map(e => P(e.emp).loc))];
+  const locStats = locs.map(l => { const le = en.filter(e => P(e.emp).loc === l), ld = le.filter(isDue), lc = ld.filter(e => e.done);
+    return {l, n:le.length, due:ld.length, done:lc.length, rate:pct(lc.length, ld.length), bad:ld.filter(e => ['overdue','needsIP','final'].includes(status(e))).length}; });
+  const worst = locStats.filter(x => x.rate !== null).sort((a,b) => a.rate - b.rate)[0];
+  const locHtml = locStats.map(x => `<div class="loc"><div class="lt"><b>${esc(x.l)}</b><span class="mono">${x.rate === null ? '—' : x.rate + '%'}</span></div><div class="lbar"><i style="width:${x.rate || 0}%"></i></div><span class="small muted">${x.done} of ${x.due} due modules complete · ${x.n} enrolled</span></div>`).join('');
+  const locAlert = locStats.length > 1 && worst && worst.rate < 60 && worst.bad ? `<div class="callout warn"><b>${esc(worst.l)} is behind</b><span>${worst.bad} of its ${worst.due} due modules ${worst.bad === 1 ? 'is' : 'are'} overdue or need in-person training.</span></div>` : '';
+
+  // attention, roles, recent, upcoming
+  const attention = en.filter(e => ['final','needsIP','overdue','awaiting'].includes(status(e))).sort((a,b) => RANK[status(a)] - RANK[status(b)]);
+  const roles = [...new Set(en.map(e => P(e.emp).role))];
+  const roleRows = roles.map(r => { const re = en.filter(e => P(e.emp).role === r), rd = re.filter(e => e.done), rdue = re.filter(isDue);
+    const ra = rd.length ? Math.round(rd.reduce((s,e) => s + bestScore(e), 0) / rd.length) + '%' : '—';
+    const rr = pct(rd.filter(isDue).length, rdue.length);
+    return `<tr><td><b>${esc(r)}</b></td><td class="num">${re.length}</td><td class="num">${rd.length}</td><td class="num">${rr === null ? '—' : rr + '%'}</td><td class="num">${re.filter(e => status(e) === 'overdue').length}</td><td class="num">${ra}</td></tr>`; }).join('');
+  const recent = done.slice().sort((a,b) => b.done.localeCompare(a.done)).slice(0, 6);
+  const upcoming = en.filter(e => !e.done && e.due >= TODAY && e.due <= addDays(TODAY, 14)).sort((a,b) => a.due.localeCompare(b.due)).slice(0, 8);
+  const who = lvl() === 'Admin' ? 'Company-wide' : `${esc(me().name)}'s team`;
+
+  return `<div class="head"><div><h1>Dashboard</h1><p>${who} · as of <span class="mono">${fmt(TODAY)}, 2026</span></p></div></div>
+  <div class="kpis">
+    ${kpi(comp === null ? '—' : comp + '%', 'Completion rate', `${doneDue.length} of ${due.length} due modules complete`, comp ?? 0)}
+    ${kpi(on === null ? '—' : on + '%', 'On-time rate', `${ontime.length} of ${done.length} finished by the due date`, on ?? 0)}
+    ${kpi(fpr === null ? '—' : fpr + '%', 'First-try pass rate', `${first.length} of ${tried.length} passed on attempt 1`, fpr ?? 0)}
+    ${kpi(avg === null ? '—' : avg + '%', 'Average score', 'Best quiz score, completed modules', avg ?? 0)}
+    ${kpi(q.length, 'Sign-offs waiting', q.length ? esc(q.map(e => P(e.emp).name).join(' · ')) : 'None right now')}
+    ${kpi(overdue + needs, 'Need attention', `${overdue} overdue · ${needs} in-person or failed`, undefined, overdue + needs ? 'alert' : '')}
+  </div>
+  <div class="g2">
+    <section class="panel"><div class="ptitle"><h2>Results by module</h2><span class="caps">${en.length} enrollments</span></div>
+      <div class="legend">${legend}</div>
+      ${mods.length > MOD_LIMIT ? `<input type="text" id="modq" placeholder="Search ${mods.length} modules by name or role" value="${esc(S.modQ || '')}" aria-label="Search modules" autocomplete="off">` : ''}
+      <div id="modlist">${modRows || '<div class="empty">No enrollments yet.</div>'}</div>
+      ${mods.length > MOD_LIMIT ? `<div class="ptitle"><span class="small muted" id="modcount"></span><button type="button" class="btn ghost" data-act="modall" id="modtoggle"></button></div>` : ''}</section>
+    <section class="panel"><div class="ptitle"><h2>By location</h2><span class="caps">Completion rate</span></div>${locHtml}${locAlert}</section>
+  </div>
+  <div class="g2b">
+    <section class="panel"><div class="ptitle"><h2>Needs attention</h2><span class="caps">${attention.length} open</span></div>
+      ${attention.length ? `<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Module</th><th>Due</th><th>Status</th></tr></thead><tbody>
+      ${attention.map(e => `<tr class="click" data-act="detail" data-id="${e.id}"><td><b>${esc(P(e.emp).name)}</b></td><td>${esc(M(e.mod).title)}</td><td class="mono">${fmt(e.due)}</td><td>${pill(shown(e))}</td></tr>`).join('')}
+      </tbody></table></div>` : '<div class="empty">Nothing needs attention.</div>'}</section>
+    <section class="panel"><div class="ptitle"><h2>By job role</h2></div>
+      <div class="tablewrap"><table><thead><tr><th>Role</th><th class="num">Enrolled</th><th class="num">Done</th><th class="num">Rate</th><th class="num">Late</th><th class="num">Avg</th></tr></thead><tbody>${roleRows}</tbody></table></div>
+      <p class="small muted">Rate = completed ÷ modules that are due. Late = overdue right now.</p></section>
+  </div>
+  <div class="g2b">
+    <section class="panel"><div class="ptitle"><h2>Recent results</h2><span class="caps">Latest ${recent.length}</span></div>
+      ${recent.length ? `<ul class="list">${recent.map(e => `<li data-act="detail" data-id="${e.id}"><div><b>${esc(P(e.emp).name)}</b><span>${esc(M(e.mod).title)}</span></div><div class="rt"><span class="score mono ${bestScore(e) < 80 ? 'low' : ''}">${bestScore(e)}%</span><span class="mono">${fmt(e.done)}${e.done > e.due ? ' · late' : ''}</span></div></li>`).join('')}</ul>` : '<div class="empty">No completed modules yet.</div>'}</section>
+    <section class="panel"><div class="ptitle"><h2>Due in the next 14 days</h2><span class="caps">${upcoming.length} module${upcoming.length === 1 ? '' : 's'}</span></div>
+      ${upcoming.length ? `<ul class="list due">${upcoming.map(e => `<li data-act="detail" data-id="${e.id}"><span class="dd mono">${fmt(e.due)}</span><div><b>${esc(P(e.emp).name)}</b><span>${esc(M(e.mod).title)}</span></div>${pill(shown(e))}</li>`).join('')}</ul>` : '<div class="empty">Nothing due in the next 14 days.</div>'}</section>
+  </div>`;
+}
+
+function vTeam(){
+  const sc = scope().filter(id => id !== S.viewer && P(id).active);
+  const en = DB.enr.filter(e => sc.includes(e.emp));
+  const mods = DB.modules.filter(m => en.some(e => e.mod === m.id));
+  const worst = id => Math.min(...en.filter(e => e.emp === id).map(e => RANK[status(e)]), 99);
+  const ppl = sc.map(P).sort((a,b) => worst(a.id) - worst(b.id) || a.name.localeCompare(b.name));
+  return `<div class="head"><div><h1>Team progress</h1><p>${lvl() === 'Admin' ? 'Everyone' : 'Your team'} · people who need attention are listed first. Click a status to open it.</p></div>
+    <button class="btn primary" type="button" data-act="go" data-v="enroll">Enroll people</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Employee</th><th>Role</th>${mods.map(m => `<th>${esc(m.title)}</th>`).join('')}</tr></thead><tbody>
+  ${ppl.map(p => `<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.loc)}</div></td><td>${esc(p.role)}</td>${mods.map(m => { const e = en.find(x => x.emp === p.id && x.mod === m.id);
+    return `<td>${e ? `<button class="cell" type="button" data-act="detail" data-id="${e.id}">${pill(shown(e))}</button><div class="small muted mono">${e.done ? fmt(e.done) : 'due ' + fmt(e.due)}</div>` : '<span class="muted">—</span>'}</td>`; }).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function vDetail(){
+  const e = E(S.enr); if (!e) return vTeam();
+  const p = P(e.emp), m = M(e.mod), st = status(e), s = shown(e), sm = smOf(e.emp), rev = P(e.reviewer);
+  const isSM = sm && sm.id === S.viewer, admin = lvl() === 'Admin';
+  let n0 = 0;
+  const hist = e.attempts.map(a => { const label = a.phase === 0 ? phaseName(0, ++n0) : phaseName(a.phase); return `<tr><td>${label}</td><td class="mono">${fmt(a.date)}</td><td class="num">${a.score}%</td><td>${a.score >= 80 ? '<span class="pill s-completed">Pass</span>' : '<span class="pill s-overdue">Below 80%</span>'}</td><td>${a.missed ? (a.missed.length ? a.missed.map(([i]) => 'Q' + (i + 1)).join(', ') : 'None') : '—'}</td></tr>`; }).join('');
+  const actions = [];
+  if (!e.done && st === 'needsIP') actions.push(`<button class="btn primary" type="button" data-act="logip" data-id="${e.id}">Log in-person training #${e.ip + 1} attended</button>`);
+  if (!e.done && e.ip > 0 && e.smSign < e.ip && st !== 'needsIP' && st !== 'final' && (isSM || admin)) actions.push(`<button class="btn good" type="button" data-act="smsign" data-id="${e.id}">Sign off: works without assistance</button>`);
+  const related = DB.audit.filter(a => a.what.includes(p.name) && a.what.includes(m.title) && (!a.internal || canSeeFinal(e)));
+  return `<div><button class="btn ghost" type="button" data-act="go" data-v="team">← Team progress</button></div>
+  <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)}</span><h1 style="margin-top:6px">${esc(p.name)} · ${esc(m.title)}</h1><p>${esc(p.role)} · ${esc(p.loc)} · Service Manager: ${esc(sm ? sm.name : '—')}</p></div>${pill(s)}</div>
+  ${st === 'final' && canSeeFinal(e) ? `<div class="callout internal"><span><span class="tag internal">Internal only</span></span><b>Failed after the second in-person training.</b><span>Per shop policy, this goes to management for a decision. The employee sees only "See your Service Manager." Admins and ${esc(sm ? sm.name : 'the Service Manager')} are the only people who can see this status.</span></div>` : ''}
+  <section class="panel"><div class="facts">
+    <div><span class="k">Assigned</span><span class="mono">${fmt(e.assigned)}</span></div>
+    <div><span class="k">Due</span><span class="mono">${fmt(e.due)}</span></div>
+    <div><span class="k">Steps</span><span class="mono">${stepsDoneN(e)} of ${stepsTotal(e)}</span></div>
+    <div><span class="k">Best score</span><span class="mono">${bestScore(e) ?? '—'}${bestScore(e) !== null ? '%' : ''}</span></div>
+    <div><span class="k">In-person sessions</span><span class="mono">${e.ip} of 2</span></div>
+    <div><span class="k">Reviewer</span><span>${esc(rev ? rev.name : '—')}</span></div>
+    <div><span class="k">${esc(recLabel(e))}</span><span class="mono">${esc(e.so || '—')}</span></div>
+  </div>
+  ${actions.length ? `<div class="row">${actions.join('')}</div>` : ''}</section>
+  ${e.done ? `<section class="panel earned"><div class="bdg big">${badgeSvg(e, true)}</div><div class="earnedtext"><span class="caps" style="color:var(--good)">Badge earned</span><h2>${esc(p.name)}</h2><p>Earned ${fmt(e.done)} · best quiz score ${bestScore(e)}%.</p><p class="small muted">Shows in My badges on ${esc(p.name.split(' ')[0])}'s My Training page.</p></div></section>` : ''}
+  <div class="split">
+    <section class="panel"><h2>Quiz attempts</h2>${e.attempts.length ? `<div class="tablewrap"><table><thead><tr><th>Attempt</th><th>Date</th><th class="num">Score</th><th>Result</th><th>Missed</th></tr></thead><tbody>${hist}</tbody></table></div>` : '<div class="empty">No attempts yet.</div>'}
+      <p class="small muted">Rules: 2 online attempts at 80%. Below that, in-person training, then a Service Manager sign-off and 1 fresh quiz. One more round if needed.</p>
+      ${related.length ? `<h3>History</h3><div class="tablewrap"><table><tbody>${related.map(a => `<tr><td class="mono small">${fmt(a.date)}</td><td class="small">${esc(a.what)} ${a.internal ? '<span class="tag internal">Internal</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    </section>
+    ${!e.done ? `<section class="panel"><h2>Extend due date</h2>
+      <div class="field"><label for="ext_days">Extend by</label><select id="ext_days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select></div>
+      <div class="field"><label for="ext_reason">Reason</label><input type="text" id="ext_reason" placeholder="Required, e.g. out on PTO"></div>
+      <div class="row"><button class="btn" type="button" data-act="extend" data-id="${e.id}">Extend</button></div>
+      <p class="small muted">Extensions are logged with your name and reason.</p></section>` : ''}
+  </div>`;
+}
+
+const modNum = m => (m.allEmployees ? 0 : 100) + (m.order ?? 899);
+function enrollPlan(){
+  const f = S.ef, sc = scope().filter(id => id !== S.viewer && P(id).active);
+  const people = (f.by === 'role' ? sc.filter(id => P(id).role === f.role) : f.picks.filter(id => sc.includes(id))).map(P);
+  const isLevel = f.what.startsWith('level:'), level = f.what.slice(6);
+  const roles = [...new Set(people.map(p => p.role))];
+  const pool = isLevel
+    ? DB.modules.filter(m => m.level === level && m.status === 'Published' && !m.sample && roles.some(r => levelMods(level, r).includes(m))).sort((a, b) => modNum(a) - modNum(b))
+    : [M(f.what)].filter(Boolean);
+  const chosen = pool.filter(m => !f.skip.includes(m.id));
+  const rows = [];
+  people.forEach(p => { let d = f.start;
+    chosen.filter(m => m.roles.includes(p.role)).forEach(m => {
+      const has = DB.enr.some(e => e.emp === p.id && e.mod === m.id);
+      if (!has) { d = isLevel ? ((f.dueSet || {})[m.id] || addDays(d, m.days)) : f.due; rows.push({p, m, due: d}); }
+    });
+  });
+  const skipped = people.reduce((n, p) => n + chosen.filter(m => m.roles.includes(p.role) && DB.enr.some(e => e.emp === p.id && e.mod === m.id)).length, 0);
+  return {people, pool, chosen, rows, skipped, isLevel, level};
+}
+function vEnroll(){
+  const sc = scope().filter(id => id !== S.viewer && P(id).active);
+  if (!S.ef) S.ef = {by:'role', role:'Tech', what:'level:Basic', start:TODAY, due:addDays(TODAY, 14), reviewer:'', picks:[], skip:[]};
+  const f = S.ef;
+  const roles = [...new Set(sc.map(id => P(id).role))];
+  if (!roles.includes(f.role)) f.role = roles[0];
+  const levels = LEVELS.filter(l => f.by === 'role' ? levelMods(l, f.role).length : roles.some(r => levelMods(l, r).length));
+  const pub = DB.modules.filter(m => m.status === 'Published').sort((a, b) => (a.allEmployees ? -1 : 0) - (b.allEmployees ? -1 : 0) || roleLabel(a).localeCompare(roleLabel(b)) || modNum(a) - modNum(b));
+  if (f.what.startsWith('level:') && !levels.includes(f.what.slice(6))) f.what = levels.length ? 'level:' + levels[0] : (pub.find(m => f.by !== 'role' || m.roles.includes(f.role)) || pub[0]).id;
+  const plan = enrollPlan();
+  const reviewers = DB.people.filter(p => (sc.includes(p.id) || p.id === S.viewer) && ['Reviewer','Manager','Admin'].includes(p.access));
+  const pool = sc.map(P).filter(p => f.by === 'role' ? p.role === f.role : true);
+  // staggered preview for the first person, so the admin sees the due dates
+  const firstDue = {}; if (plan.people[0]) { let d = f.start; plan.chosen.filter(m => m.roles.includes(plan.people[0].role)).forEach(m => { d = (f.dueSet || {})[m.id] || addDays(d, m.days); firstDue[m.id] = d; }); }
+  return `<div class="head"><div><h1>Enroll</h1><p>Assign a whole level or a single module, by job role or to specific people${lvl() === 'Manager' ? ' on your team' : ''}.</p></div></div>
+  <section class="panel">
+    <div class="fieldgrid">
+      <div class="field"><label for="ef_by">Enroll by</label><select id="ef_by" data-ef="by"><option value="role" ${f.by === 'role' ? 'selected' : ''}>Job role</option><option value="people" ${f.by === 'people' ? 'selected' : ''}>Pick people</option></select></div>
+      ${f.by === 'role' ? `<div class="field"><label for="ef_role">Job role</label><select id="ef_role" data-ef="role">${roles.map(r => `<option ${r === f.role ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>` : ''}
+      <div class="field"><label for="ef_what">What to assign</label><select id="ef_what" data-ef="what">
+        <optgroup label="Whole level">${levels.map(l => `<option value="level:${l}" ${f.what === 'level:' + l ? 'selected' : ''}>${f.by === 'role' ? `${esc(LEVEL_NAME[l])} · ${esc(f.role)} (${levelMods(l, f.role).length} module${levelMods(l, f.role).length === 1 ? '' : 's'})` : `${esc(LEVEL_NAME[l])} · each person's own role`}</option>`).join('')}</optgroup>
+        <optgroup label="Single module">${pub.map(x => `<option value="${x.id}" ${x.id === f.what ? 'selected' : ''}>${esc(roleLabel(x))} · ${esc(x.title)}</option>`).join('')}</optgroup></select></div>
+      ${plan.isLevel ? `<div class="field"><label for="ef_start">Start date</label><input type="date" id="ef_start" data-ef="start" value="${f.start}"></div>`
+        : `<div class="field"><label for="ef_due">Due date</label><input type="date" id="ef_due" data-ef="due" value="${f.due}"></div>`}
+      <div class="field"><label for="ef_rev">Hands-on reviewer</label><select id="ef_rev" data-ef="reviewer"><option value="">Employee's Service Manager</option>${reviewers.map(r => `<option value="${r.id}" ${r.id === f.reviewer ? 'selected' : ''}>${esc(r.name)} (${r.access})</option>`).join('')}</select></div>
+    </div>
+    <div class="checklist">${pool.map(p => { const on = f.by === 'role' || f.picks.includes(p.id);
+      return `<label><input type="checkbox" id="pk_${p.id}" data-pick="${p.id}" ${on ? 'checked' : ''} ${f.by === 'role' ? 'disabled' : ''}><span>${esc(p.name)}<span class="small muted"> · ${esc(p.role)}</span></span></label>`; }).join('') || '<span class="muted">No one matches.</span>'}</div>
+  </section>
+  ${plan.isLevel ? `<section class="panel"><div class="ptitle"><h2>${esc(LEVEL_NAME[plan.level])} modules</h2><span class="caps">${plan.chosen.length} of ${plan.pool.length} selected</span></div>
+    <p class="small muted">Only modules built for ${f.by === 'role' ? esc(f.role) + 's' : 'each person\'s own job role'}, plus any module marked for all employees, are listed. Everything listed is checked; uncheck any that don't apply. Due dates start out one after another from the start date, using each module's days to complete. Change any date to set it yourself; the modules after it follow on from your date${plan.people[0] ? ` (shown for ${esc(plan.people[0].name)})` : ''}.</p>
+    ${plan.pool.length ? `<div class="tablewrap"><table><thead><tr><th></th><th>Module</th><th>For</th><th class="num">Days</th><th>Due date</th></tr></thead><tbody>
+    ${plan.pool.map(m => { const on = !f.skip.includes(m.id); return `<tr><td><input type="checkbox" id="sk_${m.id}" data-skip="${m.id}" ${on ? 'checked' : ''} aria-label="Include ${esc(m.title)}"></td><td>${esc(m.title)}</td><td>${esc(roleLabel(m))}</td><td class="num">${m.days}</td><td>${on && firstDue[m.id] ? `<input type="date" id="du_${m.id}" data-due="${m.id}" value="${firstDue[m.id]}" aria-label="Due date for ${esc(m.title)}"${(f.dueSet || {})[m.id] ? ' style="border-color:var(--yellow-deep)"' : ''}>` : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>` : '<div class="empty">No modules in this level for the selected people yet.</div>'}
+    ${plan.level !== 'Basic' ? `<p class="small muted">${esc(LEVEL_NAME[plan.level])} modules stay hidden from each employee until they earn ${esc(LEVEL_NAME[LEVELS[LEVELS.indexOf(plan.level) - 1]])}.</p>` : ''}</section>` : ''}
+  <section class="panel"><div class="row" style="justify-content:space-between"><div><b>${plan.rows.length} enrollment${plan.rows.length === 1 ? '' : 's'}</b> for ${plan.people.length} ${plan.people.length === 1 ? 'person' : 'people'}${plan.skipped ? ` · <span class="muted">${plan.skipped} skipped, already enrolled</span>` : ''}</div>
+    <button class="btn primary" type="button" data-act="doenroll" ${plan.rows.length ? '' : 'disabled'}>Enroll</button></div></section>`;
+}
+
+function reminderList(){
+  const sc = scope();
+  const out = [];
+  DB.enr.filter(e => sc.includes(e.emp) && !e.done).forEach(e => {
+    const p = P(e.emp), sm = smOf(e.emp), to = [p.name, sm && sm.id !== p.id ? sm.name : null].filter(Boolean).join(', ');
+    const pre = addDays(e.due, -1), post = addDays(e.due, 1);
+    if (pre >= e.assigned) out.push({date:pre, kind:'Due tomorrow', e, to});
+    out.push({date:post, kind:'Overdue', e, to});
+  });
+  return out.sort((a,b) => a.date.localeCompare(b.date));
+}
+function vReminders(){
+  const list = reminderList(), upcoming = list.filter(r => r.date > TODAY), sent = list.filter(r => r.date <= TODAY).reverse();
+  const row = r => `<tr class="click" data-act="detail" data-id="${r.e.id}"><td class="mono">${fmt(r.date)}</td><td>${r.kind === 'Overdue' ? '<span class="pill s-overdue">Day after due</span>' : '<span class="pill s-progress">1 day before</span>'}</td><td>${esc(M(r.e.mod).title)}</td><td>${esc(r.to)}</td></tr>`;
+  const ex = upcoming[0] || sent[0];
+  const sample = ex ? `Subject: ${ex.kind === 'Overdue' ? 'Overdue' : 'Due tomorrow'}: ${M(ex.e.mod).title}
+
+Hi ${P(ex.e.emp).name.split(' ')[0]},
+
+Your training module "${M(ex.e.mod).title}" ${ex.kind === 'Overdue' ? 'was due ' + fmt(ex.e.due) + ' and is not finished yet' : 'is due ' + fmt(ex.e.due)}.
+
+Open Fleetspan University and sign in with your Microsoft account to continue.
+
+Copy: ${smOf(ex.e.emp) ? smOf(ex.e.emp).name : 'Service Manager'} (Service Manager)` : '';
+  return `<div class="head"><div><h1>Reminders</h1><p>Emails go to the employee and their Service Manager 1 day before the due date, and the day after if the module isn't finished.</p></div></div>
+  <div class="split">
+    <section class="panel"><h2>Scheduled</h2>${upcoming.length ? `<div class="tablewrap"><table><thead><tr><th>Sends</th><th>Type</th><th>Module</th><th>To</th></tr></thead><tbody>${upcoming.map(row).join('')}</tbody></table></div>` : '<div class="empty">Nothing scheduled.</div>'}
+      <p class="small muted">A day-after reminder is cancelled automatically if the module is finished first.</p>
+      <h2>Sent</h2>${sent.length ? `<div class="tablewrap"><table><thead><tr><th>Sent</th><th>Type</th><th>Module</th><th>To</th></tr></thead><tbody>${sent.map(row).join('')}</tbody></table></div>` : '<div class="empty">None sent yet.</div>'}</section>
+    <section class="panel"><h2>Example email</h2><div class="email"><div class="eh">Fleetspan University<span>Reminder</span></div><div class="eb">${esc(sample)}</div></div></section>
+  </div>`;
+}
+
+function vModules(){
+  if (S.mod) {
+    const m = M(S.mod);
+    const tcount = t => m.items.filter(i => i.type === t).length;
+    return `<div><button class="btn ghost" type="button" data-act="modclose">← All modules</button></div>
+    <div class="head"><div><span class="tag">${esc(roleLabel(m))} · ${tierLabel(m)} · Version ${m.version}</span><h1 style="margin-top:6px">${esc(m.title)}</h1><p>${tcount('step')} steps · ${tcount('quiz')} quiz questions · ${tcount('signoff')} hands-on check · Passing score 80% · ${m.days} days to complete</p></div>
+      <button class="btn ${m.status === 'Published' ? '' : 'primary'}" type="button" data-act="togglepub" data-id="${m.id}">${m.status === 'Published' ? 'Move back to draft' : 'Publish'}</button></div>
+    ${m.why ? `<div class="callout info"><b>Why it matters</b><span>${rich(m.why)}</span></div>` : ''}
+    ${vidBlock(m, 'Video', '')}
+    <section class="panel"><h2>Items</h2>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Type</th><th>Content</th></tr></thead><tbody>
+      ${m.items.map((it,i) => `<tr><td class="mono">${i + 1}</td><td><span class="tag">${it.type === 'step' ? 'Step' : it.type === 'quiz' ? 'Quiz' : 'Hands-on'}</span></td><td>${it.type === 'quiz' ? esc(it.q) : rich(it.text)}${it.type === 'quiz' ? `<div class="small muted">Answer: ${esc(it.options[it.answer])}</div>` : ''}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="fieldgrid">
+        <div class="field"><label for="ni_type">Add item</label><select id="ni_type"><option value="step">Step</option><option value="signoff">Hands-on check</option></select></div>
+        <div class="field" style="grid-column:span 2"><label for="ni_text">Text</label><input type="text" id="ni_text" placeholder="e.g. Attach photos to the inspection"></div>
+      </div>
+      <div class="row"><button class="btn" type="button" data-act="additem" data-id="${m.id}">Add item</button></div>
+    </section>
+    ${m.items.some(i => i.type === 'quiz') ? `<section class="panel"><h2>Quiz preview</h2><p class="small muted">What the employee sees. Each question is a dropdown; 80% to pass.</p><form>${quizFields(m.items.filter(i => i.type === 'quiz'), 'pv' + m.id, false)}</form></section>` : ''}`;
+  }
+  return `<div class="head"><div><h1>Modules</h1><p>Only admins create and edit modules. Only published modules can be assigned.</p></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Module</th><th>Job roles</th><th>Group</th><th class="num">Items</th><th class="num">Enrolled</th><th>Status</th></tr></thead><tbody>
+  ${[...DB.modules].sort((a, b) => (a.allEmployees ? -1 : 0) - (b.allEmployees ? -1 : 0) || roleLabel(a).localeCompare(roleLabel(b)) || modNum(a) - modNum(b)).map(m => `<tr class="click" data-act="modopen" data-id="${m.id}"><td><b>${esc(m.title)}</b></td><td>${esc(roleLabel(m))}</td><td>${tierLabel(m)}</td><td class="num">${m.items.length}</td><td class="num">${DB.enr.filter(e => e.mod === m.id).length}</td><td>${m.status === 'Published' ? '<span class="pill s-completed">Published</span>' : '<span class="pill s-notstarted">Draft</span>'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function vRoster(){
+  return `<div class="head"><div><h1>Roster</h1><p>Microsoft confirms who someone is. This roster decides what they can do. People are deactivated, never deleted, so their training history stays.</p></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Job role</th><th>Access level</th><th>Location</th><th>Reports to</th><th>Active</th></tr></thead><tbody>
+  ${DB.people.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.role)}</td><td><select id="acc_${p.id}" data-access="${p.id}" aria-label="Access level for ${esc(p.name)}" ${p.id === S.viewer ? 'disabled' : ''}>${['Admin','Manager','Reviewer','Employee'].map(a => `<option ${a === p.access ? 'selected' : ''}>${a}</option>`).join('')}</select></td><td>${esc(p.loc)}</td><td>${esc(p.mgr ? P(p.mgr).name : '—')}</td><td><input type="checkbox" id="act_${p.id}" data-active="${p.id}" ${p.active ? 'checked' : ''} ${p.id === S.viewer ? 'disabled' : ''} aria-label="Active"></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function vAudit(){
+  return `<div class="head"><div><h1>Audit log</h1><p>Sign-offs, in-person training, due date changes, access changes and status escalations.</p></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>By</th><th>What changed</th></tr></thead><tbody>
+  ${DB.audit.map(a => `<tr><td class="mono">${fmt(a.date)}</td><td>${esc(a.who)}</td><td>${esc(a.what)} ${a.internal ? '<span class="tag internal">Internal</span>' : ''}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ---------- customer onboarding (reads the onboarding page's saved data) ---------- */
+const OB_KEY = 'fleetspan-onboarding-demo-v1';
+function obAccts(){
+  let st = null; try { st = JSON.parse(localStorage.getItem(OB_KEY)); } catch (e) {}
+  if (!st) { obLoad(); return []; }
+  return Object.keys(st).filter(k => /^accounts\/[^/]+$/.test(k)).map(k => ({id:k.split('/')[1], ...st[k]}));
+}
+function obTargets(){ let t = {}; try { t = (JSON.parse(localStorage.getItem(OB_KEY)) || {})['settings/targets'] || {}; } catch (e) {} return {sales:24, finance:24, entry:24, ...t}; }
+function obLoad(){
+  if (S.obLoading) return; S.obLoading = true;
+  const f = document.createElement('iframe'); f.hidden = true; f.src = 'onboarding.html';
+  f.onload = () => setTimeout(() => { f.remove(); S.obLoading = false; render(); }, 400);
+  document.body.appendChild(f);
+}
+function obWaiting(a){
+  const s = a.signoffs || {}, t = obTargets(), at = x => (x && x.at) || a.submittedAt;
+  if (a.status === 'Submitted') return {team:'Sales', since:a.submittedAt, target:t.sales};
+  if (a.status === 'Sales signed off') return {team:'Finance', since:at(s.sales), target:t.finance};
+  if (a.status === 'Finance signed off') return {team:'Fullbay entry', since:at(s.finance), target:t.entry};
+  if (a.status === 'Entered in Fullbay') return {team:'Hand off to Ops', since:at(s.entered), target:t.entry};
+  if (a.status === 'Returned to customer') { const r = (a.returns || []).slice(-1)[0]; return {team:'Customer (returned)', since:r ? r.at : a.submittedAt}; }
+  if (a.status === 'Invited' || a.status === 'In progress') return {team:'Customer', since:a.invitedAt};
+  return null;
+}
+function obAge(ms){ if (!ms || ms < 0) return '—'; const h = ms / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + ' min' : h < 24 ? h.toFixed(1) + ' h' : (h / 24).toFixed(1) + ' days'; }
+function obDate(t){ return t ? new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', year:'numeric'}).format(new Date(t)) : '—'; }
+function vOnboarding(){
+  const all = obAccts(), now = Date.now();
+  if (!all.length) return `<div class="head"><div><h1>Customer onboarding</h1><p>Loading customer onboarding…</p></div></div>`;
+  const open = all.filter(a => a.status !== 'Handed to Ops').map(a => ({a, w:obWaiting(a)}));
+  const late = x => x.w && x.w.target && (now - x.w.since) / 36e5 > x.w.target;
+  const withCust = open.filter(x => ['Invited','In progress','Returned to customer'].includes(x.a.status));
+  const inReview = open.filter(x => !withCust.includes(x));
+  const lateN = open.filter(late).length;
+  const kpi = (v, l, sub, cls) => `<div class="kpi ${cls || ''}"><span class="v mono ${cls ? '' : 'plain'}">${v}</span><span class="l">${l}</span><span class="s">${sub}</span></div>`;
+  const row = x => `<tr><td><strong>${esc(x.a.company)}</strong></td><td><span class="tag">${esc(x.a.status)}</span></td><td ${late(x) ? 'style="color:var(--bad);font-weight:700"' : ''}>${x.w ? esc(x.w.team) + ' · ' + obAge(now - x.w.since) + (late(x) ? ' · past target' : '') : '—'}</td><td class="mono">${obDate(x.a.invitedAt)}</td><td>${esc((x.a.invite || {}).name || '')}</td></tr>`;
+  const table = (list, empty) => list.length ? `<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Status</th><th>Waiting on</th><th>Invited</th><th>Customer contact</th></tr></thead><tbody>${list.sort((p, q) => (late(q) - late(p)) || ((p.w || {}).since || 0) - ((q.w || {}).since || 0)).map(row).join('')}</tbody></table></div>` : `<div class="empty">${empty}</div>`;
+  return `<div class="head"><div><h1>Customer onboarding</h1><p>New customers who haven't been handed to Ops yet. Oldest and past-target first.</p></div><a class="btn primary" href="onboarding.html#dashboard" target="_blank" rel="noopener">Open onboarding portal</a></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0">
+    ${kpi(open.length, 'Pending customers', 'Not handed to Ops yet')}
+    ${kpi(inReview.length, 'In review', 'With Sales, Finance or Fullbay entry')}
+    ${kpi(withCust.length, 'With customer', 'Invited, filling out, or returned')}
+    ${kpi(lateN, 'Past target', 'Waiting longer than the team target', lateN ? 'alert' : '')}
+  </div>
+  <h2 style="margin:22px 0 10px">In review</h2>${table(inReview, 'Nothing waiting on our team.')}
+  <h2 style="margin:22px 0 10px">Waiting on the customer</h2>${table(withCust, 'No customers are filling out forms right now.')}
+  <p class="small muted" style="margin-top:14px">${all.length - open.length} customer${all.length - open.length === 1 ? '' : 's'} already handed to Ops. Demo data comes from the onboarding portal in this browser.</p>`;
+}
+window.addEventListener('storage', e => { if (e.key === OB_KEY) render(); });
+
+const VIEWS = {mytraining:vMyTraining, player:vPlayer, queue:vQueue, dashboard:vDashboard, team:vTeam, detail:vDetail, enroll:vEnroll, reminders:vReminders, modules:vModules, roster:vRoster, audit:vAudit, onboarding:vOnboarding};
+
+function render(){
+  if (!allowed(S.view)) { S.view = homeFor(); }
+  const sel = document.getElementById('viewer');
+  const opts = [['dana','Admin'],['marcus','Service Manager'],['priya','Service Manager'],['gus','Reviewer'],['luis','Tech'],['jake','Tech'],['riley','New Tech'],['kelly','Service Advisor'],['ray','Parts']];
+  sel.innerHTML = opts.map(([id,t]) => `<option value="${id}" ${id === S.viewer ? 'selected' : ''}>${t} · ${esc(P(id).name)}</option>`).join('');
+  renderNav();
+  document.getElementById('main').innerHTML = `<div class="wrap">${VIEWS[S.view]()}</div>`;
+  filterMods();
+}
+function flash(msg){ const f = document.getElementById('flash'); f.textContent = msg; f.hidden = false; clearTimeout(S.flashT); S.flashT = setTimeout(() => { f.hidden = true; }, 3200); }
+
+/* ---------- actions ---------- */
+const ACT = {
+  modall: () => { S.modAll = !S.modAll; filterMods(); return 'keep'; },
+  go: d => { S.view = d.v; S.mod = null; window.scrollTo(0,0); },
+  vidfull: d => { const v = document.querySelectorAll('video.vid')[+d.i || 0]; if (!v) return 'keep'; const f = v.requestFullscreen || v.webkitRequestFullscreen; try { if (f) f.call(v).catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (err) { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } v.play && v.play().catch(() => {}); return 'keep'; },
+  open: d => { S.view = 'player'; S.enr = d.id; S.quiz = null; window.scrollTo(0,0); },
+  detail: d => { const e = E(d.id); if (e.emp === S.viewer) { S.view = 'player'; } else { S.view = 'detail'; } S.enr = d.id; window.scrollTo(0,0); },
+  reset: () => { seed(); S.view = homeFor(); S.mod = null; flash('Demo data reset.'); },
+  pass: d => { const e = E(d.id), p = P(e.emp), m = M(e.mod); const note = (document.getElementById('note_' + e.id) || {}).value || '';
+    e.handsOn = true; e.note = null; const fin = maybeComplete(e);
+    log(`Hands-on check passed for ${p.name}: ${m.title}${note ? '. Note: ' + note : ''}`);
+    flash(fin ? `${p.name} completed ${m.title}.` : `Sign-off recorded for ${p.name}.`); },
+  needswork: d => { const e = E(d.id), p = P(e.emp), m = M(e.mod); const note = (document.getElementById('note_' + e.id) || {}).value.trim();
+    if (!note) { flash('Add a note so the employee knows what to work on.'); return; }
+    e.note = note; log(`Hands-on check marked needs work for ${p.name}: ${m.title}. Note: ${note}`);
+    flash(`Marked needs work. ${p.name.split(' ')[0]} will see your note.`); },
+  smsign: d => { const e = E(d.id), p = P(e.emp), m = M(e.mod);
+    e.smSign = e.ip; const fin = maybeComplete(e);
+    log(`Service Manager sign-off for ${p.name}: ${m.title}. Can complete all tasks without assistance.`);
+    flash(fin ? `${p.name} completed ${m.title}.` : `Sign-off recorded. ${p.name.split(' ')[0]} still needs to pass the fresh quiz.`); },
+  logip: d => { const e = E(d.id), p = P(e.emp), m = M(e.mod);
+    e.ip += 1; log(`Logged in-person training #${e.ip} for ${p.name}: ${m.title}`);
+    flash(`In-person training #${e.ip} logged. ${p.name.split(' ')[0]} can now take a fresh quiz.`); },
+  extend: d => { const e = E(d.id), days = +document.getElementById('ext_days').value, reason = document.getElementById('ext_reason').value.trim();
+    if (!reason) { flash('Enter a reason for the extension.'); return; }
+    const old = e.due; e.due = addDays(e.due, days);
+    log(`Extended due date for ${P(e.emp).name}: ${M(e.mod).title}, ${fmt(old)} → ${fmt(e.due)}. Reason: ${reason}`);
+    flash(`New due date: ${fmt(e.due)}.`); },
+  doenroll: () => { const plan = enrollPlan(), f = S.ef;
+    plan.rows.forEach(({p, m, due}) => { const sm = smOf(p.id); DB.enr.push({id:'e' + (DB.enr.length + 1) + '_' + p.id + '_' + m.id, emp:p.id, mod:m.id, assigned:TODAY, due, reviewer:f.reviewer || (sm ? sm.id : S.viewer), so:'', stepsDone:[], attempts:[], ip:0, smSign:0, handsOn:false, done:null}); });
+    const what = plan.isLevel ? `${LEVEL_NAME[plan.level]} (${plan.chosen.length} modules)` : M(f.what).title;
+    log(`Enrolled ${plan.people.map(p => p.name).join(', ')} in ${what}: ${plan.rows.length} enrollments`);
+    S.ef.picks = []; flash(`Enrolled ${plan.people.length} ${plan.people.length === 1 ? 'person' : 'people'} in ${what}.`); },
+  device: d => { const e = E(d.id); e.device = d.dev; },
+  saveso: d => { const e = E(d.id), n = soNeed(e);
+    const vals = Array.from({length: n}, (_, i) => document.getElementById('so_' + e.id + '_' + i).value.trim());
+    const filled = vals.filter(Boolean);
+    if (new Set(filled).size !== filled.length) { flash('Each SO number must be different.'); return; }
+    e.so = filled.join(', ');
+    if (filled.length < n) { flash(`Saved ${filled.length} of ${n}. Enter all ${n} SO numbers to unlock the quiz.`); return; }
+    log(`${P(e.emp).name} entered SO ${e.so} for ${M(e.mod).title}`); flash(n === 1 ? 'SO number saved. The quiz is unlocked.' : `All ${n} SO numbers saved. The quiz is unlocked.`); },
+  saveent: d => { const e = E(d.id), en = ENT(e);
+    e.entry = Array.from({length: en.rows}, (_, r) => en.fields.map((f, c) => document.getElementById('en_' + e.id + '_' + r + '_' + c).value.trim()));
+    const n = entFilled(e);
+    e.so = e.entry.filter(row => row.every(Boolean)).map(row => row.map((v, c) => en.fields[c].type === 'date' ? fmt(v) : v).join(en.fields.length === 2 && en.fields.every(f => f.type === 'date') ? ' – ' : ' · ')).join('; ');
+    if (en.fields.length === 2 && en.fields.every(f => f.type === 'date') && e.entry[0][0] && e.entry[0][1] && e.entry[0][1] < e.entry[0][0]) { e.entry = []; e.so = ''; flash('The end date must be on or after the start date.'); return; }
+    if (n < en.rows) { flash(`Saved ${n} of ${en.rows}. Fill in every entry to unlock the quiz.`); return; }
+    log(`${P(e.emp).name} entered ${en.title.toLowerCase()} for ${M(e.mod).title}: ${e.so}`); flash('Entries saved. The quiz is unlocked.'); },
+  modopen: d => { S.mod = d.id; },
+  modclose: () => { S.mod = null; },
+  togglepub: d => { const m = M(d.id); m.status = m.status === 'Published' ? 'Draft' : 'Published'; log(`${m.status === 'Published' ? 'Published' : 'Moved to draft'}: ${m.title}`); flash(`${m.title} is now ${m.status.toLowerCase()}.`); },
+  additem: d => { const m = M(d.id), type = document.getElementById('ni_type').value, text = document.getElementById('ni_text').value.trim();
+    if (!text) { flash('Type the item text first.'); return; }
+    const at = type === 'step' ? m.items.filter(i => i.type === 'step').length : m.items.length;
+    m.items.splice(at, 0, {type, text}); m.version += 1; log(`Added ${type === 'step' ? 'a step' : 'a hands-on check'} to ${m.title} (now version ${m.version})`); flash('Item added.'); }
+};
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return;
+  const fn = ACT[t.dataset.act]; if (!fn) return;
+  if (fn(t.dataset) !== 'keep') render();
+});
+
+document.addEventListener('input', ev => { if (ev.target.id === 'modq') { S.modQ = ev.target.value; filterMods(); } });
+
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'viewer') { S.viewer = t.value; S.view = homeFor(); S.mod = null; S.ef = null; S.quiz = null; render(); window.scrollTo(0,0); return; }
+  if (t.dataset.step !== undefined) {
+    const e = E(t.dataset.id), i = +t.dataset.step;
+    e.stepsDone = t.checked ? [...new Set([...e.stepsDone, i])] : e.stepsDone.filter(x => x !== i);
+    render(); return;
+  }
+  if (t.dataset.ef) { S.ef[t.dataset.ef] = t.value; if (t.dataset.ef === 'what') { S.ef.skip = []; S.ef.dueSet = {}; if (!t.value.startsWith('level:')) S.ef.due = addDays(TODAY, M(t.value).days); } render(); return; }
+  if (t.dataset.due) { S.ef.dueSet = {...(S.ef.dueSet || {}), [t.dataset.due]: t.value}; render(); return; }
+  if (t.dataset.skip) { const id = t.dataset.skip; S.ef.skip = t.checked ? S.ef.skip.filter(x => x !== id) : [...S.ef.skip, id]; render(); return; }
+  if (t.dataset.pick) { const id = t.dataset.pick; S.ef.picks = t.checked ? [...S.ef.picks, id] : S.ef.picks.filter(x => x !== id); render(); return; }
+  if (t.dataset.access) { const p = P(t.dataset.access), old = p.access; p.access = t.value; log(`Changed access level for ${p.name}: ${old} → ${p.access}`); flash(`${p.name} is now ${p.access}.`); render(); return; }
+  if (t.dataset.active) { const p = P(t.dataset.active); p.active = t.checked; log(`${p.active ? 'Reactivated' : 'Deactivated'} ${p.name}. Training history kept.`); flash(`${p.name} ${p.active ? 'reactivated' : 'deactivated'}.`); render(); return; }
+});
+
+document.addEventListener('submit', ev => {
+  if (ev.target.id !== 'quizForm') return;
+  ev.preventDefault();
+  const e = E(ev.target.dataset.id), m = M(e.mod), qs = m.items.filter(i => i.type === 'quiz');
+  const fd = new FormData(ev.target);
+  if (qs.some((q,i) => !fd.get('q' + i))) { flash('Answer every question before submitting.'); return; }
+  const right = qs.filter((q,i) => +fd.get('q' + i) === q.answer).length;
+  const score = Math.round(right / qs.length * 100), pass = score >= 80;
+  const missed = qs.map((q,i) => [i, +fd.get('q' + i)]).filter(([i, pick]) => pick !== qs[i].answer);
+  e.attempts.push({phase:e.ip, score, date:TODAY, missed});
+  const sm = smOf(e.emp), smName = sm ? sm.name : 'your Service Manager', p = P(e.emp);
+  const used = phaseAtt(e, e.ip).length, limit = e.ip === 0 ? 2 : 1;
+  let msg;
+  if (pass) {
+    const fin = maybeComplete(e);
+    msg = fin ? 'Module complete.' : e.ip === 0 ? `Next: ${P(e.reviewer) ? P(e.reviewer).name : 'your reviewer'} watches you do the task live and signs off.` : `Next: ${smName} signs off that you can do every task without help.`;
+  } else if (used < limit) {
+    msg = `You need 80% to pass. You have ${limit - used} attempt left. Review the steps, then try again.`;
+  } else if (e.ip < 2) {
+    msg = `That was your last attempt for now. ${smName} will schedule in-person training with you.`;
+    log(`${p.name} scored below 80% on ${m.title} (${phaseAtt(e, e.ip).map(a => a.score + '%').join(', ')}). Status set to Needs in-person training. ${p.name} and ${smName} notified.`);
+  } else {
+    msg = `Please see ${smName} about next steps.`;
+    log(`${p.name} failed the quiz after the second in-person training (${score}%). Status set to Final attempt failed. ${smName} and admins notified.`, true);
+  }
+  const reveal = pass || used >= limit;
+  S.quiz = {id:e.id, score, pass, msg, reveal, missed: missed.map(([i, pick]) => ({n: i + 1, q: qs[i].q, pick: qs[i].options[pick], right: qs[i].options[qs[i].answer]}))};
+  render(); window.scrollTo(0,0);
+});
+
+render();
+</script>
+
+</body>
+</html>
