@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fleetspan Customer Onboarding (Demo)</title>
+<title>Fleetspan Customer Onboarding</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A new and current customer onboarding portal and admin console for a fleet repair company. Customers complete a guided multi-step form with tooltips, save and invite colleagues, then rate the experience. Staff review submissions, record time-stamped sign-offs, export import files and track time to value and satisfaction on a dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,7 +207,7 @@ const NEW_STEPS = [
     {k:'isFleet', l:'Are you a fleet customer?', type:'choice', opts:YN, req:1, tip:["Whether you run commercial vehicles (trucks, trailers, buses or service vehicles) under your company name.", "Fleet accounts get your USDOT number on file and fleet-specific setup."]},
     {k:'dot', l:'USDOT number', type:'digits', req:d=>d.isFleet==='Yes', show:d=>d.isFleet==='Yes', tip:["Your USDOT number, up to 8 digits. It's on your truck doors and on the FMCSA SAFER website.", "We keep it on your account so compliance paperwork and inspections tie to the right company."]}
   ]},
-  {id:'locations', t:'Locations', mins:3, intro:'Where your business is, and where your units are usually serviced.', fields:[
+  {id:'locations', t:'Locations & units', mins:4, intro:'Where your business is, where your units are usually serviced, and (optional) a list of your units.', fields:[
     {k:'_h1', type:'heading', l:'Physical address'},
     ...ADDR('phys', true),
     {k:'_h2', type:'heading', l:'Where repairs normally happen'},
@@ -245,7 +245,7 @@ const NEW_STEPS = [
 const UPDATE_STEPS = [
   {id:'start', t:'Before you start', mins:1},
   {id:'company', t:'Company details', mins:2, intro:'We pulled this from your account. Check it and fix anything that has changed.', fields:NEW_STEPS[1].fields},
-  {id:'locations', t:'Locations', mins:3, intro:'Check your addresses. Have a lot of locations? Use the location template instead of typing them in.', fields:[...NEW_STEPS[2].fields.slice(0, 7), {k:'verifyPhys', type:'confirm', l:'I have checked our physical address and it is correct', req:1}, ...NEW_STEPS[2].fields.slice(7)], extra:'locations'},
+  {id:'locations', t:'Locations & units', mins:4, intro:'Check your addresses. Have a lot of locations or units? Use our templates instead of typing them in.', fields:[...NEW_STEPS[2].fields.slice(0, 7), {k:'verifyPhys', type:'confirm', l:'I have checked our physical address and it is correct', req:1}, ...NEW_STEPS[2].fields.slice(7)], extra:'locations'},
   {id:'contacts', t:'Contacts', mins:3, intro:'Check your contacts, add new people and remove anyone who has left. Each person needs at least one role and at least one thing they receive.', extra:'contacts'},
   {id:'notes', t:'Notes', mins:1, intro:'Optional, and read by the person updating your account.', fields:NEW_STEPS[6].fields},
   {id:'review', t:'Review & submit', mins:1}
@@ -297,6 +297,23 @@ const SAMPLE_FULLBAY = [
 ];
 const LOC_T = ['Location Name','Address Line 1','Address Line 2','City','State','Zip/Postal Code','Country','Special Instructions','Default Service Location (Yes/No)'];
 const CON_T = () => ['First Name','Last Name','Email','Office Phone','Cell Phone','Role','Department','Position','Preferred Contact (Email/Phone/Text)','OK to Text (Yes/No)', ...ROLES.map(([, l]) => l + ' (Yes/No)'), ...RECEIVES.map(([, l]) => l + ' (Yes/No)')];
+const UNIT_T = ['Unit Number','VIN','Year','Make','Model','Unit Type','License Plate','Plate State','Odometer','Engine Hours','Location Name','Notes'];
+const FILEKEY = {locations:'locationsFile', contacts:'contactsFile', units:'unitsFile'};
+const TPLH = k => k === 'locations' ? LOC_T : k === 'units' ? UNIT_T : CON_T();
+const REQH = k => k === 'units' ? ['Unit Number','VIN'] : TPLH(k).slice(0, 3);
+function unitRows(objs) {
+  const seen = new Set(), yr = new Date().getFullYear() + 1;
+  return objs.slice(0, 1000).map(o => {
+    const u = {unit:o['Unit Number'], vin:String(o['VIN'] || '').replace(/\s/g, '').toUpperCase(), year:o['Year'], make:o['Make'], model:o['Model'], type:o['Unit Type'], plate:o['License Plate'], plateState:String(o['Plate State'] || '').toUpperCase(), odometer:String(o['Odometer'] || '').replace(/,/g, ''), hours:String(o['Engine Hours'] || '').replace(/,/g, ''), location:o['Location Name'], notes:o['Notes']};
+    const p = [];
+    if (!u.unit) p.push('unit number missing');
+    else { const k = String(u.unit).toLowerCase(); if (seen.has(k)) p.push('unit number used twice'); seen.add(k); }
+    if (u.vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(u.vin)) p.push('VIN should be 17 letters and numbers (no I, O or Q)');
+    if (u.year && !(/^\d{4}$/.test(u.year) && +u.year >= 1950 && +u.year <= yr)) p.push('year looks wrong');
+    if (p.length) u.problem = p.join('; ');
+    return u;
+  });
+}
 const yesish = v => /^(y|yes|true|x|1)$/i.test(String(v ?? '').trim());
 const normH = h => String(h || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 function parseCSV(text) {
@@ -314,7 +331,7 @@ function parseCSV(text) {
 }
 function loadXLSX() { return window.XLSX ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = res; sc.onerror = () => rej(new Error('load')); document.head.appendChild(sc); }); }
 async function readTable(file) {
-  if (/\.xlsx?$/i.test(file.name)) { await loadXLSX(); const wb = XLSX.read(await file.arrayBuffer()); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:''}); }
+  if (/\.xlsx$/i.test(file.name)) { await loadXLSX(); const wb = XLSX.read(await file.arrayBuffer()); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:''}); }
   return parseCSV((await file.text()).replace(/^﻿/, ''));
 }
 function rowsToObjs(rows, headers) {
@@ -330,13 +347,14 @@ function locRows(objs) {
     return l;
   });
 }
-function conRows(objs) {
+function conRows(objs, needPhone) {
   const H = CON_T(); let defSeen = false;
   return objs.slice(0, 1000).map(o => {
     const c = {first:o[H[0]], last:o[H[1]], email:o[H[2]], phone:o[H[3]], cell:o[H[4]], role:o[H[5]], dept:o[H[6]], position:o[H[7]], pref:o[H[8]], text:yesish(o[H[9]]) ? 'Yes' : 'No', roles:{}};
     [...ROLES, ...RECEIVES].forEach(([r], k) => { c.roles[r] = yesish(o[H[10 + k]]); });
     const p = [];
     if (!c.first || !c.last) p.push('name missing');
+    if (needPhone && !String(c.phone || '').replace(/\D/g, '') && !String(c.cell || '').replace(/\D/g, '')) p.push('no office or cell phone');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email || '')) p.push('email missing or invalid');
     if (!ROLES.some(([r]) => c.roles[r])) p.push('no role chosen');
     if (!RECEIVES.some(([r]) => c.roles[r])) p.push('nothing chosen to receive');
@@ -391,9 +409,17 @@ function validate(i, d = acct.data) {
   const s = STEPS[i], e = {};
   (s.fields || []).forEach(f => { const m = checkField(f, d); if (m) e[f.k] = m; });
   const upd = acct && acct.type === 'update';
-  if (s.extra === 'contacts' && upd) {
-    if (d.contactsFile) d.contactsFile.rows.forEach((r, j) => { if (r.problem) e['cf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
-    else {
+  if (s.extra === 'contacts' && d.contactsFile) {
+    const rs = d.contactsFile.rows;
+    rs.forEach((r, j) => { if (r.problem) e['cf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
+    if (!rs.length) e._contacts = 'Your file has no contacts in it.';
+    if (!upd) {
+      ROLES.forEach(([r, l]) => { if (!rs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Your file: mark who ' + l.toLowerCase() + '.'; });
+      if (!rs.some(c => c.roles && c.roles.default)) e.role_default = 'Your file: mark one default approver.';
+      if (!rs.some(c => c.roles && c.roles.invoices)) e.role_invoices = 'Your file: mark at least one person to receive invoices.';
+    }
+  } else if (s.extra === 'contacts' && upd) {
+    {
       const cs = d.contacts || [];
       if (!cs.length) e._contacts = 'Add at least one contact, or upload the contacts template.';
       cs.forEach((c, j) => {
@@ -413,7 +439,8 @@ function validate(i, d = acct.data) {
     if (!cs.some(c => c.roles && c.roles.default)) e.role_default = 'Choose one default approver.';
     if (!cs.some(c => c.roles && c.roles.invoices)) e.role_invoices = 'Choose at least one person to receive invoices.';
   }
-  if (s.extra === 'locations' && upd && d.locationsFile) d.locationsFile.rows.forEach((r, j) => { if (r.problem) e['lf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
+  if (s.extra === 'locations' && d.unitsFile) d.unitsFile.rows.forEach((r, j) => { if (r.problem) e['uf'+j] = 'Uploaded unit row ' + (j + 2) + ': ' + r.problem; });
+  if (s.extra === 'locations' && d.locationsFile) d.locationsFile.rows.forEach((r, j) => { if (r.problem) e['lf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
   else if (s.extra === 'locations') (d.extraLocs||[]).forEach((x, j) => ['name','line1','city','state','zip'].forEach(k => { if (!x[k]) e['x'+j+'_'+k] = 'Required.'; }));
   return e;
 }
@@ -457,7 +484,7 @@ function portalHtml() {
   else if (s.id === 'review') body = reviewHtml();
   else {
     body = `<div class="grid">${(s.fields||[]).map(f => fieldHtml(f, d)).join('')}</div>`;
-    if (s.extra === 'locations') body += extraLocsHtml();
+    if (s.extra === 'locations') body += extraLocsHtml() + unitsHtml();
     if (s.extra === 'contacts') body += contactsHtml();
   }
   const ret = a.status === 'Returned to customer' && a.returns && a.returns.length ? `<div class="banner warn"><strong>We need a few changes.</strong> ${esc(a.returns[a.returns.length-1].comment)}<div class="small mute">Sent ${esc(ts(a.returns[a.returns.length-1].at))}. Update your answers, then submit again from Review & submit.</div></div>` : '';
@@ -485,29 +512,37 @@ function startHtml() {
 `;
 }
 function extraLocsHtml() {
-  const xs = acct.data.extraLocs || [], upd = acct.type === 'update', file = upd && acct.data.locationsFile;
+  const xs = acct.data.extraLocs || [], upd = acct.type === 'update', file = acct.data.locationsFile;
   const cards = file ? '<div class="banner small">Your uploaded file replaces the list of other locations. Remove the file to edit locations one by one.</div>' : xs.map((x, j) => `<div class="sub"><div class="grid">${[
     {k:'name', l:'Location name', req:1},{k:'line1', l:'Street address', req:1},{k:'city', l:'City', req:1, half:1},{k:'state', l:'State / province', type:'select', opts:STATES, req:1, half:1},{k:'zip', l:'Zip / postal code', type:'zip', req:1, half:1},{k:'notes', l:'Special instructions', half:1}
   ].map(f => fieldHtml(f, x, 'x'+j+'_', 'x'+j+'_'+f.k)).join('')}</div><button type="button" class="link" data-act="rmloc" data-i="${j}">Remove this location</button></div>`).join('') + '<button type="button" class="sec" data-act="addloc">Add a location</button>';
-  return `<div class="f" style="margin-top:18px"><h3>Other yards or service locations</h3><p class="small mute">${upd ? 'These are the other locations we have on file. Edit, remove or add any.' : 'Optional. Add any other place our techs may service your units.'}</p>${cards}${upd ? bulkHtml('locations') : ''}</div>`;
+  return `<div class="f" style="margin-top:18px"><h3>Other yards or service locations</h3><p class="small mute">${upd ? 'These are the other locations we have on file. Edit, remove or add any.' : 'Optional. Add any other place our techs may service your units, one by one or with the template below.'}</p>${cards}${bulkHtml('locations')}</div>`;
+}
+function unitsHtml() {
+  return `<div class="f" style="margin-top:18px"><h3>Your units</h3><p class="small mute">Optional. Send us your trucks, trailers and equipment so they are ready on your first work order.</p>${bulkHtml('units')}</div>`;
 }
 function bulkHtml(kind) {
-  const f = acct.data[kind === 'locations' ? 'locationsFile' : 'contactsFile'], what = kind;
+  const f = acct.data[FILEKEY[kind]], what = kind, upd = acct.type === 'update';
   const bad = f ? f.rows.filter(r => r.problem).length : 0;
-  return `<div class="sub" style="margin-top:14px"><h3>${kind === 'locations' ? 'Have a lot of locations?' : 'Updating a lot of contacts?'}</h3>
-  <p class="small">Download the template. It already lists the ${what} we have on file. Edit it in Excel, add or delete rows, then upload it here. One upload replaces the list above. CSV or Excel, up to 1,000 rows.</p>
-  <div class="opts"><button type="button" class="sec" data-act="tpl" data-kind="${kind}">Download ${what} template</button><label class="opt"><input type="file" accept=".csv,.xlsx,.xls" data-upload="${kind}"> Upload completed file</label></div>
+  const head = kind === 'locations' ? 'Have a lot of locations?' : kind === 'units' ? 'Upload your unit list' : (upd ? 'Updating a lot of contacts?' : 'Have a lot of contacts?');
+  const how = upd && kind !== 'units' ? `Download the template. It already lists the ${what} we have on file. Edit it in Excel, add or delete rows, then upload it here.` : `Download the template, fill it in with Excel, then upload it here.`;
+  const repl = kind === 'units' ? '' : ` One upload replaces the ${what} list above.`;
+  return `<div class="sub" style="margin-top:14px"><h3>${head}</h3>
+  <p class="small">${how}${repl} <strong>CSV or Excel (.xlsx) files only</strong>, up to 1,000 rows. Photos, screenshots and PDFs can't be read.</p>
+  <div class="opts"><button type="button" class="sec" data-act="tpl" data-kind="${kind}">Download ${what} template</button><label class="opt"><input type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-upload="${kind}"> Upload completed file</label></div>
   ${f ? `<div class="banner ${bad ? 'err' : 'ok'} small" style="margin-top:12px"><strong>${esc(f.name)}</strong>: ${f.rows.length} ${what} read. ${bad ? bad + ' need attention (marked below). Fix them in your file and upload it again.' : 'Everything looks complete.'} <button type="button" class="link" data-act="rmfile" data-kind="${kind}">Remove file</button></div>${previewTable(kind, f)}` : ''}</div>`;
 }
 function previewTable(kind, f) {
   const all = f.rows.map((r, i) => [r, i]), bad = all.filter(([r]) => r.problem).slice(0, 15), good = all.filter(([r]) => !r.problem).slice(0, Math.max(0, 6 - bad.length)), show = [...bad, ...good];
-  const cols = kind === 'locations'
+  const cols = kind === 'units'
+    ? [['Row', (r, i) => i + 2], ['Unit #', r => r.unit], ['VIN', r => r.vin], ['Vehicle', r => [r.year, r.make, r.model].filter(Boolean).join(' ')], ['Status', r => r.problem || 'OK']]
+    : kind === 'locations'
     ? [['Row', (r, i) => i + 2], ['Location', r => r.name], ['Address', r => [r.line1, r.city, r.state, r.zip].filter(Boolean).join(', ')], ['Status', r => r.problem || 'OK']]
     : [['Row', (r, i) => i + 2], ['Name', r => ((r.first || '') + ' ' + (r.last || '')).trim()], ['Email', r => r.email], ['Roles', r => [...ROLES, ...RECEIVES].filter(([k]) => r.roles[k]).map(([, l]) => l).join(', ')], ['Status', r => r.problem || 'OK']];
   return `<div class="scroll"><table class="stack"><thead><tr>${cols.map(([h]) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${show.map(([r, i]) => `<tr>${cols.map(([h, fn]) => `<td class="${h === 'Status' && r.problem ? 'late' : ''}">${esc(fn(r, i))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${f.rows.length > show.length ? `<p class="small mute">Showing ${show.length} of ${f.rows.length} rows${bad.length ? ', problems first' : ''}.</p>` : ''}`;
 }
 function contactsHtml() {
-  const cs = acct.data.contacts || [], upd = acct.type === 'update', file = upd && acct.data.contactsFile;
+  const cs = acct.data.contacts || [], upd = acct.type === 'update', file = acct.data.contactsFile;
   const roleErr = Object.keys(errs).filter(k => /^(role_|cr\d|cv\d)/.test(k)).map(k => errs[k]);
   const chip = (j, c, [r, l, t]) => `<span class="chipw"><label class="opt"><input type="checkbox" data-role="${r}" data-i="${j}" ${c.roles && c.roles[r] ? 'checked' : ''}>${esc(l)}</label>${tipHtml('r' + j + r, t)}</span>`;
   const group = (j, c, list, title) => `<div class="legend" style="margin-top:14px">${esc(title)}${upd ? ' <span class="req" aria-hidden="true">*</span>' : ''}</div><div class="roles">${list.map(x => chip(j, c, x)).join('')}</div>${list.map(([r, , t]) => tipBox('r' + j + r, t)).join('')}`;
@@ -516,7 +551,7 @@ function contactsHtml() {
   ${cs.length > 1 ? `<button type="button" class="link" data-act="rmc" data-i="${j}">Remove this contact${upd ? ' (they have left or no longer need access)' : ''}</button>` : ''}</div>`).join('')}
   <button type="button" class="sec" data-act="addc">Add another contact</button>`;
   return `${acct._notice ? `<div class="banner warn" role="status">${esc(acct._notice)}</div>` : ''}${errs._contacts ? `<div class="err">${esc(errs._contacts)}</div>` : ''}${roleErr.length ? `<div class="banner err small">${roleErr.map(esc).join('<br>')}</div>` : ''}
-  ${cards}${upd ? bulkHtml('contacts') : ''}`;
+  ${cards}${bulkHtml('contacts')}`;
 }
 function needHtml() {
   const live = acct.status === 'Handed to Ops';
@@ -524,7 +559,7 @@ function needHtml() {
 }
 const SHOW = d => [
   ['Company details', [['Name on invoices', d.invoiceName],['Legal name', d.legalName],['Main phone', d.mainPhone],['Cell', d.cellPhone],['Fleet customer', d.isFleet],['USDOT', d.isFleet==='Yes'?d.dot:'']], 'company'],
-  ['Locations', [['Physical address', addr(d,'phys')],['Usually serviced at', d.svcSame==='A different location' ? (d.svcName + ', ' + addr(d,'svc')) : 'Physical address'],['Special instructions', d.svcNotes],['Other locations', d.locationsFile ? d.locationsFile.rows.length + ' from uploaded file ' + d.locationsFile.name : (d.extraLocs||[]).map(x=>x.name).join(', ')]], 'locations'],
+  ['Locations', [['Physical address', addr(d,'phys')],['Usually serviced at', d.svcSame==='A different location' ? (d.svcName + ', ' + addr(d,'svc')) : 'Physical address'],['Special instructions', d.svcNotes],['Units', d.unitsFile ? d.unitsFile.rows.length + ' from uploaded file ' + d.unitsFile.name : ''],['Other locations', d.locationsFile ? d.locationsFile.rows.length + ' from uploaded file ' + d.locationsFile.name : (d.extraLocs||[]).map(x=>x.name).join(', ')]], 'locations'],
   ['Contacts', (d.contacts||[]).map(c => [((c.first||'')+' '+(c.last||'')).trim() || 'Unnamed', [c.email, c.phone||c.cell, [...ROLES, ...RECEIVES].filter(([r])=>c.roles&&c.roles[r]).map(([,l])=>l).join(', ')].filter(Boolean).join(' · ')]).concat(d.contactsFile ? [['Uploaded contacts', d.contactsFile.rows.length + ' from ' + d.contactsFile.name]] : []), 'contacts'],
   ['Repair approval & POs', [['PO to schedule', d.poSchedule],['PO on invoice', d.poInvoice],['Blanket PO', d.blanket==='Yes' ? d.blanketNo : d.blanket],['Pre-authorized per job', d.preauth!=null&&d.preauth!==''?'$'+String(d.preauth).replace(/[$]/g,''):'']], 'approval'],
   ['Billing & tax', [['Bills go to', d.billType==='Same as physical address' ? 'Physical address' : d.billType ? d.billType + ': ' + addr(d,'bill') : ''],['Invoice requirements', [...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; ')],['AP portal', d.apPortal],['Payment method', d.payMethod],['Statements', d.statement],['Tax exempt', d.taxExempt==='Yes' ? 'Yes, # ' + (d.taxNo||'') + (d.taxCert&&d.taxCert.name ? ', certificate: ' + d.taxCert.name : '') : d.taxExempt]], 'billing'],
@@ -613,10 +648,11 @@ function onPortalClick(e) {
   if (act === 'addloc') { (acct.data.extraLocs = acct.data.extraLocs || []).push({}); queueSave(); return rerender(); }
   if (act === 'rmloc') { acct.data.extraLocs.splice(+t.dataset.i, 1); queueSave(); return rerender(); }
   if (act === 'tpl') { const k = t.dataset.kind, d = acct.data, Y = b => b ? 'Yes' : 'No';
-    const body = k === 'locations' ? csv([LOC_T, ...(d.extraLocs || []).map(l => [l.name, l.line1, l.line2, l.city, l.state, l.zip, l.country || 'US', l.notes, l.def === 'Yes' ? 'Yes' : 'No'])])
+    const body = k === 'units' ? csv([UNIT_T, ...((d.unitsFile && d.unitsFile.rows) || []).map(u => [u.unit, u.vin, u.year, u.make, u.model, u.type, u.plate, u.plateState, u.odometer, u.hours, u.location, u.notes])])
+      : k === 'locations' ? csv([LOC_T, ...(d.extraLocs || []).map(l => [l.name, l.line1, l.line2, l.city, l.state, l.zip, l.country || 'US', l.notes, l.def === 'Yes' ? 'Yes' : 'No'])])
       : csv([CON_T(), ...(d.contacts || []).map(c => [c.first, c.last, c.email, c.phone, c.cell, c.role, c.dept, c.position, c.pref, c.text || 'No', ...[...ROLES, ...RECEIVES].map(([r]) => Y(c.roles && c.roles[r]))])]);
-    return saveFile(String(d.invoiceName || 'Our').replace(/[^A-Za-z0-9 _.-]/g, '') + (k === 'locations' ? ' Locations' : ' Contacts') + ' Template.csv', body); }
-  if (act === 'rmfile') { acct.data[t.dataset.kind === 'locations' ? 'locationsFile' : 'contactsFile'] = null; errs = {}; queueSave(); return rerender(); }
+    return saveFile(String(d.invoiceName || 'Our').replace(/[^A-Za-z0-9 _.-]/g, '') + (k === 'locations' ? ' Locations' : k === 'units' ? ' Units' : ' Contacts') + ' Template.csv', body); }
+  if (act === 'rmfile') { acct.data[FILEKEY[t.dataset.kind]] = null; errs = {}; queueSave(); return rerender(); }
   if (act === 'submit') return submit();
   if (act === 'csat') return sendCsat();
 }
@@ -933,7 +969,9 @@ function files(a) {
   const i = a.internal || {}, s = a.signoffs || {};
   const internal = csv([['Team','Setting','Value'], ...SALES_F.map(f => ['Sales', f.l, (i.sales||{})[f.k]]), ...FIN_F.filter(f=>f.k!=='certVerified'||d.taxExempt==='Yes').map(f => ['Finance', f.l, (i.finance||{})[f.k]]), ['Sign-off','Sales', s.sales ? nameOf(s.sales.by) + ', ' + ts(s.sales.at) : ''], ['Sign-off','Finance', s.finance ? nameOf(s.finance.by) + ', ' + ts(s.finance.at) : '']]);
   const base = (d.invoiceName || a.company || 'Customer').replace(/[^A-Za-z0-9 _.-]/g, '').trim() + (upd ? ' Update' : '');
-  return [[base + ' Customers Import.csv', customers], [base + ' Contacts Import.csv', contacts], [base + ' Addresses Import.csv', addresses], [base + ' Internal Settings.csv', internal]];
+  const out = [[base + ' Customers Import.csv', customers], [base + ' Contacts Import.csv', contacts], [base + ' Addresses Import.csv', addresses], [base + ' Internal Settings.csv', internal]];
+  if (d.unitsFile && d.unitsFile.rows.length) out.push([base + ' Units.csv', csv([['Customer', ...UNIT_T], ...d.unitsFile.rows.map(u => [d.invoiceName || a.company, u.unit, u.vin, u.year, u.make, u.model, u.type, u.plate, u.plateState, u.odometer, u.hours, u.location, u.notes])])]);
+  return out;
 }
 async function downloadFiles(a) {
   const fs = files(a);
@@ -1023,16 +1061,23 @@ document.addEventListener('input', e => {
   else if (t.dataset.k && (t.dataset.p === 's_' || t.dataset.p === 'f_') && t.type !== 'radio') onAdminInput(t);
 });
 async function handleUpload(t) {
-  const f = t.files[0]; if (!f) return; const kind = t.dataset.upload, H = kind === 'locations' ? LOC_T : CON_T();
+  const f = t.files[0]; if (!f) return; const kind = t.dataset.upload, H = TPLH(kind);
+  t.value = '';
   try {
+    if (!/\.(csv|xlsx)$/i.test(f.name)) throw new Error('type');
+    if (f.size > 5 * 1024 * 1024) throw new Error('size');
+    const b = new Uint8Array(await f.slice(0, 4096).arrayBuffer());
+    const sig = (...x) => x.every((v, i) => b[i] === v);
+    if (/\.xlsx$/i.test(f.name) ? !sig(0x50, 0x4B) : (b.includes(0) || sig(0x89, 0x50, 0x4E, 0x47) || sig(0xFF, 0xD8, 0xFF) || sig(0x47, 0x49, 0x46) || sig(0x25, 0x50, 0x44, 0x46) || sig(0x50, 0x4B))) throw new Error('type');
     const rows = await readTable(f);
     const found = (rows[0] || []).map(normH);
-    if (!H.slice(0, 3).every(h => found.includes(normH(h)))) throw new Error('headers');
+    if (!REQH(kind).every(h => found.includes(normH(h)))) throw new Error('headers');
     const objs = rowsToObjs(rows, H); if (!objs.length) throw new Error('empty');
-    acct.data[kind === 'locations' ? 'locationsFile' : 'contactsFile'] = {name:f.name, rows:kind === 'locations' ? locRows(objs) : conRows(objs), at:now()};
+    acct.data[FILEKEY[kind]] = {name:f.name, rows:kind === 'locations' ? locRows(objs) : kind === 'units' ? unitRows(objs) : conRows(objs, acct.type !== 'update'), at:now()};
     errs = {}; queueSave(true); rerender();
   } catch (x) {
-    showDlg(`<h2>We could not read that file</h2><p>${x && x.message === 'headers' ? 'The column headings do not match our template. Download the template, paste your information into it, and upload it again.' : x && x.message === 'empty' ? 'The file has headings but no rows.' : 'Upload a CSV or Excel file made from our template.'}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
+    const m = x && x.message;
+    showDlg(`<h2>${m === 'type' ? 'That file type is not accepted' : 'We could not read that file'}</h2><p>${m === 'type' ? 'Only CSV or Excel (.xlsx) files can be uploaded here. Photos, screenshots, PDFs and older .xls files cannot be read. Download our template, fill it in, save it as .xlsx or .csv, and upload it again.' : m === 'size' ? 'That file is over 5 MB. Remove extra tabs or columns and try again, or email it to your Fleetspan representative.' : m === 'headers' ? 'The column headings do not match our template. Download the template, paste your information into it, and upload it again.' : m === 'empty' ? 'The file has headings but no rows.' : 'Upload a CSV or Excel (.xlsx) file made from our template.'}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
   }
 }
 document.addEventListener('change', e => {
