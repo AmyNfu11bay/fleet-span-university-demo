@@ -1,0 +1,461 @@
+{
+  "rule": "Published modules with a training video",
+  "modules": [
+    {
+      "id": "all2",
+      "title": "What is Fullbay",
+      "track": "all-employees",
+      "order": 1,
+      "version": 4,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "What is Fullbay",
+          "src": "videos/what-is-fullbay.mp4",
+          "bytes": 2684872
+        }
+      ]
+    },
+    {
+      "id": "all1",
+      "title": "Translate Fullbay to Spanish",
+      "track": "all-employees",
+      "order": 2,
+      "version": 5,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 7,
+      "videos": [
+        {
+          "title": "Translate Fullbay to Spanish",
+          "src": "videos/translate-fullbay-to-spanish.mp4",
+          "bytes": 3382572
+        }
+      ]
+    },
+    {
+      "id": "all3",
+      "title": "Tech Home and your Details",
+      "track": "all-employees",
+      "order": 3,
+      "version": 3,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "Tech Home and your Details",
+          "src": "videos/tech-home-and-your-details.mp4",
+          "bytes": 4096034
+        }
+      ]
+    },
+    {
+      "id": "all7",
+      "title": "Complete the SO: Complaint, Cause, Correction",
+      "track": "all-employees",
+      "order": 4,
+      "version": 3,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "Complaint and Cause",
+          "src": "videos/complete-the-so-part-1-complaint-and-cause.mp4",
+          "bytes": 4902808
+        },
+        {
+          "title": "Correction",
+          "src": "videos/complete-the-so-part-2-correction.mp4",
+          "bytes": 4509104
+        }
+      ]
+    },
+    {
+      "id": "all5",
+      "title": "Leave a note on an SO",
+      "track": "all-employees",
+      "order": 5,
+      "version": 3,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "Leave a note on an SO",
+          "src": "videos/leave-a-note-on-an-so.mp4",
+          "bytes": 2731424
+        }
+      ]
+    },
+    {
+      "id": "all6",
+      "title": "Get help with Spike",
+      "track": "all-employees",
+      "order": 6,
+      "version": 3,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "Get help with Spike",
+          "src": "videos/get-help-with-spike.mp4",
+          "bytes": 3001069
+        }
+      ]
+    },
+    {
+      "id": "all4",
+      "title": "Global Search",
+      "track": "all-employees",
+      "order": 7,
+      "version": 4,
+      "roles": [
+        "Tech",
+        "Service Advisor",
+        "Parts",
+        "Service Manager",
+        "Operations Director"
+      ],
+      "level": "Basic",
+      "days": 1,
+      "videos": [
+        {
+          "title": "Global Search",
+          "src": "videos/global-search.mp4",
+          "bytes": 2795830
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "title": "Clock on and off jobs",
+      "track": "tech",
+      "order": 1,
+      "version": 4,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 7,
+      "videos": [
+        {
+          "title": "Clock on and off jobs",
+          "src": "videos/clock-on-and-off-jobs.mp4",
+          "bytes": 2443339
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Courtesy Inspection on every SO",
+      "track": "tech",
+      "order": 2,
+      "version": 3,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "Courtesy Inspection on every SO",
+          "src": "videos/courtesy-inspection-on-every-so.mp4",
+          "bytes": 4952501
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Request parts on the SO",
+      "track": "tech",
+      "order": 3,
+      "version": 4,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "Request parts on the SO",
+          "src": "videos/request-parts-on-the-so.mp4",
+          "bytes": 2934698
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Diagnose button on the SO",
+      "track": "tech",
+      "order": 4,
+      "version": 5,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "Diagnose button on the SO",
+          "src": "videos/diagnose-button-on-the-so.mp4",
+          "bytes": 3375360
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Complete button on the SO",
+      "track": "tech",
+      "order": 5,
+      "version": 4,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "Complete button on the SO",
+          "src": "videos/complete-button-on-the-so.mp4",
+          "bytes": 3615168
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "PM services on the SO",
+      "track": "tech",
+      "order": 6,
+      "version": 4,
+      "roles": [
+        "Tech"
+      ],
+      "level": "Basic",
+      "days": 14,
+      "videos": [
+        {
+          "title": "PM services on the SO",
+          "src": "videos/pm-services-on-the-so.mp4",
+          "bytes": 3300624
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    {
+      "id": "p5",
+      "title": "How an SO moves and where Parts fits",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p6",
+      "title": "Read the tech's part request",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p7",
+      "title": "Parts page alerts and tabs",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p8",
+      "title": "Price special order parts",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p9",
+      "title": "Order parts",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p10",
+      "title": "Receive parts onto the SO",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p11",
+      "title": "Fix common SO parts mistakes",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p12",
+      "title": "Return parts from an SO",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "p13",
+      "title": "Parts readiness",
+      "track": "parts",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa5",
+      "title": "Create an SO or convert a service request",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa6",
+      "title": "Check PM and pending work",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa7",
+      "title": "Hours and estimate",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa8",
+      "title": "Dispatch and schedule",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa9",
+      "title": "Manage the All SOs tab",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa10",
+      "title": "Customer authorization",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa11",
+      "title": "Get the PO",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa13",
+      "title": "FleetNet jobs",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa14",
+      "title": "Customer comms",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sa15",
+      "title": "Turn on Track PMs",
+      "track": "service-advisor",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm5",
+      "title": "Shop process and tech overview",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm6",
+      "title": "SO review",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm7",
+      "title": "Daily meeting and calendar",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm8",
+      "title": "Customer comms and escalations",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm9",
+      "title": "Financial shop performance and GP",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm10",
+      "title": "Clock-ins and Samsara",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm11",
+      "title": "SO report and accountability",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm12",
+      "title": "Performance, discipline and monthly 1-on-1s",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm13",
+      "title": "PM tracking program",
+      "track": "service-manager",
+      "reason": "no video yet"
+    },
+    {
+      "id": "sm14",
+      "title": "DIR and inspection on every SO",
+      "track": "service-manager",
+      "reason": "no video yet"
+    }
+  ]
+}
