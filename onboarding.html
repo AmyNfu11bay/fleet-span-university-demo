@@ -23,7 +23,6 @@ h1{font-size:clamp(26px,4vw,38px)}h2{font-size:22px}h3{font-size:16px;letter-spa
 .lbl,button,.chip{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 button{font-family:inherit;cursor:pointer;border-radius:0;min-height:44px;padding:0 18px;border:2px solid #000;background:var(--y);color:#000}
 button.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
-a.btn{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;white-space:nowrap}
 button.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0 6px;min-height:32px}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -49,7 +48,7 @@ textarea{min-height:96px;resize:vertical}
 </style>
 <header class="top">
   <div class="logo">FLEET<b>SPAN</b> <span class="small mute" style="color:#bbb;letter-spacing:.06em">NEW CUSTOMER ONBOARDING</span></div>
-  <nav id="nav" hidden><a href="#dashboard">Dashboard</a><a href="#review">Review queue</a><a href="#update">Current customer update</a><a href="#guide">Portal guide</a></nav>
+  <nav id="nav" hidden><a href="#dashboard">Dashboard</a><a href="#review">Review queue</a><a href="#update">Current customer update</a></nav>
 </header>
 
 <style>
@@ -79,7 +78,6 @@ textarea{min-height:96px;resize:vertical}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .check{list-style:none;padding:0;display:grid;gap:8px}.check li{padding-left:28px;position:relative}.check li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border:2px solid #000;background:var(--y)}
 .sum dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;margin:0}.sum dt{color:var(--mute);font-size:14px}.sum dd{margin:0}
-.gsec{border-top:1px solid #ddd;padding-top:10px;margin-top:14px}.gvid{margin:10px 0}.gvid video{display:block;width:100%;height:auto;background:#000;margin:6px 0}.gfs{margin-top:2px}
 .vid{display:flex;gap:12px;align-items:center;border-left:4px solid #000;background:var(--bg);padding:10px 14px;margin:10px 0}.play{width:0;height:0;border-left:14px solid var(--y);border-top:9px solid transparent;border-bottom:9px solid transparent;flex:none;filter:drop-shadow(0 0 1px #000)}
 .chipw{display:inline-flex;align-items:center;gap:6px}.docs{padding-left:18px}.docs li{margin:6px 0}
 .stars{display:flex;gap:6px;flex-wrap:wrap}.stars button{min-width:52px;background:var(--card);color:var(--ink);border-color:var(--line)}.stars button[aria-pressed=true]{background:var(--y);color:#000;border-color:#000}
@@ -561,33 +559,9 @@ function contactsHtml() {
   return `${acct._notice ? `<div class="banner warn" role="status">${esc(acct._notice)}</div>` : ''}${errs._contacts ? `<div class="err">${esc(errs._contacts)}</div>` : ''}${roleErr.length ? `<div class="banner err small">${roleErr.map(esc).join('<br>')}</div>` : ''}
   ${cards}${bulkHtml('contacts')}`;
 }
-/* ---------- portal guide: one section per menu item in the Fullbay customer portal ---------- */
-const PORTAL_GUIDE = [
-  {s:'Request Service', d:'Ask the shop to work on a unit.', v:[['Request Service','videos/customer-portal-request-service.mp4','1:26']]},
-  {s:'Units', d:'See your trucks, trailers and equipment and their service history.', a:[ARTICLES[3]]},
-  {s:'Messages', d:'Read and answer messages from the shop.'},
-  {s:'Active Services', d:'Follow work in progress and approve estimates.', a:[ARTICLES[1]]},
-  {s:'Contacts', d:'Keep the right people on file for approvals, invoices and statements.', v:[['Update your contacts','videos/customer-portal-update-your-contacts.mp4','1:13']]},
-  {s:'Invoices', d:'View your invoices.'},
-  {s:'Payments', d:'Pay your balance and see past payments.', a:[ARTICLES[2]]},
-  {s:'Configuration', d:'Your company info, locations, payment methods and portal link.', v:[['Update your company info','videos/customer-portal-update-your-company-info.mp4','1:55'],['Add locations and payment methods','videos/customer-portal-add-locations-and-payment-methods.mp4','1:45']]}
-];
-function guideVideo([t, src, len]) {
-  return `<figure class="gvid"><figcaption><strong>${esc(t)}</strong> <span class="small mute">${esc(len)}</span></figcaption><video controls preload="metadata" playsinline src="${esc(src)}"></video><button type="button" class="sec gfs" data-fs="1">Full screen</button></figure>`;
-}
-const GUIDE_TPL = [['customers','Customer (company info)','Your company name, phones, physical and billing address, and billing contact.'],['addresses','Addresses (locations)','Every yard or service location where we may work on your units.'],['contacts','Contacts','Everyone we should call, email or send invoices to, and what each person approves or receives.'],['units','Units','Your trucks, trailers and equipment.']];
-function tplHtml() {
-  return `<div class="gsec"><h3>Import templates</h3><p class="small mute">Blank templates for new and current customers. Download one, fill in one row per item with Excel, save it as .xlsx or .csv, and send it to your Fleet Span contact. The Customer template has two example rows to show how to fill it in; replace them with your own. Leave any ID columns blank unless we gave you the IDs.</p>${GUIDE_TPL.map(([k, t, d]) => `<div class="vid"><div style="flex:1"><strong>${esc(t)} template</strong><div class="small mute">${esc(d)}</div></div><a class="btn" href="templates/fleet-span-${k}-template.csv" download>Download</a></div>`).join('')}</div>`;
-}
-function guideHtml(live) {
-  return `<p class="small"><a href="${esc(ARTICLES[0][1])}" target="_blank" rel="noopener">How to log in to your Fullbay customer portal</a></p>` + PORTAL_GUIDE.map(g => `<div class="gsec"><h3>${esc(g.s)}</h3><p class="small mute">${esc(g.d)}</p>${(g.v || []).map(guideVideo).join('') || '<div class="vid"><span class="play" aria-hidden="true"></span><div class="small mute">Video coming soon</div></div>'}${(g.a || []).length ? `<ul class="docs">${g.a.map(([t, u]) => live ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li><span class="badge n">Locked</span> ${esc(t)} <span class="small mute">· available once your account is active</span></li>`).join('')}</ul>` : ''}</div>`).join('') + tplHtml();
-}
 function needHtml() {
   const live = acct.status === 'Handed to Ops';
-  return `<section class="card" style="margin-top:18px"><h2>Your Fullbay portal: need-to-knows</h2><p class="small mute">${live ? 'Your account is active. These short guides cover each part of your portal.' : 'Watch these short videos now. The help articles unlock when your account is active in Fullbay; we will email you when it is ready.'}</p>${guideHtml(live)}</section>`;
-}
-function guidePageHtml() {
-  return `<section class="card"><h1>Your Fullbay customer portal</h1><p class="mute">Short videos for each part of your portal, in the order of the menu on the left.</p>${guideHtml(true)}</section>`;
+  return `<section class="card" style="margin-top:18px"><h2>Your Fullbay portal: need-to-knows</h2><p class="small mute">${live ? 'Your account is active. These short guides cover what you will use most.' : 'These guides unlock when your account is active in Fullbay. We will email you when it is ready; come back here then.'}</p>${live && Object.values(VIDEOS).some(v => v.url.startsWith('https://')) ? `<h3>Videos</h3>${Object.keys(VIDEOS).filter(k => VIDEOS[k].url.startsWith('https://')).map(vid).join('')}` : ''}<ul class="docs">${ARTICLES.map(([t, u]) => live ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li><span class="badge n">Locked</span> ${esc(t)} <span class="small mute">· available once your account is active</span></li>`).join('')}</ul></section>`;
 }
 const SHOW = d => [
   ['Company details', [['Name on invoices', d.invoiceName],['Legal name', d.legalName],['Main phone', d.mainPhone],['Cell', d.cellPhone],['Fleet customer', d.isFleet],['USDOT', d.isFleet==='Yes'?d.dot:'']], 'company'],
@@ -1074,7 +1048,6 @@ async function downloadFiles(a) {
 function render() {
   const h = location.hash.slice(1);
   const app = $('#app');
-  if (h === 'guide') { $('#nav').hidden = true; app.innerHTML = guidePageHtml(); return; }
   if (!ready) { app.innerHTML = '<p class="mute">Loading…</p>'; return; }
   if (h.startsWith('portal-')) {
     $('#nav').hidden = true;
@@ -1140,12 +1113,11 @@ function doLookup() {
 function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('portal-')) { const id = h.slice(7); if (!acct || acct.id !== id) openPortal(id); else render(); }
-  else if (h === 'guide') render();
   else { startAdmin(); render(); }
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lkEmail') doLookup(); });
-document.addEventListener('click', e => { const fs = e.target.closest('[data-fs]'); if (fs) { const v = fs.parentElement.querySelector('video'); (v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen || (()=>{})).call(v); return; } if (e.target.closest('#dlg')) return; location.hash.startsWith('#portal-') ? onPortalClick(e) : adminClick(e); lastAct = now(); });
+document.addEventListener('click', e => { if (e.target.closest('#dlg')) return; location.hash.startsWith('#portal-') ? onPortalClick(e) : adminClick(e); lastAct = now(); });
 document.addEventListener('input', e => {
   lastAct = now(); const t = e.target;
   if (t.closest('#dlg')) return;
