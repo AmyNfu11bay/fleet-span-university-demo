@@ -97,12 +97,18 @@ dialog::backdrop{background:#0008}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}td.num,th.num{text-align:right;white-space:nowrap}
 tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
 .badge{display:inline-block;padding:3px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);white-space:nowrap}
-.badge.g{background:var(--green);border-color:var(--green);color:#fff}.badge.y{background:#000;color:#fff;border-color:#000}.badge.y::before{content:"● ";color:var(--y)}.badge.r{background:var(--red);border-color:var(--red);color:#fff}.badge.n{border-color:var(--line);color:var(--mute)}
+button.badge{cursor:pointer;font-family:inherit;background:#fff;color:var(--ink)}button.badge[aria-pressed="true"]{outline:3px solid var(--y);outline-offset:2px}button.kpi{all:unset;box-sizing:border-box;background:var(--char);color:#fff;padding:16px;cursor:pointer;display:block}button.kpi[aria-pressed="true"]{outline:3px solid var(--y);outline-offset:2px}.task{border:2px solid var(--ink);padding:14px 16px;margin:14px 0;background:#fff}.task ol{margin:8px 0 8px 20px;padding:0}.badge.g{background:var(--green);border-color:var(--green);color:#fff}.badge.y{background:#000;color:#fff;border-color:#000}.badge.y::before{content:"● ";color:var(--y)}.badge.r{background:var(--red);border-color:var(--red);color:#fff}.badge.n{border-color:var(--line);color:var(--mute)}
 .late{color:var(--red);font-weight:700}
 .q{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
 .qlist{display:grid;gap:6px}.qitem{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);padding:12px;cursor:pointer;text-align:left;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;min-height:0}
 .qitem[aria-current=true]{border-left-color:var(--y)}.qitem.late{border-left-color:var(--red)}
-.sec{margin-top:16px}
+:not(button).sec{margin-top:16px}
+/* alignment: controls in a row share one height and baseline */
+button{box-sizing:border-box;min-height:44px;vertical-align:middle}
+select,input:not([type=checkbox]):not([type=radio]):not([type=file]){box-sizing:border-box;height:44px;vertical-align:middle}
+button.link{min-height:32px}
+.actions,.actions>div,.opts{align-items:center}
+[data-act=addloc],[data-act=addc]{margin-top:16px}
 .stage{border:1px solid var(--line);padding:16px;margin-top:14px;background:var(--card)}
 .stage h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .stamp{background:#000;color:#fff;padding:8px 12px;font-size:13px;margin-top:10px;border-left:4px solid var(--y)}
@@ -387,7 +393,7 @@ const CONTACT_F = [
 
 /* ---------- state ---------- */
 let db = null, user = null, dl = null, me = null, canEdit = false, ready = false;
-let typeFilter = 'all', accounts = [], targets = {sales:24, finance:24, entry:24}, names = {}, view = '', selId = null, showSample = true;
+let statusFilter = '', typeFilter = 'all', accounts = [], targets = {sales:24, finance:24, entry:24}, names = {}, view = '', selId = null, showSample = true;
 let acct = null, step = 0, errs = {}, saveQ = Promise.resolve(), saveT = null, lastAct = now(), openTips = new Set(), unsubDoc = null;
 
 /* ---------- validation ---------- */
@@ -667,6 +673,9 @@ function submit() {
   const log = [...(acct.log||[]), {at:t, by:'customer', action: first ? 'Customer submitted' : 'Customer resubmitted', detail: s.subName + ' <' + s.subEmail + '>'}];
   const upd = {status:'Submitted', submittedAt:t, returns, log, signoffs:{...(acct.signoffs||{}), submitted:{name:s.subName, email:s.subEmail, at:t}}};
   if (first) upd.firstSubmittedAt = t;
+  const pm = acct.data.payMethod, bt = acct.billTask;
+  if (pm && !bt) { upd.billTask = {status:'Open', method:pm, createdAt:t}; upd.log.push({at:t, by:'customer', action:'Billing task created', detail:'Collect payment details: ' + pm}); }
+  else if (pm && bt && bt.method !== pm) { upd.billTask = {...bt, method:pm, status:'Open', doneAt:null, doneBy:null, changed:'Customer changed the payment method from ' + bt.method + ' to ' + pm + ' on ' + ts(t) + '.'}; upd.log.push({at:t, by:'customer', action:'Billing task updated', detail:bt.method + ' → ' + pm}); }
   Object.assign(acct, upd); acct._editing = false;
   save(upd); render(); window.scrollTo({top:0});
 }
@@ -726,11 +735,46 @@ function waitingOn(a) {
   if (a.status === 'Invited' || a.status === 'In progress') return {team:'Customer', since:a.invitedAt};
   return null;
 }
+/* ---------- biller task: collect payment details ---------- */
+const PAY_STEPS = {
+  'Credit card':['Send the billing contact a secure card-on-file request from your payment processor. Never collect card numbers by email, phone notes or this portal.','Confirm the card is saved on the customer account in Fullbay.','Set the payment method on the Fullbay customer.'],
+  'ACH / bank transfer':['Send the billing contact your ACH authorization form through your secure payment processor or e-sign tool. Never collect bank numbers by email or in this portal.','Confirm the bank account is saved and verified on the customer account.','Set the payment method on the Fullbay customer.'],
+  'Check':['Email the billing contact the remit-to address and how to reference invoice numbers on checks.','Set the payment method on the Fullbay customer.']
+};
+function taskOf(a) {
+  const pm = a.data && a.data.payMethod;
+  if (a.billTask) return a.billTask;
+  if (!pm || !a.submittedAt || a.status === 'Returned to customer') return null;
+  return {status:'Open', method:pm, createdAt:a.submittedAt, virtual:true};
+}
+const taskOpen = a => { const t = taskOf(a); return !!t && t.status !== 'Done'; };
+function billContact(d) { const cs = (d && (d.contactsFile ? d.contactsFile.rows : d.contacts)) || []; return cs.find(c => c.roles && c.roles.billing) || cs.find(c => c.roles && c.roles.invoices) || null; }
+function taskHtml(a) {
+  const t = taskOf(a);
+  if (!t) return `<div class="stage"><h3>Biller task · collect payment details</h3><p class="small mute">Created automatically when the customer submits with a preferred payment method.</p></div>`;
+  const bc = billContact(a.data), steps = PAY_STEPS[t.method] || ['Set the payment method on the Fullbay customer.'];
+  const known = [...new Set(accounts.map(x => x.billTask && x.billTask.assignee).filter(Boolean))];
+  const badge = t.status === 'Done' ? 'g' : t.assignee ? 'y' : 'n';
+  return `<div class="stage"><h3>Biller task · collect payment details <span class="badge ${badge}">${t.status === 'Done' ? 'Done' : t.assignee ? 'Assigned' : 'Unassigned'}</span></h3>
+  <div class="task"><p><strong>${esc(t.method)}</strong> · created ${esc(ts(t.createdAt))}${t.status !== 'Done' ? ' · open ' + esc(dur(now() - t.createdAt)) : ''}</p>
+  ${t.changed ? `<div class="banner warn small">${esc(t.changed)}</div>` : ''}
+  <p class="small"><strong>Billing contact:</strong> ${bc ? esc(nm(bc)) + [bc.email, bc.phone || bc.cell].filter(Boolean).map(v => ' · ' + esc(v)).join('') : '<span class="late">No billing contact named. Ask Sales to get one.</span>'}</p>
+  <ol class="small">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+  ${t.status === 'Done' ? stampHtml({name: t.doneByName || nameOf(t.doneBy), at: t.doneAt}, 'Completed by') + (t.note ? `<p class="small">Note: ${esc(t.note)}</p>` : '') + `<button type="button" class="link" data-adm="taskReopen">Reopen task</button>`
+  : `${t.assignee ? stampHtml({name: t.assignee + ' (assigned by ' + (t.assignedByName || nameOf(t.assignedBy)) + ')', at: t.assignedAt}, 'Assigned to') : ''}
+  <div class="grid"><div class="f half"><label for="tAssign">${t.assignee ? 'Reassign to' : 'Assign to biller'}</label><input id="tAssign" list="billers" placeholder="Biller's name" value=""><datalist id="billers">${known.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
+  <div class="f half" style="align-self:end"><button type="button" class="sec" data-adm="taskAssign">${t.assignee ? 'Reassign' : 'Assign'}</button></div></div>
+  <div class="f"><label for="tNote">Completion note (optional)</label><input id="tNote" placeholder="For example: card on file confirmed with Lee in AP"><p class="small mute">Do not type card or bank account numbers here.</p></div>
+  <div class="actions"><div></div><div><button type="button" data-adm="taskDone">Mark payment method set up</button></div></div>`}
+  </div></div>`;
+}
 const isLate = w => w && w.target && (now() - w.since) > w.target * 36e5;
 
 /* ---------- admin: dashboard ---------- */
 function visibleAccts() { return accounts.filter(a => (showSample || !a.sample) && (typeFilter === 'all' || (typeFilter === 'update') === (a.type === 'update'))); }
 const typeBadge = a => a.type === 'update' ? ' <span class="badge n">Update</span>' : '';
+const STATUSES = ['Invited','In progress','Returned to customer','Submitted','Sales signed off','Finance signed off','Entered in Fullbay','Handed to Ops'];
+const statusMatch = a => !statusFilter || (statusFilter === 'billing' ? taskOpen(a) : a.status === statusFilter);
 function dashHtml() {
   const as = visibleAccts(), st = as.map(stages);
   const pick = k => st.map(x => x[k]).filter(x => x != null);
@@ -760,6 +804,7 @@ function dashHtml() {
     <div class="kpi"><div class="k">Avg time in form</div><div class="v">${dur(avg(as.filter(a=>a.firstSubmittedAt).map(a => (a.activeSec||0)*1000)))}</div><div class="k">active minutes</div></div>
     <div class="kpi"><div class="k">Avg total time to value</div><div class="v">${dur(avg(pick('total')))}</div><div class="k">invite → handed to Ops</div></div>
     <div class="kpi ${late.length?'bad':''}"><div class="k">Past team target now</div><div class="v">${late.length}</div></div>
+    <button type="button" class="kpi" data-act="statusf" data-s="billing" aria-pressed="${statusFilter === 'billing'}" title="Show accounts with an open billing task"><div class="k">Open billing tasks</div><div class="v">${as.filter(taskOpen).length}</div><div class="k">${as.filter(a => taskOpen(a) && !(a.billTask && a.billTask.assignee)).length} unassigned · click to filter</div></button>
     <div class="kpi"><div class="k">CSAT overall</div><div class="v">${cavg('overall')}</div><div class="k">${cs.length} responses</div></div>
   </div>
   <div class="two">
@@ -776,10 +821,11 @@ function dashHtml() {
     ${team('Fullbay entry','_none','_none','entry',targets.entry,'Fullbay entry')}
     </tbody></table></div>
     <p class="small mute">Returns: ${as.reduce((s,a)=>s+(a.returns||[]).length,0)} sent back to customers, ${as.reduce((s,a)=>s+(a.log||[]).filter(l=>l.action==='Finance returned to Sales').length,0)} sent back from Finance to Sales. Avg customer wait after a return: ${dur(avg(st.map(x=>x.custWait).filter(x=>x>0)))}.</p></section>
-  <section class="card sec"><h2>Status</h2><p>${['Invited','In progress','Returned to customer','Submitted','Sales signed off','Finance signed off','Entered in Fullbay','Handed to Ops'].map(s => `<span class="badge ${badgeCls(s)}">${esc(s)}: ${counts[s]||0}</span>`).join(' ')}</p>
+  <section class="card sec" id="statusSec"><h2>Status</h2><p class="small mute">Click a status to filter the table below. Click it again to show everyone.</p><p>${STATUSES.map(s => `<button type="button" class="badge ${badgeCls(s)}" data-act="statusf" data-s="${esc(s)}" aria-pressed="${statusFilter === s}">${esc(s)}: ${counts[s]||0}</button>`).join(' ')} <button type="button" class="badge" data-act="statusf" data-s="billing" aria-pressed="${statusFilter === 'billing'}">Open billing tasks: ${as.filter(taskOpen).length}</button></p>
+    ${statusFilter ? `<p class="small"><strong>Showing ${as.filter(statusMatch).length} of ${as.length}: ${esc(statusFilter === 'billing' ? 'open billing tasks' : statusFilter)}</strong> · <button type="button" class="link" data-act="statusf" data-s="">Show all</button></p>` : ''}
     ${Object.keys(steps).length ? `<p class="small">Customers in progress are on: ${Object.entries(steps).map(([k, v]) => esc(k) + ' (' + v + ')').join(', ')}</p>` : ''}
-    <div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Status</th><th>Waiting on</th><th>Invited</th><th class="num">Data collection</th><th class="num">Time in form</th><th class="num">Sales</th><th class="num">Finance</th><th class="num">Total TTV</th><th class="num">CSAT</th></tr></thead><tbody>
-    ${as.sort((a,b)=>(b.invitedAt||0)-(a.invitedAt||0)).map(a => { const x = stages(a), w = waitingOn(a); return `<tr class="click" data-open="${esc(a.id)}"><td><strong>${esc(a.company)}</strong>${typeBadge(a)}</td><td><span class="badge ${badgeCls(a.status)}">${esc(a.status)}</span></td><td class="${isLate(w)?'late':''}">${w ? esc(w.team) + ' · ' + esc(dur(now() - w.since)) : '—'}</td><td>${esc(ts(a.invitedAt))}</td><td class="num">${dur(x.collect)}</td><td class="num">${a.activeSec ? dur(a.activeSec*1000) : '—'}</td><td class="num">${dur(x.sales)}</td><td class="num">${dur(x.finance)}</td><td class="num">${dur(x.total)}</td><td class="num">${a.csat && a.csat.overall ? a.csat.overall + '/5' : '—'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">No customers invited yet. Use Invite a customer to start.</td></tr>'}
+    <div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Status</th><th>Waiting on</th><th>Invited</th><th class="num">Data collection</th><th class="num">Time in form</th><th class="num">Sales</th><th class="num">Finance</th><th class="num">Total TTV</th><th class="num">CSAT</th><th>Billing task</th></tr></thead><tbody>
+    ${as.filter(statusMatch).sort((a,b)=>(b.invitedAt||0)-(a.invitedAt||0)).map(a => { const x = stages(a), w = waitingOn(a); return `<tr class="click" data-open="${esc(a.id)}"><td><strong>${esc(a.company)}</strong>${typeBadge(a)}</td><td><span class="badge ${badgeCls(a.status)}">${esc(a.status)}</span></td><td class="${isLate(w)?'late':''}">${w ? esc(w.team) + ' · ' + esc(dur(now() - w.since)) : '—'}</td><td>${esc(ts(a.invitedAt))}</td><td class="num">${dur(x.collect)}</td><td class="num">${a.activeSec ? dur(a.activeSec*1000) : '—'}</td><td class="num">${dur(x.sales)}</td><td class="num">${dur(x.finance)}</td><td class="num">${dur(x.total)}</td><td class="num">${a.csat && a.csat.overall ? a.csat.overall + '/5' : '—'}</td><td>${(t => !t ? '—' : t.status === 'Done' ? 'Done' : (t.assignee ? esc(t.assignee) : '<span class="late">Unassigned</span>') + ' · ' + esc(dur(now() - t.createdAt)))(taskOf(a))}</td></tr>`; }).join('') || `<tr><td colspan="11" class="mute">${statusFilter ? 'No customers match this filter.' : 'No customers invited yet. Use Invite a customer to start.'}</td></tr>`}
     </tbody></table></div></section>`;
 }
 function badgeCls(s) { return s === 'Handed to Ops' ? 'g' : s === 'Returned to customer' ? 'r' : ['Submitted','Sales signed off','Finance signed off','Entered in Fullbay'].includes(s) ? 'y' : s === 'Invited' ? 'n' : ''; }
@@ -845,10 +891,11 @@ function detailHtml(a) {
     ${fset(FIN_F, fctx, 'f_', lockF || !st.finance)}
     ${s.finance ? stampHtml(s.finance, 'Signed off') : s.sales && st.finance ? `<div class="actions"><div><button type="button" class="sec" data-adm="returnSales">Return to Sales</button></div><div><button type="button" data-adm="signFin">Director sign-off: Finance</button></div></div>` : ''}
   </div>
+  ${taskHtml(a)}
   <div class="stage"><h3>3 · Set up & hand off</h3>
     ${!s.finance ? '<p class="small mute">Opens after the Finance sign-off.</p>' : `<p><button type="button" class="sec" data-adm="files">Download import files</button> <span class="small mute">Customers, Contacts, Addresses and Internal settings CSVs.</span></p>
     ${s.entered ? stampHtml(s.entered, 'Entered in Fullbay by') + (s.entered.fbId ? `<p class="small">Fullbay customer ID: ${esc(s.entered.fbId)}</p>` : '') : `<div class="grid"><div class="f half"><label for="fbid">Fullbay customer ID (optional)</label><input id="fbid"></div></div><div class="actions"><div></div><div><button type="button" data-adm="entered">Mark entered in Fullbay</button></div></div>`}
-    ${s.entered ? (s.ops ? stampHtml(s.ops, 'Handed to Ops') : `<div class="actions"><div class="small mute">Ops gets view-only access to customer details.</div><div><button type="button" data-adm="ops">Hand off to Ops</button></div></div>`) : ''}`}
+    ${s.entered ? (s.ops ? stampHtml(s.ops, 'Handed to Ops') : `${taskOpen(a) ? '<div class="banner warn small">The biller task is still open: the payment method may not be on the account yet.</div>' : ''}<div class="actions"><div class="small mute">Ops gets view-only access to customer details.</div><div><button type="button" data-adm="ops">Hand off to Ops</button></div></div>`) : ''}`}
   </div>
   <details class="sec"><summary class="lbl" style="cursor:pointer;padding:8px 0">Activity log (${(a.log||[]).length})</summary><div class="log"><table><tbody>${[...(a.log||[])].reverse().map(l => `<tr><td style="white-space:nowrap">${esc(ts(l.at))}</td><td>${esc(nameOf(l.by))}</td><td><strong>${esc(l.action)}</strong>${l.detail ? '<br><span class="mute">' + esc(l.detail) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div></details>
   </div>`;
@@ -891,6 +938,7 @@ function adminClick(e) {
   if (t.dataset.copyLink) { navigator.clipboard.writeText(linkFor(t.dataset.copyLink)).then(() => t.textContent = 'Copied', () => showDlg(`<p>Copy this link:</p><input readonly value="${esc(linkFor(t.dataset.copyLink))}"><div class="actions"><div></div><div><button type="button" data-close>Close</button></div></div>`)); return; }
   const act = t.dataset.act;
   if (act === 'lookup') return doLookup();
+  if (act === 'statusf') { statusFilter = statusFilter === t.dataset.s ? '' : t.dataset.s; render(); const sec = $('#statusSec'); if (sec && statusFilter) sec.scrollIntoView({block:'start'}); return; }
   if (act === 'newinvite') return showDlg(`<h2>Invite a customer</h2><p class="small mute">Creates their onboarding record and a link to send. The invite time starts the time-to-value clock.</p><div class="f"><div class="legend">Type</div><div class="opts"><label class="opt"><input type="radio" name="ntype" value="new" checked> New customer</label><label class="opt"><input type="radio" name="ntype" value="update"> Current customer update</label></div><p class="small mute">For a current customer, if the email matches a contact in Fullbay their details are pulled in (demo: sample directory).</p></div><div class="grid"><div class="f"><label for="nc">Company</label><input id="nc"></div><div class="f half"><label for="nn">Contact name</label><input id="nn"></div><div class="f half"><label for="ne">Contact email</label><input id="ne" type="email"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="create">Create invite</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   if (act === 'targets') return showDlg(`<h2>Team targets</h2><p class="small mute">Hours from hand-off to sign-off. Anything waiting longer shows in red.</p><div class="grid"><div class="f half"><label for="tsl">Sales (hours)</label><input id="tsl" inputmode="decimal" value="${targets.sales}"></div><div class="f half"><label for="tfn">Finance (hours)</label><input id="tfn" inputmode="decimal" value="${targets.finance}"></div><div class="f half"><label for="ten">Fullbay entry (hours)</label><input id="ten" inputmode="decimal" value="${targets.entry}"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="targets">Save targets</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   if (act === 'delsample') return showDlg(`<h2>Delete sample accounts?</h2><p>This removes the ${accounts.filter(a=>a.sample).length} accounts marked (Sample). Real customers are not touched. This cannot be undone.</p><div class="actions"><div></div><div><button type="button" data-dlgact="delsample">Delete sample accounts</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
@@ -908,6 +956,23 @@ function adminClick(e) {
     return showDlg(`<h2>Director sign-off: ${sales?'Sales':'Finance'}</h2><p>Your name, the date and the time are recorded on this account.</p><label class="opt"><input type="checkbox" id="dirok"> I am the ${esc(DIRECTOR)} and I approve this ${sales?'Sales':'Finance'} setup.</label><div class="actions"><div></div><div><button type="button" data-dlgact="${adm}">Sign off</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   }
   if (adm === 'files') return downloadFiles(a);
+  if (adm === 'taskAssign' || adm === 'taskDone' || adm === 'taskReopen') {
+    const cur = taskOf(a); if (!cur) return;
+    const tk = {...cur}; delete tk.virtual;
+    if (adm === 'taskAssign') {
+      const who = (($('#tAssign') || {}).value || '').trim(); if (!who) { $('#tAssign').focus(); return; }
+      const prev = tk.assignee; Object.assign(tk, {assignee:who.slice(0, 80), assignedAt:now(), assignedBy:me, assignedByName:names[me] || ''});
+      return writeAcct(a, {billTask:tk}, {action: prev ? 'Billing task reassigned' : 'Billing task assigned', detail: (prev ? prev + ' → ' : '') + tk.assignee + ' · ' + tk.method});
+    }
+    if (adm === 'taskDone') {
+      const note = (($('#tNote') || {}).value || '').trim().slice(0, 300);
+      if (/\d[\d -]{11,}\d/.test(note)) return showDlg('<h2>Remove the number first</h2><p>The note looks like it has a card or bank account number in it. Notes are visible to everyone on the team, so leave numbers out.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>');
+      Object.assign(tk, {status:'Done', doneAt:now(), doneBy:me, doneByName:names[me] || '', note, changed:''});
+      return writeAcct(a, {billTask:tk}, {action:'Billing task done: payment method set up', detail: tk.method + (note ? ' · ' + note : '')});
+    }
+    Object.assign(tk, {status:'Open', doneAt:null, doneBy:null, doneByName:''});
+    return writeAcct(a, {billTask:tk}, {action:'Billing task reopened'});
+  }
   if (adm === 'entered') { s.entered = {by:me, at:now(), fbId: ($('#fbid')||{}).value || ''}; return writeAcct(a, {signoffs:s, status:'Entered in Fullbay'}, {action:'Entered in Fullbay', detail: s.entered.fbId ? 'Fullbay ID ' + s.entered.fbId : ''}); }
   if (adm === 'ops') { s.ops = {by:me, at:now()}; return writeAcct(a, {signoffs:s, status:'Handed to Ops'}, {action:'Handed to Ops'}); }
 }
