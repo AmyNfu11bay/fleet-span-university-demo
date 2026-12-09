@@ -3,6 +3,7 @@ FSU_MODULES.push(
 {
   "id": "p5",
   "title": "How an SO moves and where Parts fits",
+  "video": "videos/how-an-so-moves-and-where-parts-fits.mp4",
   "roles": [
     "Parts"
   ],
@@ -12,11 +13,11 @@ FSU_MODULES.push(
   "version": 2,
   "days": 7,
   "soCount": 3,
-  "why": "Every SO passes through Parts twice: once to price the parts, and once to order and receive them. Special order parts must be priced, ordered and received before the tech can finish the job, so Parts controls the timeline.",
+  "why": "Every SO has a Parts row on its SO tracker: Quote, Order and Receive. Parts prices the parts, orders them and receives them. Special order parts must be priced, ordered and received before the tech can finish the job, so Parts controls the timeline.",
   "before": [
     "You are logged in to Fullbay."
   ],
-  "doneRight": "You can name the step any SO is in and who owns it, and you know which two steps belong to Parts.",
+  "doneRight": "You can name the step any SO is in and who owns it, and you know which three steps belong to Parts.",
   "wrong": [
     "The SO is waiting on customer approval: you can't order yet. Ask the Service Advisor, not the tech.",
     "A tech asks you to approve extra work: customer approval belongs to the Service Advisor."
@@ -34,11 +35,11 @@ FSU_MODULES.push(
   "items": [
     {
       "type": "step",
-      "text": "Learn the 7 steps every SO moves through: **Create & Assign**, **Diagnose**, **Price Parts**, **Authorize**, **Order Parts**, **Repair** and **Invoice**. Some shops add a **Review** step before invoicing."
+      "text": "Learn the SO tracker at the bottom of every SO. It has two rows. The **Service** row: **Assign**, **Diagnose**, **Authorize**, **Repair** and **Invoice**. The **Parts** row: **Quote**, **Order** and **Receive**. The Parts row is your work."
     },
     {
       "type": "step",
-      "text": "**Create & Assign:** the Service Advisor creates the SO and assigns a tech. Nothing for Parts yet."
+      "text": "**Assign:** the Service Advisor creates the SO and assigns a tech. Nothing for Parts yet."
     },
     {
       "type": "step",
@@ -46,7 +47,7 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "**Price Parts:** Parts get a price from the vendor and enter it or request pricing through the vendor portal. This is Parts' first job on the SO."
+      "text": "**Quote:** the SO shows under **Price Parts** on the Parts page. Parts get a price from the vendor and enter it or request pricing through the vendor portal. This is Parts' first job on the SO."
     },
     {
       "type": "step",
@@ -54,7 +55,11 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "**Order Parts:** Parts orders the parts and receives them onto the SO. This is Parts' second job on the SO."
+      "text": "**Order:** the SO shows under **Order Parts** on the Parts page. Parts orders the parts. This is Parts' second job on the SO."
+    },
+    {
+      "type": "step",
+      "text": "**Receive:** the SO shows under **Receive SO Parts** on the Parts page. Parts receives the parts onto the SO when they come in. This is Parts' third job on the SO."
     },
     {
       "type": "step",
@@ -70,23 +75,23 @@ FSU_MODULES.push(
     },
     {
       "type": "quiz",
-      "q": "How many steps does every SO move through (not counting Review)?",
+      "q": "Which row of the SO tracker is Parts' work?",
       "options": [
-        "5",
-        "9",
-        "7",
-        "3"
+        "The Service row",
+        "Neither row",
+        "The Parts row",
+        "Both rows"
       ],
       "answer": 2
     },
     {
       "type": "quiz",
-      "q": "Which two steps belong to Parts?",
+      "q": "Which steps are on the Parts row?",
       "options": [
         "Diagnose and Repair",
-        "Price Parts and Order Parts",
+        "Quote, Order and Receive",
         "Authorize and Invoice",
-        "Create & Assign and Repair"
+        "Assign and Repair"
       ],
       "answer": 1
     },
@@ -131,6 +136,7 @@ FSU_MODULES.push(
 {
   "id": "p6",
   "title": "Read the tech's part request",
+  "video": "videos/read-the-techs-part-request.mp4",
   "roles": [
     "Parts"
   ],
@@ -254,6 +260,7 @@ FSU_MODULES.push(
 {
   "id": "p7",
   "title": "Parts page alerts and tabs",
+  "video": "videos/parts-page-alerts-and-tabs.mp4",
   "roles": [
     "Parts"
   ],
@@ -370,6 +377,16 @@ FSU_MODULES.push(
 {
   "id": "p8",
   "title": "Price special order parts",
+  "video": [
+    {
+      "title": "Part 1 of 2: Marketplace",
+      "src": "videos/price-special-order-parts-part-1-marketplace.mp4"
+    },
+    {
+      "title": "Part 2 of 2: Quote card",
+      "src": "videos/price-special-order-parts-part-2-quote-card.mp4"
+    }
+  ],
   "roles": [
     "Parts"
   ],
@@ -410,7 +427,7 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "On the **Quote** card at the top of the page, select the **Vendor**, select the **Contact**, and click **Email for quote on selected parts**."
+      "text": "On the **Quote** card at the top of the page, select the **Vendor**, select the **Contact**, and click **Email for quote on selected parts**. This only works when the vendor's record has **Accepts email orders** turned on. If it's off, call the vendor and price the parts yourself."
     },
     {
       "type": "step",
@@ -422,7 +439,15 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "Buying through Marketplace instead? Click **Marketplace** from the **Parts List**, shop your cart, then click **Send Back to Fullbay**."
+      "text": "Buying through Marketplace instead? Click **Marketplace** on the **Quote** card, shop your cart, then click **Send Back to Fullbay**."
+    },
+    {
+      "type": "step",
+      "text": "Once the Marketplace part is on the SO, click **Remove Part** on the tech's original **Needs Quote** line so the part isn't on the SO twice."
+    },
+    {
+      "type": "step",
+      "text": "Work done by an outside vendor that bills you, like a windshield replacement, is a sublet. Click the gear on the part line, then check **Sublet** in **Part Options**. The account changes to **Cost of sublet**."
     },
     {
       "type": "step",
@@ -492,6 +517,7 @@ FSU_MODULES.push(
 {
   "id": "p9",
   "title": "Order parts",
+  "video": "videos/order-parts.mp4",
   "roles": [
     "Parts"
   ],
@@ -536,6 +562,10 @@ FSU_MODULES.push(
     {
       "type": "step",
       "text": "Ordered by phone, email or in person? Record it the same way: click **Order** on the **Order** card. Skip the email option, since the vendor already has the order."
+    },
+    {
+      "type": "step",
+      "text": "Ordering through Marketplace? Click **Order Cart** on the **Order** card, then click **Place Order** in Marketplace. The order comes back to the SO."
     },
     {
       "type": "step",
@@ -604,6 +634,7 @@ FSU_MODULES.push(
 {
   "id": "p10",
   "title": "Receive parts onto the SO",
+  "video": "videos/receive-parts-onto-the-so.mp4",
   "roles": [
     "Parts"
   ],
@@ -955,6 +986,7 @@ FSU_MODULES.push(
 {
   "id": "p13",
   "title": "Parts readiness",
+  "video": "videos/parts-readiness.mp4",
   "roles": [
     "Parts"
   ],
@@ -984,7 +1016,7 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "Before a tech rolls on a job, check the SO's **Parts List**: every part is in stock, received, or ordered with a time it will arrive. If a part won't be there in time, tell the Service Advisor before the tech is dispatched."
+      "text": "Before a tech rolls on a job, check the SO's **Parts List**: every part is in stock, received, or ordered with a time it will arrive. For an ordered part, check with the vendor for the arrival time and leave a note on the SO. If a part won't be there in time, tell the Service Advisor in an SO note before the tech is dispatched."
     },
     {
       "type": "step",

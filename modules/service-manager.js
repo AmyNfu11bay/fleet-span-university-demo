@@ -33,7 +33,7 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "Open one SO and walk the seven stages out loud: **Assign**, **Diagnose**, **Price Parts**, **Authorize**, **Order Parts**, **Repair**, **Invoice**."
+      "text": "Open one SO and walk its SO tracker out loud: the **Service** row (**Assign**, **Diagnose**, **Authorize**, **Repair**, **Invoice**) and the **Parts** row (**Quote**, **Order**, **Receive**)."
     },
     {
       "type": "step",

@@ -3,6 +3,16 @@ FSU_MODULES.push(
 {
   "id": "sa5",
   "title": "Create an SO or convert a service request",
+  "video": [
+    {
+      "title": "Part 1 of 2: Create an SO",
+      "src": "videos/create-an-so-or-convert-a-service-request-part-1-create-an-so.mp4"
+    },
+    {
+      "title": "Part 2 of 2: Convert a service request",
+      "src": "videos/create-an-so-or-convert-a-service-request-part-2-convert-a-service-request.mp4"
+    }
+  ],
   "roles": [
     "Service Advisor"
   ],
@@ -137,6 +147,7 @@ FSU_MODULES.push(
 {
   "id": "sa6",
   "title": "Check PM and pending work",
+  "video": "videos/check-pm-and-pending-work.mp4",
   "roles": [
     "Service Advisor"
   ],
@@ -152,7 +163,7 @@ FSU_MODULES.push(
   ],
   "doneRight": "On every SO, the unit's due PMs and pending repairs were offered, and what the customer said is on the SO.",
   "wrong": [
-    "You don't see the PM or Pending Repairs buttons: the unit has none, or PM tracking may be off (see the Turn on Track PMs module).",
+    "You don't see the PM or Pending buttons: the unit has none, or PM tracking may be off (see the Turn on Track PMs module).",
     "Parts on a Pending Repair are only copies and were never ordered. They still need to be quoted and ordered once the repair goes onto an SO."
   ],
   "sources": [
@@ -176,23 +187,27 @@ FSU_MODULES.push(
     },
     {
       "type": "step",
-      "text": "If the unit already has open work, a blue **Active Services** link shows at the top of the SO creation screen. Click it so you don't double-book the unit."
+      "text": "If the unit already has open work, a red banner shows under the unit: **This unit has the following open service orders**, with the SO numbers. Check those SOs so you don't double-book the unit."
     },
     {
       "type": "step",
-      "text": "Look next to the unit. If it has PMs or Pending Repairs, two buttons appear there: **PMs** and **Pending Repairs**."
+      "text": "Look next to the unit. If it has PMs or Pending Repairs, two buttons appear there: **PM** and **Pending**."
     },
     {
       "type": "step",
-      "text": "Click **PMs** to see each PM's **Next Due**. Past due shows in red; coming due shows in yellow."
+      "text": "Click **PM** to see each PM's **Next Due**. Past due shows in red; coming due shows in yellow."
     },
     {
       "type": "step",
-      "text": "Click **Pending Repairs** to see the repairs the customer declined or put off before."
+      "text": "Click **Pending** to see the **Pending Repairs** the customer declined or put off before."
     },
     {
       "type": "step",
       "text": "Tell the customer what is due, coming due and pending, and ask what they want done today. Add what they approve from those buttons."
+    },
+    {
+      "type": "step",
+      "text": "To add one, check its box and click **Add Selected**. A PM lands on the SO as a **Unit PM** action item."
     },
     {
       "type": "step",
@@ -211,7 +226,7 @@ FSU_MODULES.push(
     },
     {
       "type": "quiz",
-      "q": "When do the PM and Pending Repairs buttons show?",
+      "q": "When do the PM and Pending buttons show?",
       "options": [
         "After you select a unit that has PMs or Pending Repairs",
         "After the SO is invoiced",
