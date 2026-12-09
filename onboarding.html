@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fleetspan Customer Onboarding</title>
+<title>Fleetspan Customer Onboarding (Demo)</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A new and current customer onboarding portal and admin console for a fleet repair company. Customers complete a guided multi-step form with tooltips, save and invite colleagues, then rate the experience. Staff review submissions, record time-stamped sign-offs, export import files and track time to value and satisfaction on a dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,6 @@ h1{font-size:clamp(26px,4vw,38px)}h2{font-size:22px}h3{font-size:16px;letter-spa
 .lbl,button,.chip{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 button{font-family:inherit;cursor:pointer;border-radius:0;min-height:44px;padding:0 18px;border:2px solid #000;background:var(--y);color:#000}
 button.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
-a.btn{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;white-space:nowrap}
 button.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0 6px;min-height:32px}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -49,7 +48,7 @@ textarea{min-height:96px;resize:vertical}
 </style>
 <header class="top">
   <div class="logo">FLEET<b>SPAN</b> <span class="small mute" style="color:#bbb;letter-spacing:.06em">NEW CUSTOMER ONBOARDING</span></div>
-  <nav id="nav" hidden><a href="#dashboard">Dashboard</a><a href="#review">Review queue</a><a href="#update">Current customer update</a><a href="#guide">Portal guide</a></nav>
+  <nav id="nav" hidden><a href="#dashboard">Dashboard</a><a href="#review">Review queue</a><a href="#update">Current customer update</a><a href="#docs">Documents</a></nav>
 </header>
 
 <style>
@@ -79,8 +78,6 @@ textarea{min-height:96px;resize:vertical}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .check{list-style:none;padding:0;display:grid;gap:8px}.check li{padding-left:28px;position:relative}.check li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border:2px solid #000;background:var(--y)}
 .sum dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;margin:0}.sum dt{color:var(--mute);font-size:14px}.sum dd{margin:0}
-.gfold{border:1px solid #ddd;margin-top:10px;background:#fff}.gfold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 14px}.gfold>summary::-webkit-details-marker{display:none}.gfold>summary .gname{font-weight:800;text-transform:uppercase;letter-spacing:.04em}.gfold>summary .gname::before{content:'\25B8';display:inline-block;width:1.2em;transition:transform .15s}.gfold[open]>summary .gname::before{transform:rotate(90deg)}.gfold[open]>summary{border-bottom:1px solid #ddd}.gfold>:not(summary){margin-left:14px;margin-right:14px}.gfold>:last-child{margin-bottom:12px}
-.gsec{border-top:1px solid #ddd;padding-top:10px;margin-top:14px}.gvid{margin:10px 0}.gvid video{display:block;width:100%;height:auto;background:#000;margin:6px 0}.gfs{margin-top:2px}
 .vid{display:flex;gap:12px;align-items:center;border-left:4px solid #000;background:var(--bg);padding:10px 14px;margin:10px 0}.play{width:0;height:0;border-left:14px solid var(--y);border-top:9px solid transparent;border-bottom:9px solid transparent;flex:none;filter:drop-shadow(0 0 1px #000)}
 .chipw{display:inline-flex;align-items:center;gap:6px}.docs{padding-left:18px}.docs li{margin:6px 0}
 .stars{display:flex;gap:6px;flex-wrap:wrap}.stars button{min-width:52px;background:var(--card);color:var(--ink);border-color:var(--line)}.stars button[aria-pressed=true]{background:var(--y);color:#000;border-color:#000}
@@ -117,6 +114,14 @@ button.link{min-height:32px}
 .stamp{background:#000;color:#fff;padding:8px 12px;font-size:13px;margin-top:10px;border-left:4px solid var(--y)}
 .log{font-size:13px;max-height:280px;overflow:auto}
 .scroll{overflow-x:auto}
+.docrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.docrow:last-child{border-bottom:0}
+.inrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inrow>input,.inrow>select{flex:1 1 120px;min-width:0}
+.shoptbl td{vertical-align:middle}.shoptbl th{white-space:nowrap}.shoptbl select{min-width:190px}.shoptbl .late{display:block;margin-bottom:4px}.docrow>div:first-child{min-width:110px}.inrow>button{flex:0 0 auto}
+.inrow>button.link,.docrow button.link{min-height:44px}
+label.filebtn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}label.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+.formlist{list-style:none;padding:0;margin:8px 0 0}.formlist li{padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.docrow{grid-template-columns:1fr}}
 @media(max-width:900px){.two,.q{grid-template-columns:1fr}}
 </style>
 
@@ -124,7 +129,7 @@ button.link{min-height:32px}
 
 <script>
 {
-const H = {"cust": ["Company Name", "Customer Main Phone", "Customer Secondary Phone", "DOT #", "Physical Address Name", "Physical Address Line 1", "Physical Address Line 2", "Physical Address City", "Physical Address State", "Physical Address Zip/Postal Code", "Physical Address Country", "PO Required to Create SO", "PO Required to Create Invoice", "Blanket PO #", "Pre-Auth Dollar Threshold", "Taxable", "Tax Exempt #", "Payment Method", "Billing Contact First Name", "Billing Contact Last Name", "Preferred Method of Contact", "Billing Contact Email", "Billing Contact Phone", "Billing Contact Cell Phone", "Billing Contact Role", "Billing Contact Allows Text Messages", "Billing Address Name", "Billing Address Line 1", "Billing Address Line 2", "Billing Address City", "Billing Address State", "Billing Address Zip/Postal Code", "Billing Address Country", "Statement Preference", "Attach PDF", "Legal Business Name (manual)", "Billing Contact Department (manual)", "Billing Contact Position (manual)", "Billing Address Type (manual)", "Tax Exempt Certificate on File (manual)", "Invoice Requirements (manual)", "AP Portal (manual)"], "cont": ["Contact ID", "Customer ID", "Customer", "Customer Active", "First Name", "Last Name", "Contact Active", "Preferred Method of Contact", "Email", "Phone", "Cell Phone", "Role", "Department", "Position", "Note", "Default Authorizer", "Receive and Authorize Estimates", "Allows Text Messages", "Receives Invoices", "Receives Statements", "Receives Payment Receipts", "Preselected Contact", "Is Overall Decision Maker", "Is Day to Day Decision Maker", "Is Billing Contact", "Receives Draft Invoices (manual)"], "addr": ["Address ID", "Customer ID", "Customer", "Customer Active", "Address Name", "Address Active", "Address Line 1", "Address Line 2", "City", "State", "Zip/Postal Code", "Country", "Tax rate for this address", "Drive Distance", "Drive Time", "Special Instructions Note", "Is Default Ship To Address"]};
+const H = {"cust": ["Company Name", "Customer Main Phone", "Customer Secondary Phone", "DOT #", "Physical Address Name", "Physical Address Line 1", "Physical Address Line 2", "Physical Address City", "Physical Address State", "Physical Address Zip/Postal Code", "Physical Address Country", "PO Required to Create SO", "PO Required to Create Invoice", "Blanket PO #", "Pre-Auth Dollar Threshold", "Taxable", "Tax Exempt #", "Payment Method", "Billing Contact First Name", "Billing Contact Last Name", "Preferred Method of Contact", "Billing Contact Email", "Billing Contact Phone", "Billing Contact Cell Phone", "Billing Contact Role", "Billing Contact Allows Text Messages", "Billing Address Name", "Billing Address Line 1", "Billing Address Line 2", "Billing Address City", "Billing Address State", "Billing Address Zip/Postal Code", "Billing Address Country", "Statement Preference", "Attach PDF", "Legal Business Name (manual)", "Billing Contact Department (manual)", "Billing Contact Position (manual)", "Billing Address Type (manual)", "Tax Exempt Certificate on File (manual)", "Invoice Requirements (manual)", "AP Portal (manual)", "Third-Party AP Company (manual)", "COI / Vendor Pack Requested (manual)"], "cont": ["Contact ID", "Customer ID", "Customer", "Customer Active", "First Name", "Last Name", "Contact Active", "Preferred Method of Contact", "Email", "Phone", "Cell Phone", "Role", "Department", "Position", "Note", "Default Authorizer", "Receive and Authorize Estimates", "Allows Text Messages", "Receives Invoices", "Receives Statements", "Receives Payment Receipts", "Preselected Contact", "Is Overall Decision Maker", "Is Day to Day Decision Maker", "Is Billing Contact", "Receives Draft Invoices (manual)"], "addr": ["Address ID", "Customer ID", "Customer", "Customer Active", "Address Name", "Address Active", "Address Line 1", "Address Line 2", "City", "State", "Zip/Postal Code", "Country", "Tax rate for this address", "Drive Distance", "Drive Time", "Special Instructions Note", "Is Default Ship To Address"]};
 const ARTIFACT_URL = "https://claude.ai/artifact/LQKH4kHJxu9e3tJyuiedoH";
 const TZ = 'America/New_York';
 const DIRECTOR = 'Director of Service Excellence and Training';
@@ -142,14 +147,14 @@ const DEMO = !window.claude;
 const DKEY = 'fleetspan-onboarding-demo-v1';
 function demoSeed() {
   const T = Date.now(), H = 36e5, D = 24 * H;
-  const base = (n, city, st, zip) => ({invoiceName:n, mainPhone:'713-555-0100', cellPhone:'713-555-0199', isFleet:'Yes', dot:'2045871', physLine1:'4100 Industrial Blvd', physCity:city, physState:st, physZip:zip, physCountry:'US', svcSame:'Same as physical address', poSchedule:'No', poInvoice:'Yes', blanket:'Yes', blanketNo:'BPO-2026-118', preauth:'750', billType:'Corporate office', billLine1:'PO Box 2210', billCity:city, billState:st, billZip:zip, billCountry:'US', invoiceReqs:['PO # on every invoice','Unit # on every invoice'], payMethod:'ACH / bank transfer', statement:'Email PDF', taxExempt:'No',
+  const base = (n, city, st, zip) => ({invoiceName:n, mainPhone:'713-555-0100', cellPhone:'713-555-0199', isFleet:'Yes', dot:'2045871', physLine1:'4100 Industrial Blvd', physCity:city, physState:st, physZip:zip, physCountry:'US', svcSame:'Same as physical address', poSchedule:'No', poInvoice:'Yes', blanket:'Yes', blanketNo:'BPO-2026-118', preauth:'750', billType:'Corporate office', billLine1:'PO Box 2210', billCity:city, billState:st, billZip:zip, billCountry:'US', invoiceReqs:['PO # on every invoice','Unit # on every invoice'], payMethod:'ACH / bank transfer', statement:'Email PDF', coiVendor:['Certificate of Insurance (COI)'], coiVendorTo:'Lee Morgan, ap@example.com', taxExempt:'No', thirdParty:'No', ap:{first:'Lee', last:'Morgan', email:'ap@example.com', phone:'713-555-0102', cell:'713-555-0112', pref:'Email', role:'AP Specialist', dept:'Accounting', position:'Accounts Payable', text:'No'},
     contacts:[{first:'Dana', last:'Reyes', email:'dreyes@example.com', phone:'713-555-0101', role:'Fleet Manager', pref:'Text', text:'Yes', roles:{fleet:true, approve:true, default:true}}, {first:'Lee', last:'Morgan', email:'ap@example.com', phone:'713-555-0102', role:'AP Specialist', dept:'Accounting', roles:{billing:true, invoices:true, statements:true, receipts:true}}, {first:'Chris', last:'Patel', email:'cpatel@example.com', phone:'713-555-0103', role:'Owner', roles:{overall:true, approve:true}}]});
   const SO = {name:'Sample Director', role:DIRECTOR}, L = (at, action, by = 'sample') => ({at, by, action});
   const out = {};
   let i = T - 20*D, o = i + 6*H, s = i + 3.2*D, ss = s + 20*H, sg = ss + 6*H, fs = sg + 30*H, fg = fs + 4*H, en = fg + 10*H, op = en + 2*H;
   out['accounts/sample1'] = {sample:true, company:'Ridgeway Freight (Sample)', invite:{name:'Dana Reyes', email:'dreyes@example.com'}, invitedAt:i, firstOpenedAt:o, firstSubmittedAt:s, submittedAt:s, status:'Handed to Ops', step:7, maxStep:7, activeSec:1260, data:base('Ridgeway Freight','Houston','TX','77029'),
     starts:{sales:{name:'Sample Sales rep', at:ss}, finance:{name:'Sample Finance analyst', at:fs}}, signoffs:{submitted:{name:'Dana Reyes', email:'dreyes@example.com', at:s}, sales:{...SO, at:sg}, finance:{...SO, at:fg}, entered:{name:'Sample Office admin', at:en}, ops:{name:'Sample Office admin', at:op}},
-    internal:{sales:{salesRep:'Sample rep', assignedShop:'Houston (KAC)', priceLevel:'Fleet', laborRate:'Fleet Labor Rate'}, finance:{creditTerms:'Net 30', taxLocation:'TX Houston'}},
+    internal:{sales:{salesRep:'Sample rep', assignedShop:"Kacal's Auto & Truck Repair, a Transwest Mobile Company - TX", priceLevel:'Fleet', laborRate:'Fleet Labor Rate'}, finance:{creditTerms:'Net 30', taxLocation:'TX Houston'}},
     csat:{overall:4, ease:5, clarity:4, time:'About right', comment:'Inviting our AP person to the billing step saved a lot of back and forth.', at:s + H},
     log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer'), L(s,'Customer submitted','customer'), L(ss,'Sales review started'), L(sg,'Director sign-off: Sales'), L(fs,'Finance review started'), L(fg,'Director sign-off: Finance'), L(en,'Entered in Fullbay'), L(op,'Handed to Ops')]};
   i = T - 9*D; o = i + 2*D; const s1 = i + 4*D, r = s1 + 5*H; s = i + 5*D; ss = s + 2*H; sg = s + 5*H; fs = s + 44*H; fg = s + 2*D;
@@ -157,7 +162,7 @@ function demoSeed() {
   out['accounts/sample2'] = {sample:true, company:'Lone Star Hauling (Sample)', invite:{name:'Dana Reyes', email:'dreyes@example.com'}, invitedAt:i, firstOpenedAt:o, firstSubmittedAt:s1, submittedAt:s, status:'Finance signed off', step:7, maxStep:7, activeSec:1980, data:d2,
     returns:[{at:r, by:'sample', comment:'Please upload the tax-exemption certificate; the file was missing.', resubmittedAt:s}],
     starts:{sales:{name:'Sample Sales rep', at:ss}, finance:{name:'Sample Finance analyst', at:fs}}, signoffs:{submitted:{name:'Dana Reyes', email:'dreyes@example.com', at:s}, sales:{...SO, at:sg}, finance:{...SO, at:fg}},
-    internal:{sales:{salesRep:'Sample rep', assignedShop:'Denver', priceLevel:'Fleet', laborRate:'Standard Labor Rate'}, finance:{creditTerms:'Net 15', taxLocation:'TX Dallas', certVerified:'Yes'}},
+    internal:{sales:{salesRep:'Sample rep', assignedShop:'Transwest Mobile Truck Repair - UT', priceLevel:'Fleet', laborRate:'Standard Labor Rate'}, finance:{creditTerms:'Net 15', taxLocation:'TX Dallas', certVerified:'Yes'}},
     csat:{overall:3, ease:3, clarity:4, time:'Longer than expected', comment:'Finding our DOT number and the tax certificate took a while.', at:s1 + H},
     log:[L(i,'Customer invited'), L(o,'Customer opened the form','customer'), L(s1,'Customer submitted','customer'), L(r,'Returned to customer'), L(s,'Customer resubmitted','customer'), L(ss,'Sales review started'), L(sg,'Director sign-off: Sales'), L(fs,'Finance review started'), L(fg,'Director sign-off: Finance')]};
   i = T - 5*D; o = i + 3*H; s = T - 30*H;
@@ -193,6 +198,27 @@ function demoDb() {
     onSnapshot: n => { const f = () => { const docs = Object.keys(store).filter(k => k.startsWith(p + '/') && k.split('/').length === p.split('/').length + 1).map(snap); n({docs, size:docs.length, empty:!docs.length, docChanges:() => [], metadata:{fromCache:false}}); }; subs.add(f); setTimeout(f, 0); return () => subs.delete(f); }});
   return {doc, collection:col};
 }
+
+/* ---------- shops, companies and the forms repository ---------- */
+const GROUPS = ['Transwest', "Kacal's", 'Naumann Hobbs'];
+/* Shop rules: sandbox/demo shops are never listed; the company comes from the shop name (Kacal's is checked first because its Fullbay name also says Transwest). */
+const isTestShop = n => /sandbox|\bdemo\b|\btest\b/i.test(n);
+const companyFor = n => /kacal/i.test(n) ? "Kacal's" : /naumann/i.test(n) ? 'Naumann Hobbs' : /transwest/i.test(n) ? 'Transwest' : '';
+const FB_SHOPS_2026_12 = ["Kacal's Auto & Truck Repair, a Transwest Mobile Company - TX", 'Naumann Hobbs- Sandbox Environment', 'Naumann/Hobbs - AZ (NOG)', 'Naumann/Hobbs - AZ (PHX)', 'Naumann/Hobbs - AZ (TUC)', 'Naumann/Hobbs - AZ (YUMA)', 'Naumann/Hobbs - CA (FONT)', 'Naumann/Hobbs - CA (SD)', 'Naumann/Hobbs - NV (LV)', 'Sandbox Demo', 'Transwest Mobile Truck Repair - AZ', 'Transwest Mobile Truck Repair - CA', 'Transwest Mobile Truck Repair - NV', 'Transwest Mobile Truck Repair - TX', 'Transwest Mobile Truck Repair - UT', 'Transwest Mobile Truck Repair LLC'];
+/* rows: names, or {name, id}. Shops are told apart by Fullbay Shop ID; without an ID, shops with the same name collapse to one. */
+const shopsFrom = rows => { const seen = new Set(), dup = {}; const out = rows.map(r => typeof r === 'object' && r ? {name:String(r.name || '').trim(), id:String(r.id || '').trim()} : {name:String(r || '').trim(), id:''}).filter(r => r.name && !isTestShop(r.name)).filter(r => { const k = r.id ? 'id:' + r.id : 'n:' + r.name.toLowerCase(); if (seen.has(k)) { if (!r.id) dup[r.name] = (dup[r.name] || 1) + 1; return false; } seen.add(k); return true; }).map(r => ({name:r.name, fbId:r.id, group:companyFor(r.name)})); out.dups = dup; return out; };
+const shopLabel = x => x.fbId ? x.name + ' · Shop ID ' + x.fbId : x.name;
+const shopKey = x => x.fbId ? 'id:' + x.fbId : 'n:' + x.name.toLowerCase();
+const DEF_SHOPS = shopsFrom(FB_SHOPS_2026_12);
+const dupNote = d => Object.entries(d || {}).map(([n, c]) => n + (c > 1 ? ' (' + c + ' shops)' : '')).join(', ');
+let shopMeta = {source:'Fullbay shop list (Dec 9, 2026 screenshot)', syncedAt:null, needIds:'Transwest Mobile Truck Repair - TX (5 shops)'};
+const gslug = g => g.replace(/[^A-Za-z]/g, '').toLowerCase();
+const DEF_DOCS = GROUPS.flatMap(g => [['W-9','w9'], ['Banking info','bank']].map(([t, k]) => ({id:k + '-' + gslug(g), group:g, title:t, auto:true})));
+let shops = DEF_SHOPS.map(x => ({...x})), docs = DEF_DOCS.map(x => ({...x})), assetsApi = null;
+const groupOf = shop => (shops.find(x => shopLabel(x) === shop) || shops.find(x => x.name === shop) || {}).group || '';
+const autoDocs = g => docs.filter(x => x.group === g && x.auto);
+const docHref = x => x && x.assetId ? '/_blob/' + encodeURIComponent(x.assetId) : x && x.url && /^(https:\/\/|data:(application\/pdf|image\/(png|jpeg));base64,)/.test(x.url) ? x.url : '';
+const docLink = (x, label) => { const h = docHref(x) || docHref(docs.find(y => y.id === x.id)); return h ? `<a href="${esc(h)}" target="_blank" rel="noopener" download="${esc(x.fileName || x.title)}">${esc(label || x.title)}</a>` : esc(label || x.title); };
 
 /* ---------- customer form definition ---------- */
 const ADDR = (p, need, line1) => [
@@ -241,6 +267,8 @@ const NEW_STEPS = [
     {k:'apPortal', l:'AP portal name and supplier setup contact', req:d=>(d.invoiceReqs||[]).includes('Submit invoices through an AP portal'), show:d=>(d.invoiceReqs||[]).includes('Submit invoices through an AP portal'), ph:'For example: Coupa, contact Jamie in AP', tip:["The supplier portal your AP team uses, such as Coupa, Ariba, Corcentric or Tungsten.", "Our billing team registers with it and submits your invoices there."]},
     {k:'payMethod', l:'Preferred payment method', type:'select', opts:['Check','ACH / bank transfer','Credit card'], req:1, tip:["How you plan to pay your invoices.", "Our billing team sets it on your account and confirms the details with your billing contact."]},
     {k:'statement', l:'How would you like to receive statements?', type:'choice', opts:['Email PDF','Print & mail (fee applies)','Customer portal'], req:1, tip:["How you receive your monthly account statement.", "We send statements that way. Email and the portal are free; print and mail carries a fee."]},
+    {k:'coiVendor', l:'Do you need a Certificate of Insurance (COI) or a vendor pack from us?', type:'checks', opts:['Certificate of Insurance (COI)','Vendor pack','None of these'], req:1, tip:["A COI is proof that we carry insurance. A vendor pack is the set of forms your company needs to add us as an approved supplier.", "Finance sends what you check and tracks it on your account setup checklist."]},
+    {k:'coiVendorTo', l:'Who should we send it to, and any requirements?', type:'textarea', req:d=>(d.coiVendor||[]).some(x=>x!=='None of these'), show:d=>(d.coiVendor||[]).some(x=>x!=='None of these'), ph:'Name and email, plus anything like additional insured wording or a link to your vendor pack', tip:["Where the COI or vendor pack should go, and anything it must include.", "Finance uses this to send the right paperwork to the right person."]},
     {k:'taxExempt', l:'Are you tax exempt?', type:'choice', opts:YN, req:1, tip:["Whether you hold a current sales-tax exemption certificate.", "Once we verify your certificate we stop charging sales tax. Until then, invoices include tax."]},
     {k:'_taxHelp', type:'note', show:d=>d.taxExempt==='Yes', html:'<strong>Don\'t have a certificate yet?</strong> Tax-exemption certificates are issued by your state\'s tax agency, and the right form depends on your state and type of business. Find your state\'s tax agency here: <a href="https://taxadmin.org/tax-agencies/" target="_blank" rel="noopener">State tax agencies (all 50 states)</a>.'},
     {k:'taxNo', l:'Tax exempt number', req:d=>d.taxExempt==='Yes', show:d=>d.taxExempt==='Yes', half:1, tip:["The certificate or permit number printed on your exemption certificate.", "We record it on your account with the certificate."]},
@@ -386,6 +414,10 @@ async function saveFile(name, data) {
   if (dl) { try { await dl.save({filename:name, data}); return; } catch (e) {} }
   showDlg(`<h2>${esc(name)}</h2><p class="small mute">Downloads are not available here. Copy this into a .csv file.</p><textarea readonly style="min-height:180px">${esc(data)}</textarea><div class="actions"><div></div><div><button type="button" data-copy="${esc(data)}">Copy</button><button type="button" class="sec" data-close>Close</button></div></div>`);
 }
+const AP_Q = [
+  {k:'thirdParty', l:'Do you use a 3rd-party company to process your invoices or payments?', type:'choice', opts:YN, req:1, tip:["An outside company that receives and pays your repair invoices for you, such as a fleet management or AP outsourcing service.", "If you use one, we send invoices and billing questions to them. If not, we need your own accounts payable contact."]},
+  {k:'thirdPartyInfo', l:'3rd-party company details', type:'textarea', req:d=>d.thirdParty==='Yes', show:d=>d.thirdParty==='Yes', ph:'Company name, contact name, email and phone, and how they want invoices sent', tip:["Who the company is and how to reach them.", "Our billing team sets them up so your invoices go to the right place the first time."]}
+];
 const CONTACT_F = [
   {k:'first', l:'First name', req:1, half:1},{k:'last', l:'Last name', req:1, half:1},
   {k:'email', l:'Email', type:'email', req:1, half:1},{k:'phone', l:'Office phone', type:'tel', half:1},
@@ -393,6 +425,8 @@ const CONTACT_F = [
   {k:'role', l:'Role', half:1},{k:'dept', l:'Department', half:1},{k:'position', l:'Position', half:1},
   {k:'text', l:'OK to text this person?', type:'choice', opts:YN, half:1, tip:["Whether this person agrees to receive text messages from us.", "We only text about their units: estimates, approvals and ready-for-pickup notices."]}
 ];
+const AP_F = CONTACT_F.map(f => ({...f, req:1}));
+const apOf = d => d && d.thirdParty === 'No' && d.ap && d.ap.email ? {...d.ap, roles:{billing:true}} : null;
 
 /* ---------- state ---------- */
 let db = null, user = null, dl = null, me = null, canEdit = false, ready = false;
@@ -423,7 +457,7 @@ function validate(i, d = acct.data) {
     rs.forEach((r, j) => { if (r.problem) e['cf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
     if (!rs.length) e._contacts = 'Your file has no contacts in it.';
     if (!upd) {
-      ROLES.forEach(([r, l]) => { if (!rs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Your file: mark who ' + l.toLowerCase() + '.'; });
+      ROLES.filter(([r]) => !(r === 'billing' && d.thirdParty === 'No')).forEach(([r, l]) => { if (!rs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Your file: mark who ' + l.toLowerCase() + '.'; });
       if (!rs.some(c => c.roles && c.roles.default)) e.role_default = 'Your file: mark one default approver.';
       if (!rs.some(c => c.roles && c.roles.invoices)) e.role_invoices = 'Your file: mark at least one person to receive invoices.';
     }
@@ -444,9 +478,13 @@ function validate(i, d = acct.data) {
       CONTACT_F.forEach(f => { const m = checkField(f, c); if (m) e['c'+j+'_'+f.k] = m; });
       if (!digits(c.phone) && !digits(c.cell)) e['c'+j+'_phone'] = 'Add an office or cell phone.';
     });
-    ROLES.forEach(([r, l]) => { if (!cs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Choose who ' + l.toLowerCase() + '.'; });
+    ROLES.filter(([r]) => !(r === 'billing' && d.thirdParty === 'No')).forEach(([r, l]) => { if (!cs.some(c => c.roles && c.roles[r])) e['role_'+r] = 'Choose who ' + l.toLowerCase() + '.'; });
     if (!cs.some(c => c.roles && c.roles.default)) e.role_default = 'Choose one default approver.';
     if (!cs.some(c => c.roles && c.roles.invoices)) e.role_invoices = 'Choose at least one person to receive invoices.';
+  }
+  if (s.extra === 'contacts') {
+    AP_Q.forEach(f => { const m = checkField(f, d); if (m) e[f.k] = m; });
+    if (d.thirdParty === 'No') AP_F.forEach(f => { const m = checkField(f, d.ap || {}); if (m) e['ap_'+f.k] = m; });
   }
   if (s.extra === 'locations' && d.unitsFile) d.unitsFile.rows.forEach((r, j) => { if (r.problem) e['uf'+j] = 'Uploaded unit row ' + (j + 2) + ': ' + r.problem; });
   if (s.extra === 'locations' && d.locationsFile) d.locationsFile.rows.forEach((r, j) => { if (r.problem) e['lf'+j] = 'Uploaded row ' + (j + 2) + ': ' + r.problem; });
@@ -494,7 +532,7 @@ function portalHtml() {
   else {
     body = `<div class="grid">${(s.fields||[]).map(f => fieldHtml(f, d)).join('')}</div>`;
     if (s.extra === 'locations') body += extraLocsHtml() + unitsHtml();
-    if (s.extra === 'contacts') body += contactsHtml();
+    if (s.extra === 'contacts') body += contactsHtml() + apHtml();
   }
   const ret = a.status === 'Returned to customer' && a.returns && a.returns.length ? `<div class="banner warn"><strong>We need a few changes.</strong> ${esc(a.returns[a.returns.length-1].comment)}<div class="small mute">Sent ${esc(ts(a.returns[a.returns.length-1].at))}. Update your answers, then submit again from Review & submit.</div></div>` : '';
   return `${ret}<div class="portal">
@@ -562,46 +600,34 @@ function contactsHtml() {
   return `${acct._notice ? `<div class="banner warn" role="status">${esc(acct._notice)}</div>` : ''}${errs._contacts ? `<div class="err">${esc(errs._contacts)}</div>` : ''}${roleErr.length ? `<div class="banner err small">${roleErr.map(esc).join('<br>')}</div>` : ''}
   ${cards}${bulkHtml('contacts')}`;
 }
-/* ---------- portal guide: one section per menu item in the Fullbay customer portal ---------- */
-const PORTAL_GUIDE = [
-  {s:'Request Service', d:'Ask the shop to work on a unit.', v:[['Request Service','videos/customer-portal-request-service.mp4','1:26']]},
-  {s:'Units', d:'See your trucks, trailers and equipment and their service history.', a:[ARTICLES[3]]},
-  {s:'Messages', d:'Read and answer messages from the shop.'},
-  {s:'Active Services', d:'Follow work in progress and approve estimates.', a:[ARTICLES[1]]},
-  {s:'Contacts', d:'Keep the right people on file for approvals, invoices and statements.', v:[['Update your contacts','videos/customer-portal-update-your-contacts.mp4','1:13']]},
-  {s:'Invoices', d:'View your invoices.'},
-  {s:'Payments', d:'Pay your balance and see past payments.', a:[ARTICLES[2]]},
-  {s:'Configuration', d:'Your company info, locations, payment methods and portal link.', v:[['Update your company info','videos/customer-portal-update-your-company-info.mp4','1:55'],['Add locations and payment methods','videos/customer-portal-add-locations-and-payment-methods.mp4','1:45']]}
-];
-function guideVideo([t, src, len]) {
-  return `<figure class="gvid"><figcaption><strong>${esc(t)}</strong> <span class="small mute">${esc(len)}</span></figcaption><video controls preload="metadata" playsinline src="${esc(src)}"></video><button type="button" class="sec gfs" data-fs="1">Full screen</button></figure>`;
+function apHtml() {
+  const d = acct.data, ap = d.ap || (d.ap = {}), cs = (d.contacts || []).filter(c => c.email);
+  const fill = cs.length ? `<div class="f"><label for="apfill">Same person as a contact above?</label><select id="apfill" data-apfill="1"><option value="">Choose a contact to copy…</option>${cs.map((c, j) => `<option value="${j}">${esc(nm(c))}</option>`).join('')}</select></div>` : '';
+  return `<div class="sub" style="margin-top:22px"><h3>Accounts payable</h3><p class="small mute">How your invoices get paid.</p>
+  <div class="grid">${AP_Q.map(f => fieldHtml(f, d)).join('')}</div>
+  ${d.thirdParty === 'No' ? `<h3 style="margin-top:14px">Accounts payable contact</h3><p class="small mute">The person in your company who pays our invoices. We set them up as your billing contact. All fields are required.</p><div class="grid">${fill}${AP_F.map(f => fieldHtml(f, ap, 'ap_', 'ap_' + f.k)).join('')}</div>` : ''}</div>`;
 }
-const GUIDE_TPL = [['customers','Customer (company info)','Your company name, phones, physical and billing address, and billing contact.'],['addresses','Addresses (locations)','Every yard or service location where we may work on your units.'],['contacts','Contacts','Everyone we should call, email or send invoices to, and what each person approves or receives.'],['units','Units','Your trucks, trailers and equipment.']];
-function tplHtml() {
-  return `<details class="gfold"><summary><span class="gname">Import templates</span><span class="small mute">${GUIDE_TPL.length} templates</span></summary><p class="small mute">Blank templates for new and current customers. Download one, fill in one row per item with Excel, save it as .xlsx or .csv, and send it to your Fleet Span contact. The Customer template has two example rows to show how to fill it in; replace them with your own. Leave any ID columns blank unless we gave you the IDs.</p>${GUIDE_TPL.map(([k, t, d]) => `<div class="vid"><div style="flex:1"><strong>${esc(t)} template</strong><div class="small mute">${esc(d)}</div></div><a class="btn" href="templates/fleet-span-${k}-template.csv" download>Download</a></div>`).join('')}</details>`;
-}
-function guideHtml(live) {
-  return `<p class="small"><a href="${esc(ARTICLES[0][1])}" target="_blank" rel="noopener">How to log in to your Fullbay customer portal</a></p>` + PORTAL_GUIDE.map(g => `<details class="gfold"><summary><span class="gname">${esc(g.s)}</span><span class="small mute">${(g.v||[]).length ? (g.v.length + (g.v.length > 1 ? ' videos' : ' video')) : 'Video coming soon'}</span></summary><p class="small mute">${esc(g.d)}</p>${(g.v || []).map(guideVideo).join('') || '<div class="vid"><span class="play" aria-hidden="true"></span><div class="small mute">Video coming soon</div></div>'}${(g.a || []).length ? `<ul class="docs">${g.a.map(([t, u]) => live ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li><span class="badge n">Locked</span> ${esc(t)} <span class="small mute">· available once your account is active</span></li>`).join('')}</ul>` : ''}</details>`).join('') + tplHtml();
+function formsHtml() {
+  const xs = acct.sentDocs || [];
+  if (!xs.length) return '';
+  return `<section class="card" style="margin-top:18px"><h2>Forms from ${esc(xs[0].group)}</h2><p class="small mute">Sent ${esc(ts(acct.sentDocsAt))}. Share these with your AP team so they can set us up as a vendor.</p><ul class="formlist">${xs.map(x => `<li>${docLink(x)}</li>`).join('')}</ul></section>`;
 }
 function needHtml() {
   const live = acct.status === 'Handed to Ops';
-  return `<section class="card" style="margin-top:18px"><h2>Your Fullbay portal: need-to-knows</h2><p class="small mute">${live ? 'Your account is active. These short guides cover each part of your portal.' : 'Watch these short videos now. The help articles unlock when your account is active in Fullbay; we will email you when it is ready.'}</p>${guideHtml(live)}</section>`;
-}
-function guidePageHtml() {
-  return `<section class="card"><h1>Your Fullbay customer portal</h1><p class="mute">Short videos for each part of your portal, in the order of the menu on the left. Tap a section to open it.</p>${guideHtml(true)}</section>`;
+  return `<section class="card" style="margin-top:18px"><h2>Your Fullbay portal: need-to-knows</h2><p class="small mute">${live ? 'Your account is active. These short guides cover what you will use most.' : 'These guides unlock when your account is active in Fullbay. We will email you when it is ready; come back here then.'}</p>${live && Object.values(VIDEOS).some(v => v.url.startsWith('https://')) ? `<h3>Videos</h3>${Object.keys(VIDEOS).filter(k => VIDEOS[k].url.startsWith('https://')).map(vid).join('')}` : ''}<ul class="docs">${ARTICLES.map(([t, u]) => live ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li><span class="badge n">Locked</span> ${esc(t)} <span class="small mute">· available once your account is active</span></li>`).join('')}</ul></section>`;
 }
 const SHOW = d => [
   ['Company details', [['Name on invoices', d.invoiceName],['Legal name', d.legalName],['Main phone', d.mainPhone],['Cell', d.cellPhone],['Fleet customer', d.isFleet],['USDOT', d.isFleet==='Yes'?d.dot:'']], 'company'],
   ['Locations', [['Physical address', addr(d,'phys')],['Usually serviced at', d.svcSame==='A different location' ? (d.svcName + ', ' + addr(d,'svc')) : 'Physical address'],['Special instructions', d.svcNotes],['Units', d.unitsFile ? d.unitsFile.rows.length + ' from uploaded file ' + d.unitsFile.name : ''],['Other locations', d.locationsFile ? d.locationsFile.rows.length + ' from uploaded file ' + d.locationsFile.name : (d.extraLocs||[]).map(x=>x.name).join(', ')]], 'locations'],
-  ['Contacts', (d.contacts||[]).map(c => [((c.first||'')+' '+(c.last||'')).trim() || 'Unnamed', [c.email, c.phone||c.cell, [...ROLES, ...RECEIVES].filter(([r])=>c.roles&&c.roles[r]).map(([,l])=>l).join(', ')].filter(Boolean).join(' · ')]).concat(d.contactsFile ? [['Uploaded contacts', d.contactsFile.rows.length + ' from ' + d.contactsFile.name]] : []), 'contacts'],
+  ['Contacts', (d.contacts||[]).map(c => [((c.first||'')+' '+(c.last||'')).trim() || 'Unnamed', [c.email, c.phone||c.cell, [...ROLES, ...RECEIVES].filter(([r])=>c.roles&&c.roles[r]).map(([,l])=>l).join(', ')].filter(Boolean).join(' · ')]).concat(d.contactsFile ? [['Uploaded contacts', d.contactsFile.rows.length + ' from ' + d.contactsFile.name, 1]] : []).concat([['3rd-party AP company', d.thirdParty==='Yes' ? 'Yes: ' + (d.thirdPartyInfo||'') : d.thirdParty, 1], ['AP contact', d.thirdParty==='No' && d.ap ? [nm(d.ap), d.ap.position, d.ap.dept, d.ap.email, 'office ' + (d.ap.phone||'—'), 'cell ' + (d.ap.cell||'—'), 'prefers ' + (d.ap.pref||'—'), 'text OK: ' + (d.ap.text||'—')].filter(Boolean).join(' · ') : '', 1]]), 'contacts'],
   ['Repair approval & POs', [['PO to schedule', d.poSchedule],['PO on invoice', d.poInvoice],['Blanket PO', d.blanket==='Yes' ? d.blanketNo : d.blanket],['Pre-authorized per job', d.preauth!=null&&d.preauth!==''?'$'+String(d.preauth).replace(/[$]/g,''):'']], 'approval'],
-  ['Billing & tax', [['Bills go to', d.billType==='Same as physical address' ? 'Physical address' : d.billType ? d.billType + ': ' + addr(d,'bill') : ''],['Invoice requirements', [...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; ')],['AP portal', d.apPortal],['Payment method', d.payMethod],['Statements', d.statement],['Tax exempt', d.taxExempt==='Yes' ? 'Yes, # ' + (d.taxNo||'') + (d.taxCert&&d.taxCert.name ? ', certificate: ' + d.taxCert.name : '') : d.taxExempt]], 'billing'],
+  ['Billing & tax', [['Bills go to', d.billType==='Same as physical address' ? 'Physical address' : d.billType ? d.billType + ': ' + addr(d,'bill') : ''],['Invoice requirements', [...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; ')],['AP portal', d.apPortal],['Payment method', d.payMethod],['Statements', d.statement],['COI / vendor pack', [...(d.coiVendor||[]), d.coiVendorTo ? 'send to: ' + d.coiVendorTo : ''].filter(Boolean).join('; ')],['Tax exempt', d.taxExempt==='Yes' ? 'Yes, # ' + (d.taxNo||'') + (d.taxCert&&d.taxCert.name ? ', certificate: ' + d.taxCert.name : '') : d.taxExempt]], 'billing'],
   ['Notes', [['Notes', d.notes]], 'notes']
 ];
 function addr(d, p) { return [d[p+'Line1'], d[p+'Line2'], d[p+'City'], [d[p+'State'], d[p+'Zip']].filter(Boolean).join(' ')].filter(Boolean).join(', '); }
 function summaryHtml(d, edit, type) {
   const st = edit ? STEPS : stepsFor(type);
-  return SHOW(d).filter(x => st.some(s => s.id === x[2])).map(([t, rows, id]) => [t, (type === 'update' && id === 'contacts' && d.contactsFile) ? rows.slice(-1) : rows, st.findIndex(s => s.id === id)]).map(([t, rows, si]) => `<div class="sub sum"><h3 style="display:flex;justify-content:space-between">${esc(t)}${edit ? `<button type="button" class="link" data-go="${si}">Edit</button>` : ''}</h3><dl>${rows.filter(r => r[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') || '<dd class="mute">Nothing entered</dd>'}</dl></div>`).join('');
+  return SHOW(d).filter(x => st.some(s => s.id === x[2])).map(([t, rows, id]) => [t, (type === 'update' && id === 'contacts' && d.contactsFile) ? rows.filter(r => r[2]) : rows, st.findIndex(s => s.id === id)]).map(([t, rows, si]) => `<div class="sub sum"><h3 style="display:flex;justify-content:space-between">${esc(t)}${edit ? `<button type="button" class="link" data-go="${si}">Edit</button>` : ''}</h3><dl>${rows.filter(r => r[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') || '<dd class="mute">Nothing entered</dd>'}</dl></div>`).join('');
 }
 function reviewHtml() {
   const missing = STEPS.map((s, i) => [s, i]).filter(([s, i]) => s.fields || s.extra).filter(([s, i]) => Object.keys(validate(i)).length);
@@ -614,7 +640,7 @@ function reviewHtml() {
 }
 function doneHtml() {
   const a = acct, c = a.csat;
-  if (c && c.at) return `<div class="card"><h1>Thank you</h1><p>Your information is with our team. Your account is set up by our Sales and Finance teams, and you will hear from us when it is ready.</p><p class="mute small">Submitted ${esc(ts(a.submittedAt))}. Status: ${esc(a.status)}.</p></div>${needHtml()}`;
+  if (c && c.at) return `<div class="card"><h1>Thank you</h1><p>Your information is with our team. Your account is set up by our Sales and Finance teams, and you will hear from us when it is ready.</p><p class="mute small">Submitted ${esc(ts(a.submittedAt))}. Status: ${esc(a.status)}.</p></div>${formsHtml()}${needHtml()}`;
   const q = (k, l) => `<div class="f"><div class="legend">${esc(l)}</div><div class="stars" role="group" aria-label="${esc(l)}">${[1,2,3,4,5].map(n => `<button type="button" data-csat="${k}" data-v="${n}" aria-pressed="${a._c && a._c[k]===n}">${n}</button>`).join('')}</div><div class="small mute">1 = poor · 5 = excellent</div></div>`;
   const tc = a._c && a._c.time;
   return `<div class="banner ok"><strong>Submitted.</strong> Thanks! We received your information ${esc(ts(a.submittedAt))}. Our team will review it and reach out if anything is unclear.</div>
@@ -622,7 +648,7 @@ function doneHtml() {
   <div class="grid">${q('overall','Overall, how was onboarding with Fleetspan?')}${q('ease','How easy was this form to use?')}${q('clarity','How clear were the questions and help tips?')}
   <div class="f"><div class="legend">Did it take about as long as you expected?</div><div class="opts">${['Faster than expected','About right','Longer than expected'].map(o => `<label class="opt"><input type="radio" name="ctime" value="${esc(o)}" ${tc===o?'checked':''}>${esc(o)}</label>`).join('')}</div></div>
   <div class="f"><label for="ccomment">What would have made this easier? (optional)</label><textarea id="ccomment">${esc((a._c && a._c.comment) || '')}</textarea></div></div>
-  <div class="actions"><div></div><div><button type="button" data-act="csat">Send feedback</button></div></div></section>${needHtml()}`;
+  <div class="actions"><div></div><div><button type="button" data-act="csat">Send feedback</button></div></div></section>${formsHtml()}${needHtml()}`;
 }
 
 /* ---------- portal events ---------- */
@@ -632,6 +658,7 @@ function setVal(t) {
   if (p.startsWith('c')) obj = acct.data.contacts[+p.slice(1).split('_')[0]];
   else if (p.startsWith('x')) obj = acct.data.extraLocs[+p.slice(1).split('_')[0]];
   else if (p === 'sub_') obj = acct.submitter = acct.submitter || {};
+  else if (p === 'ap_') obj = acct.data.ap = acct.data.ap || {};
   if (t.dataset.confirm) obj[k] = t.checked ? 'Yes' : '';
   else if (t.type === 'checkbox') { const cur = new Set(obj[k] || []); t.checked ? cur.add(t.value) : cur.delete(t.value); if (t.value==='None of these' && t.checked) cur.forEach(v=>v!=='None of these'&&cur.delete(v)); else if (t.checked) cur.delete('None of these'); obj[k] = [...cur]; }
   else if (t.type === 'file') { const f = t.files[0]; obj[k] = f ? {name:f.name, size:f.size, type:f.type} : null; }
@@ -775,7 +802,7 @@ function taskOf(a) {
   return {status:'Open', method:pm, createdAt:a.submittedAt, virtual:true};
 }
 const taskOpen = a => { const t = taskOf(a); return !!t && t.status !== 'Done'; };
-function billContact(d) { const cs = (d && (d.contactsFile ? d.contactsFile.rows : d.contacts)) || []; return cs.find(c => c.roles && c.roles.billing) || cs.find(c => c.roles && c.roles.invoices) || null; }
+function billContact(d) { const ap = apOf(d); if (ap) return ap; const cs = (d && (d.contactsFile ? d.contactsFile.rows : d.contacts)) || []; return cs.find(c => c.roles && c.roles.billing) || cs.find(c => c.roles && c.roles.invoices) || null; }
 function taskHtml(a) {
   const t = taskOf(a);
   if (!t) return `<div class="stage"><h3>Biller task · collect payment details</h3><p class="small mute">Created automatically when the customer submits with a preferred payment method.</p></div>`;
@@ -861,7 +888,7 @@ function badgeCls(s) { return s === 'Handed to Ops' ? 'g' : s === 'Returned to c
 const SAMPLE_LIST = ' (sample list: replace with your approved list)';
 const SALES_F = [
   {k:'salesRep', l:'Sales rep', req:1, half:1},
-  {k:'assignedShop', l:'Assigned shop', type:'select', opts:['Houston (KAC)','Phoenix','Denver','Albuquerque'], req:1, half:1, tip:'Sample list: replace with your approved shop list.'},
+  {k:'assignedShop', l:'Assigned shop', type:'select', get opts() { return shops.map(shopLabel); }, req:1, half:1, tip:"Each shop belongs to Transwest, Kacal's or Naumann Hobbs, and that decides which company's forms the customer is sent. Manage shops on the Documents page."},
   {k:'customerGroup', l:'Customer group', type:'select', opts:['Fleet','National account','Retail','Government'], half:1, tip:'Sample list.'},
   {k:'priceLevel', l:'Price level', type:'select', opts:['Fleet','List','Wholesale','Internal-Cost'], req:1, half:1},
   {k:'laborRate', l:'Default labor rate', type:'select', opts:['Standard Labor Rate','Fleet Labor Rate','Mobile Labor Rate'], req:1, half:1, tip:'Sample list. Pick from approved rates only, so no new duplicate labor rates are created.'},
@@ -874,8 +901,19 @@ const FIN_F = [
   {k:'taxLocation', l:'Tax location (rate)', req:1, half:1, tip:'Signed off by Finance. Never auto-populated.'},
   {k:'fees', l:'Fees', half:1, ph:'Include the mail-statement fee if they chose print & mail'},
   {k:'portalOn', l:'Customer portal on', type:'choice', opts:YN, half:1},
-  {k:'certVerified', l:'Tax certificate verified (name matches)', type:'choice', opts:YN, half:1, req:a=>a._exempt, show:a=>a._exempt}
+  {k:'certVerified', l:'Tax certificate verified (name matches)', type:'choice', opts:YN, half:1, req:a=>a._exempt, show:a=>a._exempt},
+  {k:'coiSent', l:'COI sent to customer', type:'choice', opts:YN, half:1, req:a=>a._coi, show:a=>a._coi},
+  {k:'vendorPackDone', l:'Vendor pack completed and returned', type:'choice', opts:YN, half:1, req:a=>a._vp, show:a=>a._vp}
 ];
+const finCtx = a => { const d = a.data || {}, cv = d.coiVendor || []; return {...((a.internal || {}).finance || {}), _exempt: d.taxExempt === 'Yes', _coi: cv.includes('Certificate of Insurance (COI)'), _vp: cv.includes('Vendor pack')}; };
+function salesFormsHtml(a, sales, signed) {
+  if (signed && a.sentDocsAt) return (a.sentDocs || []).length ? `<div class="banner ok small" style="margin-top:12px"><strong>${esc(a.sentDocs[0].group)} forms sent to the customer</strong> ${esc(ts(a.sentDocsAt))}: ${a.sentDocs.map(x => docLink(x)).join(', ')}</div>` : `<div class="banner warn small" style="margin-top:12px">No forms were sent at sign-off: none had a file attached in Documents.</div>`;
+  const g = groupOf(sales.assignedShop);
+  if (!sales.assignedShop) return '<p class="small mute">Pick the assigned shop to see which company forms the customer will be sent.</p>';
+  if (!g) return '<div class="banner warn small" style="margin-top:12px">This shop is not linked to a company. Link it on the Documents page so the right forms are sent.</div>';
+  const xs = autoDocs(g), ready = xs.filter(x => docHref(x)), missing = xs.filter(x => !docHref(x));
+  return `<div class="banner small" style="margin-top:12px"><strong>${esc(g)} forms</strong> are sent to the customer automatically at the Sales sign-off: ${ready.length ? ready.map(x => docLink(x)).join(', ') : 'none attached yet'}.${missing.length ? `<div class="late" style="margin-top:4px">No file attached yet: ${missing.map(x => esc(x.title)).join(', ')}. Attach it on the Documents page or it will not be sent.</div>` : ''}</div>`;
+}
 function nameOf(id) {
   if (!id) return '—'; if (id === 'customer') return 'Customer'; if (id === 'sample') return 'Sample staff';
   if (names[id] != null) return names[id] || 'Someone';
@@ -898,7 +936,7 @@ function detailHtml(a) {
   const pre = a.status === 'Invited' || a.status === 'In progress' || a.status === 'Returned to customer';
   const lockS = !!s.sales || pre, lockF = !!s.finance || !s.sales, lockE = !!s.entered;
   const x = stages(a), w = waitingOn(a);
-  const fctx = {...fin, _exempt: a.data && a.data.taxExempt === 'Yes'};
+  const fctx = finCtx(a), cv = ((a.data || {}).coiVendor || []).filter(x => x !== 'None of these');
   const fset = (F, d, p, lock) => `<fieldset ${lock?'disabled':''} style="border:0;padding:0;margin:0"><div class="grid">${F.map(f => fieldHtml(f, d, p, p+f.k)).join('')}</div></fieldset>`;
   return `<div class="card"><div class="steph"><h2>${esc(a.company)}${typeBadge(a)}</h2><span class="badge ${badgeCls(a.status)}">${esc(a.status)}</span></div>
   <p class="small mute">Invited ${esc(ts(a.invitedAt))}${a.invite && a.invite.email ? ' · ' + esc(a.invite.name || '') + ' &lt;' + esc(a.invite.email) + '&gt;' : ''} · opened ${esc(ts(a.firstOpenedAt))} · submitted ${esc(ts(a.submittedAt))}${w ? ` · <span class="${isLate(w)?'late':''}">waiting on ${esc(w.team)} for ${esc(dur(now()-w.since))}</span>` : ''}</p>
@@ -910,11 +948,12 @@ function detailHtml(a) {
 
   <div class="stage"><h3>1 · Sales review <span class="small mute">${x.sales != null ? 'Took ' + esc(dur(x.sales)) : ''}</span></h3>
     ${pre ? '<p class="small mute">Opens when the customer submits.</p>' : st.sales ? stampHtml(st.sales, 'Review started by') : `<button type="button" data-adm="start" data-team="sales">Start Sales review</button> <span class="small mute">Stamps who picked it up and when.</span>`}
-    ${fset(SALES_F, sales, 's_', lockS || !st.sales)}
+    ${fset(SALES_F, sales, 's_', lockS || !st.sales)}${!pre ? salesFormsHtml(a, sales, !!s.sales) : ''}
     ${s.sales ? stampHtml(s.sales, 'Signed off') : !pre && st.sales ? `<div class="actions"><div><button type="button" class="sec" data-adm="return">Return to customer</button></div><div><button type="button" data-adm="signSales">Director sign-off: Sales</button></div></div>` : ''}
   </div>
   <div class="stage"><h3>2 · Finance review <span class="small mute">${x.finance != null ? 'Took ' + esc(dur(x.finance)) : ''}</span></h3>
     ${!s.sales ? '<p class="small mute">Opens after the Sales sign-off.</p>' : st.finance ? stampHtml(st.finance, 'Review started by') : `<button type="button" data-adm="start" data-team="finance">Start Finance review</button>`}
+    ${cv.length ? `<div class="banner warn small"><strong>Customer requested:</strong> ${cv.map(esc).join(' and ')}${a.data.coiVendorTo ? ' · <strong>Send to:</strong> ' + esc(a.data.coiVendorTo) : ''}. Finance must confirm each one below before signing off.</div>` : ''}
     ${fset(FIN_F, fctx, 'f_', lockF || !st.finance)}
     ${s.finance ? stampHtml(s.finance, 'Signed off') : s.sales && st.finance ? `<div class="actions"><div><button type="button" class="sec" data-adm="returnSales">Return to Sales</button></div><div><button type="button" data-adm="signFin">Director sign-off: Finance</button></div></div>` : ''}
   </div>
@@ -965,6 +1004,10 @@ function adminClick(e) {
   if (t.dataset.copyLink) { navigator.clipboard.writeText(linkFor(t.dataset.copyLink)).then(() => t.textContent = 'Copied', () => showDlg(`<p>Copy this link:</p><input readonly value="${esc(linkFor(t.dataset.copyLink))}"><div class="actions"><div></div><div><button type="button" data-close>Close</button></div></div>`)); return; }
   const act = t.dataset.act;
   if (act === 'lookup') return doLookup();
+  if (act === 'adddoc') { const ti = ($('#ndTitle').value || '').trim().slice(0, 80), g = $('#ndGroup').value; if (!ti) return $('#ndTitle').focus(); return saveSetting('docs', [...docs, {id:'d' + now().toString(36) + Math.random().toString(36).slice(2, 6), group:g, title:ti, auto:true}]); }
+  if (act === 'rmdoc') { const x = docs.find(y => y.id === t.dataset.id); return showDlg(`<h2>Remove ${esc(x ? x.group + ' ' + x.title : 'this form')}?</h2><p>It stops being sent to new customers. Customers who already received it keep their copy.</p><div class="actions"><div></div><div><button type="button" data-dlgact="rmdoc" data-id="${esc(t.dataset.id)}">Remove form</button><button type="button" class="sec" data-close>Cancel</button></div></div>`); }
+  if (act === 'addshop') { const n = ($('#nsName').value || '').trim().slice(0, 80), id = ($('#nsId').value || '').trim().slice(0, 30), g = $('#nsGroup').value; if (!n) return $('#nsName').focus(); if (shops.some(x => shopKey(x) === shopKey({name:n, fbId:id}) || (!id && x.name.toLowerCase() === n.toLowerCase()))) return showDlg('<p>That shop is already on the list.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>'); return saveSetting('shops', [...shops, {name:n, fbId:id, group:g}]); }
+  if (act === 'rmshop') { const j = +t.dataset.i; return saveSetting('shops', shops.filter((x, k) => k !== j)); }
   if (act === 'statusf') { statusFilter = statusFilter === t.dataset.s ? '' : t.dataset.s; render(); const sec = $('#statusSec'); if (sec && statusFilter) sec.scrollIntoView({block:'start'}); return; }
   if (act === 'newinvite') return showDlg(`<h2>Invite a customer</h2><p class="small mute">Creates their onboarding record and a link to send. The invite time starts the time-to-value clock.</p><div class="f"><div class="legend">Type</div><div class="opts"><label class="opt"><input type="radio" name="ntype" value="new" checked> New customer</label><label class="opt"><input type="radio" name="ntype" value="update"> Current customer update</label></div><p class="small mute">For a current customer, if the email matches a contact in Fullbay their details are pulled in (demo: sample directory).</p></div><div class="grid"><div class="f"><label for="nc">Company</label><input id="nc"></div><div class="f half"><label for="nn">Contact name</label><input id="nn"></div><div class="f half"><label for="ne">Contact email</label><input id="ne" type="email"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="create">Create invite</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   if (act === 'targets') return showDlg(`<h2>Team targets</h2><p class="small mute">Hours from hand-off to sign-off. Anything waiting longer shows in red.</p><div class="grid"><div class="f half"><label for="tsl">Sales (hours)</label><input id="tsl" inputmode="decimal" value="${targets.sales}"></div><div class="f half"><label for="tfn">Finance (hours)</label><input id="tfn" inputmode="decimal" value="${targets.finance}"></div><div class="f half"><label for="ten">Fullbay entry (hours)</label><input id="ten" inputmode="decimal" value="${targets.entry}"></div></div><div class="actions"><div></div><div><button type="button" data-dlgact="targets">Save targets</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
@@ -976,11 +1019,14 @@ function adminClick(e) {
   if (adm === 'return') return showDlg(`<h2>Return to customer</h2><p>Tell the customer exactly what to fix. They see this at the top of their form. The clock pauses for your team while it is with them.</p><div class="f"><label for="rc">Message to the customer</label><textarea id="rc"></textarea></div><div class="actions"><div></div><div><button type="button" data-dlgact="return">Return to customer</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   if (adm === 'returnSales') return showDlg(`<h2>Return to Sales</h2><div class="f"><label for="rs">What needs to change?</label><textarea id="rs"></textarea></div><p class="small mute">This reopens the Sales sign-off.</p><div class="actions"><div></div><div><button type="button" data-dlgact="returnSales">Return to Sales</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   if (adm === 'signSales' || adm === 'signFin') {
-    const sales = adm === 'signSales', F = sales ? SALES_F : FIN_F, d = sales ? ((a.internal||{}).sales||{}) : {...((a.internal||{}).finance||{}), _exempt: a.data.taxExempt === 'Yes'};
-    const miss = a.type === 'update' ? [] : F.filter(f => checkField(f, d)).map(f => f.l);
+    const sales = adm === 'signSales', F = sales ? SALES_F : FIN_F, d = sales ? ((a.internal||{}).sales||{}) : finCtx(a);
+    const miss = a.type === 'update' ? [] : F.filter(f => checkField(f, d)).map(f => f.l), has = l => miss.includes(l);
     if (a.type !== 'update' && !sales && d._exempt && d.certVerified !== 'Yes') miss.push('Tax certificate must be verified as Yes');
+    if (!sales && d._coi && d.coiSent !== 'Yes' && !has('COI sent to customer')) miss.push('COI sent to customer must be Yes');
+    if (!sales && d._vp && d.vendorPackDone !== 'Yes' && !has('Vendor pack completed and returned')) miss.push('Vendor pack completed and returned must be Yes');
     if (miss.length) return showDlg(`<h2>Not ready to sign</h2><p>Fill these first:</p><ul>${miss.map(m => `<li>${esc(m)}</li>`).join('')}</ul><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
-    return showDlg(`<h2>Director sign-off: ${sales?'Sales':'Finance'}</h2><p>Your name, the date and the time are recorded on this account.</p><label class="opt"><input type="checkbox" id="dirok"> I am the ${esc(DIRECTOR)} and I approve this ${sales?'Sales':'Finance'} setup.</label><div class="actions"><div></div><div><button type="button" data-dlgact="${adm}">Sign off</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
+    const sg = sales ? groupOf(d.assignedShop) : '', sx = sg ? autoDocs(sg).filter(x => docHref(x)) : [];
+    return showDlg(`<h2>Director sign-off: ${sales?'Sales':'Finance'}</h2><p>Your name, the date and the time are recorded on this account.</p>${sales ? `<p class="small">${sx.length ? `These ${esc(sg)} forms are sent to the customer when you sign: ${sx.map(x => esc(x.title)).join(', ')}.` : `<span class="late">No ${esc(sg || 'company')} forms are attached, so none will be sent.</span>`}</p>` : ''}<label class="opt"><input type="checkbox" id="dirok"> I am the ${esc(DIRECTOR)} and I approve this ${sales?'Sales':'Finance'} setup.</label><div class="actions"><div></div><div><button type="button" data-dlgact="${adm}">Sign off</button><button type="button" class="sec" data-close>Cancel</button></div></div>`);
   }
   if (adm === 'files') return downloadFiles(a);
   if (adm === 'taskAssign' || adm === 'taskDone' || adm === 'taskReopen') {
@@ -1019,6 +1065,7 @@ function adminDialogAction(t) {
     targets = {sales:v('#tsl'), finance:v('#tfn'), entry:v('#ten')};
     db.doc('settings/targets').set(targets).catch(() => {}); $('#dlg').close(); return render();
   }
+  if (act === 'rmdoc') { $('#dlg').close(); return saveSetting('docs', docs.filter(x => x.id !== t.dataset.id)); }
   if (act === 'delsample') { accounts.filter(x => x.sample).forEach(x => db.doc('accounts/' + x.id).delete().catch(() => {})); $('#dlg').close(); return; }
   if (!a) return;
   const s = {...(a.signoffs||{})};
@@ -1029,8 +1076,89 @@ function adminDialogAction(t) {
     const sales = act === 'signSales';
     s[sales ? 'sales' : 'finance'] = {by:me, at:now(), role:DIRECTOR};
     $('#dlg').close();
-    return writeAcct(a, {signoffs:s, status: sales ? 'Sales signed off' : 'Finance signed off'}, {action: 'Director sign-off: ' + (sales ? 'Sales' : 'Finance')});
+    const upd = {signoffs:s, status: sales ? 'Sales signed off' : 'Finance signed off'};
+    if (sales) {
+      const g = groupOf(((a.internal || {}).sales || {}).assignedShop), t0 = now();
+      upd.sentDocs = g ? autoDocs(g).filter(x => docHref(x)).map(x => ({id:x.id, group:g, title:x.title, fileName:x.fileName || '', assetId:x.assetId || ''})) : [];
+      upd.sentDocsAt = t0;
+      writeAcct(a, upd, {action: 'Director sign-off: Sales'}, true);
+      return writeAcct(a, {}, {action: upd.sentDocs.length ? 'Forms sent to customer' : 'No forms sent', detail: upd.sentDocs.length ? g + ': ' + upd.sentDocs.map(x => x.title).join(', ') : (g ? 'No ' + g + ' forms attached in Documents' : 'Shop not linked to a company')});
+    }
+    return writeAcct(a, upd, {action: 'Director sign-off: Finance'});
   }
+}
+
+/* ---------- admin: documents repository ---------- */
+function docsHtml() {
+  const gsel = (attrs, cur) => `<select ${attrs}>${cur ? '' : '<option value="" selected>Choose…</option>'}${GROUPS.map(g => `<option ${g === cur ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>`;
+  const canUp = !!assetsApi || DEMO;
+  return `<div class="steph"><div><span class="lbl mute">Documents · forms sent automatically</span><h1>Company forms repository</h1></div></div>
+  <p class="mute">Each shop belongs to one company. When Sales signs off a new customer, the customer is sent every form below that has <strong>Auto-send</strong> checked for their shop's company. The forms show up in the customer's portal and the send is recorded in the activity log.</p>
+  ${canUp ? '' : '<div class="banner warn small">Uploading files needs editor access to this page.</div>'}
+  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <section class="card"><h2>Forms by company</h2>
+  ${GROUPS.map(g => `<div class="sub"><h3>${esc(g)}</h3>${docs.filter(x => x.group === g).map(x => `<div class="docrow">
+    <div><strong>${esc(x.title)}</strong><div class="small">${docHref(x) ? `${docLink(x, x.fileName || 'View file')}<div class="mute">Attached ${esc(ts(x.uploadedAt))}${x.uploadedByName ? ' by ' + esc(x.uploadedByName) : ''}</div>` : '<span class="late">No file attached</span>'}</div></div>
+    <label class="opt"><input type="checkbox" data-docauto="${esc(x.id)}" ${x.auto ? 'checked' : ''}> Auto-send</label>
+    <div class="inrow" style="flex-wrap:nowrap">${canUp ? `<label class="filebtn">${docHref(x) ? 'Replace' : 'Attach'} file<input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" data-docfile="${esc(x.id)}"></label>` : ''}<button type="button" class="link" data-act="rmdoc" data-id="${esc(x.id)}">Remove</button></div>
+  </div>`).join('') || '<p class="small mute">No forms yet.</p>'}</div>`).join('')}
+  <h3 style="margin-top:16px">Add a form</h3>
+  <div class="inrow"><input id="ndTitle" placeholder="Form name, for example Credit application">${gsel('id="ndGroup" aria-label="Company"', GROUPS[0])}<button type="button" class="sec" data-act="adddoc">Add form</button></div>
+  <p class="small mute">PDF, PNG or JPG. Every new customer of that company receives the file, so attach the version meant for customers.</p></section>
+  <section class="card"><h2>Shops</h2><p class="small mute">The Assigned shop list in Sales review comes from here. Sandbox and demo shops are left out automatically, and each shop's company is set from its name.</p>
+  <div class="banner small"><strong>Source:</strong> ${esc(shopMeta.source)}${shopMeta.syncedAt ? ' · updated ' + esc(ts(shopMeta.syncedAt)) : ''}</div>
+  <div class="inrow" style="margin-bottom:14px"><label class="filebtn">Refresh from Fullbay shop export<input type="file" accept=".csv,.xlsx" data-shopfile="1"></label><span class="small mute">CSV or Excel with Shop Name and Shop ID columns.</span></div>
+  ${shopMeta.needIds ? `<div class="banner err small"><strong>Shop IDs needed.</strong> These names are used by more than one shop in Fullbay, so they show once until you refresh from an export that includes the Shop ID: ${esc(shopMeta.needIds)}.</div>` : ''}
+  ${shops.some(x => !x.group) ? '<div class="banner err small">Some shops did not match a company by name. Pick the company for each one below, or their customers get no forms.</div>' : ''}
+  <div class="scroll"><table class="shoptbl"><thead><tr><th>Shop</th><th>Shop ID</th><th>Company</th><th></th></tr></thead><tbody>${shops.map((x, j) => `<tr><td>${esc(x.name)}</td><td>${x.fbId ? esc(x.fbId) : '<span class="mute">—</span>'}</td><td>${x.group ? '' : '<span class="late small">Pick a company</span>'}${gsel(`data-shopgroup="${j}" aria-label="Company for ${esc(x.name)}"`, x.group)}</td><td><button type="button" class="link" data-act="rmshop" data-i="${j}">Remove</button></td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:16px">Add a shop</h3>
+  <div class="inrow"><input id="nsName" placeholder="Shop name"><input id="nsId" placeholder="Shop ID" style="flex:0 1 110px">${gsel('id="nsGroup" aria-label="Company"', GROUPS[0])}<button type="button" class="sec" data-act="addshop">Add shop</button></div>
+  </section></div>`;
+}
+function saveSetting(key, list, meta) {
+  if (key === 'docs') docs = list; else { shops = list; shopMeta = meta || {...shopMeta, source:'Edited on this page', syncedAt:now()}; }
+  render();
+  return db.doc('settings/' + key).set(key === 'shops' ? {list, ...shopMeta} : {list}).catch(() => showDlg('<h2>Not saved</h2><p>Only editors of this page can change documents and shops.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>'));
+}
+async function handleDocUpload(t) {
+  const f = t.files[0], id = t.dataset.docfile; t.value = ''; if (!f) return;
+  const okType = /^(application\/pdf|image\/png|image\/jpeg)$/.test(f.type) && /\.(pdf|png|jpe?g)$/i.test(f.name);
+  if (!okType) return showDlg('<h2>That file type is not accepted</h2><p>Attach a PDF, PNG or JPG.</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>');
+  const base = {fileName:f.name.slice(0, 120), uploadedAt:now(), uploadedBy:me, uploadedByName:names[me] || ''};
+  try {
+    let upd;
+    if (assetsApi) { const r = await assetsApi.upload(f); upd = {...base, assetId:r.id, url:''}; }
+    else if (DEMO) {
+      if (f.size > 1.5 * 1024 * 1024) throw new Error('size');
+      const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+      upd = {...base, assetId:'', url};
+    } else throw new Error('perm');
+    await saveSetting('docs', docs.map(x => x.id === id ? {...x, ...upd} : x));
+  } catch (e) {
+    showDlg(`<h2>Not attached</h2><p>${e && e.message === 'size' ? 'In the demo, files must be under 1.5 MB.' : e && e.message === 'perm' ? 'Uploading needs editor access to this page.' : 'The upload did not go through. Try again.'}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
+  }
+}
+async function handleShopUpload(t) {
+  const f = t.files[0]; t.value = ''; if (!f) return;
+  const no = m => showDlg(`<h2>Shop list not updated</h2><p>${m}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
+  try {
+    if (!/\.(csv|xlsx)$/i.test(f.name) || f.size > 2 * 1024 * 1024) return no('Upload the Fullbay shop list as a CSV or Excel (.xlsx) file under 2 MB.');
+    const rows = await readTable(f), hi = (rows[0] || []).map(normH), j = hi.findIndex(h => h === 'shopname' || h === 'shop' || h === 'name'), k = hi.findIndex(h => h === 'shopid' || h === 'id' || h === 'fullbayshopid');
+    if (j < 0) return no('The file needs a column named Shop Name.');
+    const fresh = shopsFrom(rows.slice(1).map(r => ({name:r[j], id:k >= 0 ? r[k] : ''})));
+    if (!fresh.length) return no('No shops were found in the file.');
+    const keep = Object.fromEntries(shops.filter(x => x.group).flatMap(x => [[shopKey(x), x.group], ['n:' + x.name.toLowerCase(), x.group]]));
+    const list = fresh.map(x => ({...x, group: x.group || keep[shopKey(x)] || keep['n:' + x.name.toLowerCase()] || ''}));
+    const same = (x, y) => shopKey(x) === shopKey(y) || ((!x.fbId || !y.fbId) && x.name.toLowerCase() === y.name.toLowerCase()), added = list.filter(x => !shops.some(y => same(x, y))).length, gone = shops.filter(y => !list.some(x => same(x, y))).length, need = dupNote(fresh.dups);
+    await saveSetting('shops', list, {source:'Fullbay shop export: ' + f.name.slice(0, 80), syncedAt:now(), needIds:need});
+    showDlg(`<h2>Shop list updated</h2><p>${list.length} shops loaded from Fullbay: ${added} new, ${gone} no longer in Fullbay. Sandbox and demo shops were left out.${k < 0 ? ' The file had no Shop ID column.' : ''}${need ? ' Some names are shared by more than one shop and need a Shop ID: ' + esc(need) + '.' : ''}</p><div class="actions"><div></div><div><button type="button" data-close>OK</button></div></div>`);
+  } catch (e) { no('We could not read that file. Export the shop list from Fullbay again and retry.'); }
+}
+let settingsOn = false;
+function startSettings() {
+  if (settingsOn || !db) return; settingsOn = true;
+  db.doc('settings/shops').onSnapshot(x => { const v = x.exists ? x.data() : null; if (v && Array.isArray(v.list)) { shops = v.list.filter(y => y && y.name && !isTestShop(y.name)); shopMeta = {source:v.source || 'Edited on this page', syncedAt:v.syncedAt || null, needIds:v.needIds || ''}; render(); } }, () => {});
+  db.doc('settings/docs').onSnapshot(x => { if (x.exists && Array.isArray(x.data().list)) { docs = x.data().list; if (!location.hash.startsWith('#portal-')) render(); } }, () => {});
 }
 
 /* ---------- import files ---------- */
@@ -1038,7 +1166,9 @@ const csv = rows => rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g,
 const yn = v => v === 'Yes' ? 'Yes' : v === 'No' ? 'No' : '';
 function files(a) {
   const d = a.data || {}, upd = a.type === 'update', fb = a.fullbay || {}, em = c => String(c.email || '').toLowerCase();
-  const cs = d.contactsFile ? d.contactsFile.rows : (d.contacts || []), bc = cs.find(c => c.roles && c.roles.billing) || {}, same = d.billType === 'Same as physical address';
+  const cs0 = d.contactsFile ? d.contactsFile.rows : (d.contacts || []), apc = apOf(d);
+  const cs = !apc ? cs0 : cs0.some(c => em(c) === em(apc)) ? cs0.map(c => em(c) === em(apc) ? {...c, ...apc, roles:{...(c.roles || {}), billing:true}} : c) : [...cs0, apc];
+  const bc = apc ? (cs.find(c => em(c) === em(apc)) || apc) : (cs.find(c => c.roles && c.roles.billing) || {}), same = d.billType === 'Same as physical address';
   const B = k => same ? d['phys' + k] : d['bill' + k];
   const stmt = {'Email PDF':'Email','Print & mail (fee applies)':'Mail','Customer portal':'Portal'}[d.statement] || '';
   const cm = {'Company Name':d.invoiceName,'Customer Main Phone':d.mainPhone,'Customer Secondary Phone':d.cellPhone,'DOT #':d.isFleet==='Yes'?d.dot:'',
@@ -1048,8 +1178,8 @@ function files(a) {
     'Billing Contact First Name':bc.first||'Not Provided','Billing Contact Last Name':bc.last,'Preferred Method of Contact':bc.pref,'Billing Contact Email':bc.email,'Billing Contact Phone':bc.phone,'Billing Contact Cell Phone':bc.cell,'Billing Contact Role':bc.role,'Billing Contact Allows Text Messages':yn(bc.text)||'No',
     'Billing Address Name':same?'Main Location':d.billType,'Billing Address Line 1':B('Line1'),'Billing Address Line 2':B('Line2'),'Billing Address City':B('City'),'Billing Address State':B('State'),'Billing Address Zip/Postal Code':B('Zip'),'Billing Address Country':B('Country')||'US',
     'Statement Preference':stmt,'Attach PDF':d.statement==='Email PDF'?'Yes':'No',
-    'Legal Business Name (manual)':d.legalName,'Billing Contact Department (manual)':bc.dept,'Billing Contact Position (manual)':bc.position,'Billing Address Type (manual)':d.billType,'Tax Exempt Certificate on File (manual)':d.taxCert&&d.taxCert.name?'Yes: '+d.taxCert.name:(d.taxExempt==='Yes'?'No':''),'Invoice Requirements (manual)':[...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; '),'AP Portal (manual)':d.apPortal};
-  if (upd) ['PO Required to Create SO','PO Required to Create Invoice','Blanket PO #','Pre-Auth Dollar Threshold','Taxable','Tax Exempt #','Payment Method','Billing Address Name','Billing Address Line 1','Billing Address Line 2','Billing Address City','Billing Address State','Billing Address Zip/Postal Code','Billing Address Country','Statement Preference','Attach PDF','Billing Address Type (manual)','Tax Exempt Certificate on File (manual)','Invoice Requirements (manual)','AP Portal (manual)'].forEach(k => cm[k] = '');
+    'Legal Business Name (manual)':d.legalName,'Billing Contact Department (manual)':bc.dept,'Billing Contact Position (manual)':bc.position,'Billing Address Type (manual)':d.billType,'Tax Exempt Certificate on File (manual)':d.taxCert&&d.taxCert.name?'Yes: '+d.taxCert.name:(d.taxExempt==='Yes'?'No':''),'Invoice Requirements (manual)':[...(d.invoiceReqs||[]), d.invoiceOther].filter(Boolean).join('; '),'AP Portal (manual)':d.apPortal,'Third-Party AP Company (manual)':d.thirdParty==='Yes'?d.thirdPartyInfo:(d.thirdParty==='No'?'No':''),'COI / Vendor Pack Requested (manual)':[...(d.coiVendor||[]), d.coiVendorTo ? 'Send to: ' + d.coiVendorTo : ''].filter(Boolean).join('; ')};
+  if (upd) ['PO Required to Create SO','PO Required to Create Invoice','Blanket PO #','Pre-Auth Dollar Threshold','Taxable','Tax Exempt #','Payment Method','Billing Address Name','Billing Address Line 1','Billing Address Line 2','Billing Address City','Billing Address State','Billing Address Zip/Postal Code','Billing Address Country','Statement Preference','Attach PDF','Billing Address Type (manual)','Tax Exempt Certificate on File (manual)','Invoice Requirements (manual)','AP Portal (manual)','COI / Vendor Pack Requested (manual)'].forEach(k => cm[k] = '');
   if (upd && !bc.first) ['Billing Contact First Name','Billing Contact Allows Text Messages'].forEach(k => cm[k] = '');
   const customers = csv([H.cust, H.cust.map(h => cm[h] ?? '')]);
   const gone = upd ? (a.original && a.original.contacts || []).filter(c => !cs.some(x => em(x) === em(c))).map(c => ({...c, _inactive:true})) : [];
@@ -1059,7 +1189,7 @@ function files(a) {
   if (upd) { const cur = d.locationsFile ? d.locationsFile.rows : (d.extraLocs || []); (a.original && a.original.extraLocs || []).filter(l => !cur.some(x => String(x.name || '').toLowerCase() === String(l.name || '').toLowerCase())).forEach(l => locs.push({name:l.name, l1:l.line1, c:l.city, s:l.state, z:l.zip, co:'US', n:l.notes, def:'No', inactive:true})); }
   const addresses = csv([H.addr, ...locs.map(l => { const m = {'Address ID':(fb.addressIds || {})[String(l.name || '').toLowerCase()] || '','Customer ID':fb.customerId || '','Customer':d.invoiceName,'Customer Active':'Yes','Address Name':l.name,'Address Active':l.inactive?'No':'Yes','Address Line 1':l.l1,'Address Line 2':l.l2,'City':l.c,'State':l.s,'Zip/Postal Code':l.z,'Country':l.co,'Special Instructions Note':l.n,'Is Default Ship To Address':l.def}; return H.addr.map(h => m[h] ?? ''); })]);
   const i = a.internal || {}, s = a.signoffs || {};
-  const internal = csv([['Team','Setting','Value'], ...SALES_F.map(f => ['Sales', f.l, (i.sales||{})[f.k]]), ...FIN_F.filter(f=>f.k!=='certVerified'||d.taxExempt==='Yes').map(f => ['Finance', f.l, (i.finance||{})[f.k]]), ['Sign-off','Sales', s.sales ? nameOf(s.sales.by) + ', ' + ts(s.sales.at) : ''], ['Sign-off','Finance', s.finance ? nameOf(s.finance.by) + ', ' + ts(s.finance.at) : '']]);
+  const internal = csv([['Team','Setting','Value'], ...SALES_F.map(f => ['Sales', f.l, (i.sales||{})[f.k]]), ...FIN_F.filter(f => val(f.show ?? true, finCtx(a)) !== false).map(f => ['Finance', f.l, (i.finance||{})[f.k]]), ['Sales', 'Forms sent to customer', (a.sentDocs||[]).map(x => x.group + ' ' + x.title).join('; ')], ['Sign-off','Sales', s.sales ? nameOf(s.sales.by) + ', ' + ts(s.sales.at) : ''], ['Sign-off','Finance', s.finance ? nameOf(s.finance.by) + ', ' + ts(s.finance.at) : '']]);
   const base = (d.invoiceName || a.company || 'Customer').replace(/[^A-Za-z0-9 _.-]/g, '').trim() + (upd ? ' Update' : '');
   const out = [[base + ' Customers Import.csv', customers], [base + ' Contacts Import.csv', contacts], [base + ' Addresses Import.csv', addresses], [base + ' Internal Settings.csv', internal]];
   if (d.unitsFile && d.unitsFile.rows.length) out.push([base + ' Units.csv', csv([['Customer', ...UNIT_T], ...d.unitsFile.rows.map(u => [d.invoiceName || a.company, u.unit, u.vin, u.year, u.make, u.model, u.type, u.plate, u.plateState, u.odometer, u.hours, u.location, u.notes])])]);
@@ -1075,7 +1205,6 @@ async function downloadFiles(a) {
 function render() {
   const h = location.hash.slice(1);
   const app = $('#app');
-  if (h === 'guide') { $('#nav').hidden = true; app.innerHTML = guidePageHtml(); return; }
   if (!ready) { app.innerHTML = '<p class="mute">Loading…</p>'; return; }
   if (h.startsWith('portal-')) {
     $('#nav').hidden = true;
@@ -1087,7 +1216,7 @@ function render() {
   $('#nav').hidden = false;
   document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + (h || 'dashboard') ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if (!db) { app.innerHTML = '<div class="card"><h1>Not connected</h1><p>The shared data store is not available in this view. Open this page from claude.ai while signed in.</p></div>'; return; }
-  app.innerHTML = h === 'review' ? reviewQueueHtml() : dashHtml();
+  app.innerHTML = h === 'review' ? reviewQueueHtml() : h === 'docs' ? docsHtml() : dashHtml();
 }
 function openPortal(id) {
   if (unsubDoc) unsubDoc(); acct = null; step = 0; errs = {};
@@ -1108,7 +1237,8 @@ function openPortal(id) {
       if (!acct.firstOpenedAt) { const t = now(); acct.firstOpenedAt = t; const upd = {firstOpenedAt:t, log:[...(acct.log||[]), {at:t, by:'customer', action:'Customer opened the form'}]}; acct.log = upd.log; if (acct.status === 'Invited') { upd.status = acct.status = 'In progress'; } saveQ = saveQ.then(() => db.doc('accounts/' + id).update(upd)).catch(() => {}); }
       render();
     } else if (acct && !acct.missing) {
-      const was = acct.status; acct.status = d.status; acct.returns = d.returns; acct.signoffs = d.signoffs;
+      const was = acct.status, hadDocs = (acct.sentDocs || []).length; acct.status = d.status; acct.returns = d.returns; acct.signoffs = d.signoffs; acct.sentDocs = d.sentDocs; acct.sentDocsAt = d.sentDocsAt;
+      if ((d.sentDocs || []).length !== hadDocs && !acct._editing) render();
       if (d.status === 'Returned to customer' && was !== d.status) { acct._editing = true; render(); } else if (was !== d.status && !acct._editing) render();
     }
   }, () => { clearTimeout(timer); $('#app').innerHTML = '<div class="card"><h1>Unavailable</h1><p>Your form cannot be loaded right now.</p></div>'; });
@@ -1139,14 +1269,13 @@ function doLookup() {
   ref.set(fromFullbay(rec, em, true)).then(() => { location.hash = 'portal-' + ref.id; }).catch(() => { out.innerHTML = '<p class="err">We could not start your update. Try again.</p>'; });
 }
 function route() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1); startSettings();
   if (h.startsWith('portal-')) { const id = h.slice(7); if (!acct || acct.id !== id) openPortal(id); else render(); }
-  else if (h === 'guide') render();
   else { startAdmin(); render(); }
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lkEmail') doLookup(); });
-document.addEventListener('click', e => { const fs = e.target.closest('[data-fs]'); if (fs) { const v = fs.parentElement.querySelector('video'); (v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen || (()=>{})).call(v); return; } if (e.target.closest('#dlg')) return; location.hash.startsWith('#portal-') ? onPortalClick(e) : adminClick(e); lastAct = now(); });
+document.addEventListener('click', e => { if (e.target.closest('#dlg')) return; location.hash.startsWith('#portal-') ? onPortalClick(e) : adminClick(e); lastAct = now(); });
 document.addEventListener('input', e => {
   lastAct = now(); const t = e.target;
   if (t.closest('#dlg')) return;
@@ -1177,6 +1306,11 @@ async function handleUpload(t) {
 document.addEventListener('change', e => {
   const t = e.target; if (t.closest('#dlg')) return;
   if (t.dataset.upload && acct) return handleUpload(t);
+  if (t.dataset.docfile) return handleDocUpload(t);
+  if (t.dataset.shopfile) return handleShopUpload(t);
+  if (t.dataset.docauto) return saveSetting('docs', docs.map(x => x.id === t.dataset.docauto ? {...x, auto:t.checked} : x));
+  if (t.dataset.shopgroup != null) { const j = +t.dataset.shopgroup; return saveSetting('shops', shops.map((x, k) => k === j ? {...x, group:t.value} : x)); }
+  if (t.dataset.apfill && acct) { const c = (acct.data.contacts || []).filter(x => x.email)[+t.value]; if (c) { acct.data.ap = {...(acct.data.ap || {}), ...Object.fromEntries(['first','last','email','phone','cell','pref','role','dept','position','text'].filter(k => c[k]).map(k => [k, c[k]]))}; Object.keys(errs).filter(k => k.startsWith('ap_')).forEach(k => delete errs[k]); queueSave(); } return rerender(); }
   if (t.id === 'typeFilter') { typeFilter = t.value; return render(); }
   if (t.id === 'showSample') { showSample = t.checked; return render(); }
   if (t.id === 'attest') { acct._attest = t.checked; return; }
@@ -1196,14 +1330,12 @@ route();
     dl = {save: async ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'text/csv'})); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }};
     const b = document.createElement('div'); b.className = 'demobar'; b.innerHTML = 'Demo for sign-off · sample data only · saves in this browser <button type="button" class="link" id="resetDemo">Reset demo data</button>'; document.body.insertBefore(b, $('#app'));
     $('#resetDemo').addEventListener('click', () => { try { localStorage.removeItem(DKEY); } catch (e) {} location.hash = 'dashboard'; location.reload(); });
-  } else { try { db = await claude.use('db'); user = await claude.use('user'); dl = await claude.use('downloads'); } catch (e) {} }
+  } else { try { db = await claude.use('db'); user = await claude.use('user'); dl = await claude.use('downloads'); } catch (e) {} try { assetsApi = await claude.use('assets'); } catch (e) {} }
   if (user && !DEMO) { try { me = await user.id(); canEdit = !!(await user.canEdit()); } catch (e) {} }
   ready = true;
   if (!location.hash) location.hash = 'dashboard'; else route();
 })();
 }
-
-document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('gfold') && !d.open) d.querySelectorAll('video').forEach(v => v.pause()); }, true);
 </script>
 </body>
 </html>
