@@ -1,4 +1,4 @@
-// Fleetspan University — starter modules every new employee takes first (role modules unlock after these). One object per module; see modules/README.md for the format.
+// FleetSpan University — starter modules every new employee takes first (role modules unlock after these). One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
   "id": "all2",
