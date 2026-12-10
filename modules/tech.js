@@ -1,4 +1,4 @@
-// Fleetspan University — Tech track. One object per module; see modules/README.md for the format.
+// FleetSpan University — Tech track. One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
   "id": "t1",
