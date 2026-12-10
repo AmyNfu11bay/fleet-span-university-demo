@@ -1,4 +1,4 @@
-// Fleetspan University — Parts track. Built from the approved Parts Basic Track Google Doc (Oct 21, 2026); Modules 2-4, 14 and 15 carry over from the Service Advisor track with Parts wording. One object per module; see modules/README.md for the format.
+// FleetSpan University — Parts track. Built from the approved Parts Basic Track Google Doc (Oct 21, 2026); Modules 2-4, 14 and 15 carry over from the Service Advisor track with Parts wording. One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
   "id": "p5",
