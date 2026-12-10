@@ -1,4 +1,4 @@
-// Fleetspan University — Service Advisor track. Built from the approved Service Advisor Modules Draft v2 (Oct 19, 2026). One object per module; see modules/README.md for the format.
+// FleetSpan University — Service Advisor track. Built from the approved Service Advisor Modules Draft v2 (Oct 19, 2026). One object per module; see modules/README.md for the format.
 FSU_MODULES.push(
 {
   "id": "sa5",
